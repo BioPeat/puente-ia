@@ -4,11 +4,11 @@
   "repo_url": "https://github.com/BioPeat/biopeat.git",
   "pages_url": "https://biopeat.github.io/biopeat/",
   "branch": "main",
-  "commit": "a4281d81cb8fd2cb8ee68e9f78159598098b5cfc",
+  "commit": "41fb6fe181db97d25707d95365938efba016c7e4",
   "dirty_local": false,
   "public": true,
   "status": "synced",
-  "synced_at": "2026-11-28T13:23:12.397882+00:00",
+  "synced_at": "2026-11-29T13:19:13.712260+00:00",
   "file_count": 28,
   "omitted_count": 3,
   "estado_txt_path": "catalogo/biopeat/ESTADO_biopeat.txt",
@@ -25,8 +25,8 @@
     },
     {
       "path": ".github/workflows/check.yml",
-      "size": 1189,
-      "sha256": "c56dee73363f0ed364615b9c877af452479e291f55c6f2ebbee3c8cb887c5d96"
+      "size": 1155,
+      "sha256": "5bbdf962382a98d33dc3ba9a04fdfefde2634251e2be9f1dba20d7fced074233"
     },
     {
       "path": ".gitignore",
@@ -40,13 +40,13 @@
     },
     {
       "path": "CONTEXTO_BIOPEAT.md",
-      "size": 22211,
-      "sha256": "1f648eff1726a10b22a8e3105888f5d4554d08172d84c037048525822362b57c"
+      "size": 22083,
+      "sha256": "ac1ea712ac5fadfb5af0e81d0df8bb4ed5b51540bd0b765ef4c08e7e4ceb57ec"
     },
     {
       "path": "MAPA_DEL_CODIGO.md",
-      "size": 26821,
-      "sha256": "2497685a2cb584e711a77112aa1ab0ad284b2ab0510a314c9a6089bb82e77041"
+      "size": 26185,
+      "sha256": "89c2ee98bb540a9877494f841a684d2c4cfbb3809f46ee1a0adf0f7b23b136b6"
     },
     {
       "path": "README.md",
@@ -55,23 +55,23 @@
     },
     {
       "path": "assets/app.js",
-      "size": 535132,
-      "sha256": "fe91ce29600d76f30217eece345abfe72e7f16b0429ef191871a2ebc5773e68f"
+      "size": 529637,
+      "sha256": "7c64c283c98daf24864248face592e310747383e46ffe477e2199f772c1103a0"
     },
     {
       "path": "assets/data.js",
-      "size": 54511,
-      "sha256": "066be91fc8bed687d1cca174104501ca9945cb124e22a755a6c72bcd91d52fba"
+      "size": 54290,
+      "sha256": "4be26c4f274f512bc52b2ba05a982fe7da5728e8cae78e62b370c21fd78c421a"
     },
     {
       "path": "assets/i18n-en.js",
-      "size": 166789,
-      "sha256": "a6fc590fa58dcca51ba9c201618188fb0fbe1a409c1bd54c867de70c8b55ec1d"
+      "size": 164841,
+      "sha256": "3e3b8142e306b975ebc091fd35b13452dcd84637654f321469b8fa154d7fd377"
     },
     {
       "path": "assets/styles.css",
-      "size": 244570,
-      "sha256": "65f145a66b7853105e3a75d7e9d288c7e64efee4fc7d9fbc2fd84a94e2f3e4e3"
+      "size": 238134,
+      "sha256": "e0ed9dc31403e0d09b284caf8cb7ab47cf4026bfa7812c0a0fd24723f255c60a"
     },
     {
       "path": "cloudflare/config.json",
@@ -90,13 +90,13 @@
     },
     {
       "path": "index.html",
-      "size": 67514,
-      "sha256": "4d05184db00409d6e4fdd5d26d60e3509570209c731a1b50e01147a48797032d"
+      "size": 67464,
+      "sha256": "1029d3263a1986ffb2dcb7bb284367e3c0a5e1919812fb18b7ce12969bdc25a5"
     },
     {
       "path": "inicio.html",
-      "size": 77288,
-      "sha256": "54c334ad8696ad1edf2d609d3e597b80aa72fafa0e054b332fb4ad2990f94d26"
+      "size": 75550,
+      "sha256": "a2ff53a5427a8063f7a161680b4f49c51a0226777c0aefb716e6fa0e2dac692d"
     },
     {
       "path": "manifest.json",
@@ -111,7 +111,7 @@
     {
       "path": "sw.js",
       "size": 2438,
-      "sha256": "29b0b7704c70f092a9c1f48139e52535e48309a29b3b19034dc42ae970e51955"
+      "sha256": "8c84c11e919a1bc8ec5f188fed236df62db69904593102158f15fa2afe8740db"
     },
     {
       "path": "terms.html",
@@ -125,8 +125,8 @@
     },
     {
       "path": "tests/smoke.py",
-      "size": 64214,
-      "sha256": "5b80c098e2dd3486cdcf977959d8735966cea931de880a53579e83a76dba1b86"
+      "size": 64268,
+      "sha256": "27d1f853ed5cae0cf395fa21ccfd0a2c655bd774327646e61b6abc73073cb1f5"
     },
     {
       "path": "tiktok-studio.html",

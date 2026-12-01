@@ -84,6 +84,20 @@ try:
         page.click('.modal-sheet .icon-button');page.click('.bottom-nav [data-go="players"]')
         head_metrics=page.evaluate("() => {const h=document.querySelector('.player-table-head'),s=h?.querySelector('span:nth-child(2)'),b=h?.querySelector('button');if(!s||!b)return null;const sr=s.getBoundingClientRect(),br=b.getBoundingClientRect();return {diff:Math.abs((sr.top+sr.height/2)-(br.top+br.height/2)),h:h.getBoundingClientRect().height}}")
         assert head_metrics and head_metrics['diff']<=4 and head_metrics['h']<=40,head_metrics
+        assert page.locator('.player-table-head button[data-action="sort-players"]').count()==4
+        assert page.locator('.player-rank').first.locator('.rank-metric').count()==4
+        page.click('[data-action="sort-players"][data-key="pm"]')
+        assert page.locator('[data-action="sort-players"][data-key="pm"]').get_attribute('aria-sort')=='descending'
+        pm_desc=page.evaluate("() => [...document.querySelectorAll('.player-rank .rank-metric:nth-of-type(7) b, .player-rank')].filter(e=>e.classList.contains('player-rank')).map(r=>{const t=r.querySelectorAll('.rank-metric')[3].querySelector('b').innerText.trim();return t==='—'?null:parseFloat(t.replace(',','.'))})")
+        pm_vals=[v for v in pm_desc if v is not None]
+        assert pm_vals==sorted(pm_vals,reverse=True),pm_desc
+        page.click('[data-action="sort-players"][data-key="pm"]')
+        assert page.locator('[data-action="sort-players"][data-key="pm"]').get_attribute('aria-sort')=='ascending'
+        pm_asc=page.evaluate("() => [...document.querySelectorAll('.player-rank')].map(r=>{const t=r.querySelectorAll('.rank-metric')[3].querySelector('b').innerText.trim();return t==='—'?null:parseFloat(t.replace(',','.'))})")
+        pm_asc_vals=[v for v in pm_asc if v is not None]
+        assert pm_asc_vals==sorted(pm_asc_vals),pm_asc
+        assert page.evaluate('document.documentElement.scrollWidth<=document.documentElement.clientWidth+1')
+        page.click('[data-action="sort-players"][data-key="pts"]')
         page.click('.bottom-nav [data-go="team"]')
         page.click('[data-action="open-settings"]')
         assert page.locator('.palette-swatch').count()>=5

@@ -504,6 +504,113 @@ html[data-theme="dark"] .theme-sun { display: block; }
 .section {
   padding: 88px 0;
   border-top: 1px solid var(--line);
+  scroll-margin-top: 72px;
+}
+
+/* Video demo section */
+.video-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.video-frame {
+  width: 100%;
+  max-width: 300px;
+  margin-inline: auto;
+  padding: 8px;
+  border-radius: 28px;
+  background: var(--device-bezel);
+  border: 1px solid var(--stage-border);
+  box-shadow: 0 24px 48px rgba(11, 22, 40, 0.14);
+}
+
+.video-screen {
+  overflow: hidden;
+  border-radius: 22px;
+  aspect-ratio: 9 / 16;
+  background: #060b14;
+}
+
+.video-screen video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #060b14;
+}
+
+.video-copy h2 {
+  margin: 0 0 12px;
+}
+
+.video-lead {
+  margin: 0 0 24px;
+  max-width: 52ch;
+  color: var(--muted);
+}
+
+.video-chapters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.chapter-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 160ms var(--ease), background-color 160ms var(--ease), transform 160ms var(--ease);
+}
+
+.chapter-btn:hover {
+  border-color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.chapter-btn[aria-current="true"] {
+  border-color: var(--accent);
+  background: var(--surface-alt);
+}
+
+.chapter-time {
+  font-family: var(--f-display);
+  font-size: var(--t-sm);
+  font-weight: 700;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.chapter-title {
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.video-actions {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+
+.video-actions .link-open {
+  color: var(--ink);
+  border-bottom-color: var(--line);
+}
+
+.video-actions .link-open:hover {
+  border-bottom-color: var(--ink);
 }
 
 .section-alt {
@@ -829,12 +936,17 @@ html[data-theme="dark"] .theme-sun { display: block; }
 }
 
 @media (max-width: 960px) {
+  .video-layout { grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 32px; }
+  .video-chapters { grid-template-columns: 1fr; }
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .faq-layout { grid-template-columns: 1fr; gap: 28px; }
 }
 
 @media (max-width: 760px) {
+  .video-layout { grid-template-columns: 1fr; gap: 28px; }
+  .video-copy h2, .video-lead { text-align: center; margin-inline: auto; }
+  .video-actions { justify-content: center; }
   .stage-surface {
     grid-template-columns: 1fr;
     padding: 22px 20px;
@@ -881,6 +993,7 @@ html[data-theme="dark"] .theme-sun { display: block; }
       <span class="brand-wordmark">Estadísticas</span>
     </a>
     <nav class="nav-actions" aria-label="Navegación">
+      <a class="nav-link" href="#video">Vídeo</a>
       <a class="nav-link" href="#como-funciona">Cómo funciona</a>
       <a class="nav-link" href="#funciones">Pantallas</a>
       <a class="nav-link" href="#preguntas">Preguntas</a>
@@ -925,6 +1038,7 @@ html[data-theme="dark"] .theme-sun { display: block; }
           <b>Instalar gratis</b>
         </button>
         <a class="link-open" id="openApp" href="./?from=landing">Abrir en el navegador</a>
+        <a class="link-open" href="#video">Ver vídeo demo</a>
       </div>
 
       <div class="install-help" id="installHelp" role="status" aria-live="polite"></div>
@@ -953,7 +1067,36 @@ html[data-theme="dark"] .theme-sun { display: block; }
     </div>
   </section>
 
-  <section class="section" id="como-funciona">
+  <section class="section" id="video">
+    <div class="wrap video-layout">
+      <div class="video-frame">
+        <div class="video-screen">
+          <video id="demoVideo" controls playsinline preload="metadata" poster="landing/demo-poster.webp" aria-label="Vídeo explicativo de Estadísticas FBM">
+            <source src="landing/demo.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+      <div class="video-copy">
+        <h2>Todas las funciones en un minuto.</h2>
+        <p class="video-lead">Recorre paso a paso cómo importar actas FBM, anotar el Directo sin cobertura, crear mapas de tiro y compartir el equipo.</p>
+        <div class="video-chapters" role="list" aria-label="Capítulos del vídeo">
+          <button class="chapter-btn" type="button" data-seek="0.04" aria-current="true"><span class="chapter-time">00:00</span><span class="chapter-title">Resumen del equipo</span></button>
+          <button class="chapter-btn" type="button" data-seek="7.07"><span class="chapter-time">00:07</span><span class="chapter-title">Importar actas Excel FBM</span></button>
+          <button class="chapter-btn" type="button" data-seek="15.06"><span class="chapter-time">00:15</span><span class="chapter-title">Panel, totales y cuartos</span></button>
+          <button class="chapter-btn" type="button" data-seek="22.51"><span class="chapter-time">00:22</span><span class="chapter-title">Directo en pista offline</span></button>
+          <button class="chapter-btn" type="button" data-seek="31.05"><span class="chapter-time">00:31</span><span class="chapter-title">Mapas de tiro y verificación</span></button>
+          <button class="chapter-btn" type="button" data-seek="38.77"><span class="chapter-time">00:38</span><span class="chapter-title">Ficha individual y cuotas</span></button>
+          <button class="chapter-btn" type="button" data-seek="46.81"><span class="chapter-time">00:46</span><span class="chapter-title">Varios equipos del club</span></button>
+          <button class="chapter-btn" type="button" data-seek="55.03"><span class="chapter-time">00:55</span><span class="chapter-title">Compartir Editor o Lector</span></button>
+        </div>
+        <div class="video-actions">
+          <a class="link-open" href="landing/demo.mp4" download="Estadisticas-FBM-demo.mp4">Descargar vídeo (MP4)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="como-funciona">
     <div class="wrap">
       <h2>Del acta al banquillo en tres pasos.</h2>
       <div class="three-steps">
@@ -976,7 +1119,7 @@ html[data-theme="dark"] .theme-sun { display: block; }
     </div>
   </section>
 
-  <section class="section section-alt" id="funciones">
+  <section class="section" id="funciones">
     <div class="wrap">
       <h2>Cuatro vistas para todo el partido.</h2>
       <div class="gallery">
@@ -1028,7 +1171,7 @@ html[data-theme="dark"] .theme-sun { display: block; }
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section-alt">
     <div class="wrap">
       <h2>Pensada para pabellones sin cobertura.</h2>
       <div class="benefits">
@@ -1078,7 +1221,7 @@ html[data-theme="dark"] .theme-sun { display: block; }
     </div>
   </section>
 
-  <section class="section section-alt" id="preguntas">
+  <section class="section" id="preguntas">
     <div class="wrap faq-layout">
       <h2>Preguntas frecuentes.</h2>
       <div class="faq-list">
@@ -1332,6 +1475,36 @@ if ('IntersectionObserver' in window && heroInstallBtn && mobileBar) {
     const out = !entries[0].isIntersecting && entries[0].boundingClientRect.top < 0;
     mobileBar.classList.toggle('visible', out);
   }, { threshold: 0 }).observe(heroInstallBtn);
+}
+
+// Demo video chapters
+const demoVideo = document.getElementById('demoVideo');
+const chapterBtns = [...document.querySelectorAll('.chapter-btn[data-seek]')];
+if (demoVideo && chapterBtns.length) {
+  const setActiveChapter = activeBtn => {
+    chapterBtns.forEach(btn => {
+      if (btn === activeBtn) btn.setAttribute('aria-current', 'true');
+      else btn.removeAttribute('aria-current');
+    });
+  };
+  chapterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const t = parseFloat(btn.dataset.seek || '0');
+      if (Number.isFinite(t)) {
+        demoVideo.currentTime = t;
+        demoVideo.play().catch(() => {});
+        setActiveChapter(btn);
+      }
+    });
+  });
+  demoVideo.addEventListener('timeupdate', () => {
+    const t = demoVideo.currentTime;
+    let match = chapterBtns[0];
+    for (const btn of chapterBtns) {
+      if (t + 0.15 >= parseFloat(btn.dataset.seek || '0')) match = btn;
+    }
+    setActiveChapter(match);
+  });
 }
 
 if ('serviceWorker' in navigator) {

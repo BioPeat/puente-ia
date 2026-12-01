@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/BioPeat/estadisticas.git",
   "pages_url": "https://biopeat.github.io/estadisticas/",
   "branch": "main",
-  "commit": "d2b6ba9be4dec2cf0f4d5e158b78b089a8f61c80",
+  "commit": "b6d0d320d02c5df920cc18fd259560de098f5a09",
   "dirty_local": false,
   "public": true,
   "status": "synced",
-  "synced_at": "2026-11-28T12:53:58.420282+00:00",
+  "synced_at": "2026-12-01T22:34:12.180020+00:00",
   "file_count": 35,
-  "omitted_count": 12,
+  "omitted_count": 14,
   "estado_txt_path": "catalogo/estadisticas/ESTADO_estadisticas.txt",
   "files": [
     {
@@ -90,8 +90,8 @@
     },
     {
       "path": "app.js",
-      "size": 211603,
-      "sha256": "c2f187c0174551d087d9d64dfd226472124da66eb98cc4cd89d441be123b07e9"
+      "size": 211910,
+      "sha256": "eff43989ed4d63632fa1fc958c713d661cb7e5fbdc9cd20d6818675e7c352e0b"
     },
     {
       "path": "config.js",
@@ -110,8 +110,8 @@
     },
     {
       "path": "instalar.html",
-      "size": 42561,
-      "sha256": "3c6efba2a9c3faefceed494dcc24bcc6961843eb3da1ba7b37bb0eb84f50bcdb"
+      "size": 48282,
+      "sha256": "9819505b615b1288812edca751cac85d2e02703deda8febf09f415b57da9a67b"
     },
     {
       "path": "manifest.json",
@@ -120,13 +120,13 @@
     },
     {
       "path": "styles.css",
-      "size": 95957,
-      "sha256": "1e9adb91ab6944caea21ead1b0e641eaa82884c6ffdf34e31bd7e899165de3ef"
+      "size": 95998,
+      "sha256": "bbeb1185c9231cfa17b92ad894f030096b339227bb7833ca1b3ebcfde63483ea"
     },
     {
       "path": "sw.js",
-      "size": 1656,
-      "sha256": "89e27371da61bcdd810d0e6338e71093c6e00e941ad708bcff5299d9c4283a0c"
+      "size": 1697,
+      "sha256": "f5e0f22e589a9b8371254bdb5552aeb3eb5536644cbe4a02d64d72daf59119c0"
     },
     {
       "path": "tests/fixtures/dehesa_directo_sanitizado.json",
@@ -155,8 +155,8 @@
     },
     {
       "path": "tests/smoke.py",
-      "size": 34053,
-      "sha256": "fc5c96bedf7a842f5761c9d6cde5d9ccafa164dec691b1b43ff383008098b064"
+      "size": 35552,
+      "sha256": "a0d06ad061036075a10e43dd2132dca2c1ab06b5d9d43ed5fafa7fe4edbf2c3d"
     },
     {
       "path": "tests/updater_e2e.py",
@@ -214,6 +214,16 @@
       "path": "landing/compartir.webp",
       "reason": "binario o minificado",
       "size": 34512
+    },
+    {
+      "path": "landing/demo-poster.webp",
+      "reason": "binario o minificado",
+      "size": 40268
+    },
+    {
+      "path": "landing/demo.mp4",
+      "reason": "binario o minificado",
+      "size": 4046189
     },
     {
       "path": "landing/directo.webp",

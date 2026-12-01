@@ -1,6 +1,6 @@
 {
   "protocol_version": "1.1",
-  "updated_at": "2026-11-29T13:19:13.712260+00:00",
+  "updated_at": "2026-12-01T22:34:12.180020+00:00",
   "projects": [
     {
       "name": "biopeat",
@@ -33,12 +33,12 @@
       "repo_url": "https://github.com/BioPeat/Finanzas.git",
       "pages_url": "https://biopeat.github.io/Finanzas/",
       "branch": "main",
-      "commit": "6b246e0353ec5c7f7432339a60a30989f5316a03",
+      "commit": "3a0b9d3e5d13547ce21ba8cd3defd24a7891046d",
       "dirty_local": false,
       "public": true,
       "status": "synced",
-      "synced_at": "2026-11-28T12:53:58.420282+00:00",
-      "file_count": 30,
+      "synced_at": "2026-12-01T22:34:12.180020+00:00",
+      "file_count": 31,
       "omitted_count": 7,
       "estado_txt_path": "catalogo/finanzas/ESTADO_finanzas.txt",
       "urls": {
@@ -58,13 +58,13 @@
       "repo_url": "https://github.com/BioPeat/estadisticas.git",
       "pages_url": "https://biopeat.github.io/estadisticas/",
       "branch": "main",
-      "commit": "d2b6ba9be4dec2cf0f4d5e158b78b089a8f61c80",
+      "commit": "b6d0d320d02c5df920cc18fd259560de098f5a09",
       "dirty_local": false,
       "public": true,
       "status": "synced",
-      "synced_at": "2026-11-28T12:53:58.420282+00:00",
+      "synced_at": "2026-12-01T22:34:12.180020+00:00",
       "file_count": 35,
-      "omitted_count": 12,
+      "omitted_count": 14,
       "estado_txt_path": "catalogo/estadisticas/ESTADO_estadisticas.txt",
       "urls": {
         "pages_summary": "https://biopeat.github.io/puente-ia/catalogo/estadisticas/resumen.html",

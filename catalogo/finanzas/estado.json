@@ -4,12 +4,12 @@
   "repo_url": "https://github.com/BioPeat/Finanzas.git",
   "pages_url": "https://biopeat.github.io/Finanzas/",
   "branch": "main",
-  "commit": "6b246e0353ec5c7f7432339a60a30989f5316a03",
+  "commit": "3a0b9d3e5d13547ce21ba8cd3defd24a7891046d",
   "dirty_local": false,
   "public": true,
   "status": "synced",
-  "synced_at": "2026-11-28T12:53:58.420282+00:00",
-  "file_count": 30,
+  "synced_at": "2026-12-01T22:34:12.180020+00:00",
+  "file_count": 31,
   "omitted_count": 7,
   "estado_txt_path": "catalogo/finanzas/ESTADO_finanzas.txt",
   "files": [
@@ -20,8 +20,8 @@
     },
     {
       "path": ".agents/skills/verificar-cambios/scripts/check-static.mjs",
-      "size": 4675,
-      "sha256": "71484783f1ed61d91c8f1b2a9e3c05862f64db8b515c9090a52caa63a7fd9b25"
+      "size": 4693,
+      "sha256": "ae23a2b3fb817fe3a26adeb82347b7fb20b435489b6388c270bfc84cb88de313"
     },
     {
       "path": ".github/workflows/check.yml",
@@ -35,18 +35,18 @@
     },
     {
       "path": "AGENTS.md",
-      "size": 4782,
-      "sha256": "f9ecaa131c55432b39cc7f5d10ee5632799c49eb8bbf3a5331036682963454f4"
+      "size": 6307,
+      "sha256": "b32b2aaadc95bdfbea9f1f0128b2f0297fd1a3077e2489c8181eb020142d688f"
     },
     {
       "path": "CONTEXTO_FINANZAS.md",
-      "size": 2587,
-      "sha256": "c1c95af4cd5337c05291ad12516b014d55c28f656993962ca595fa83a3d2eb6f"
+      "size": 2556,
+      "sha256": "1ddfca0ae9922ddfb7d17e261f8dafc9a0acb6d33cb6d69e29088f37ad787a2b"
     },
     {
       "path": "MAPA_DEL_CODIGO.md",
-      "size": 12998,
-      "sha256": "efa4a4b7dbd92aea9319411209a32c5a94637fb371ef6e2aadf29cbb4f9b4b45"
+      "size": 14487,
+      "sha256": "87e3b5244178da378e71aee719df4d1f1cfea4f3b0f9909301ea03f3b5a3fb00"
     },
     {
       "path": "README.md",
@@ -60,23 +60,23 @@
     },
     {
       "path": "css/app.css",
-      "size": 55396,
-      "sha256": "0d5964c8d6b44377280bac45e9c2ad66cf762ab30a99e15a5ee648f8fc283141"
+      "size": 57565,
+      "sha256": "27665326b4774a86d948f0332e5c15ca50a55305ec70cf956476eaaf2fe2f6bf"
     },
     {
       "path": "index.html",
-      "size": 5845,
-      "sha256": "9fb4eca10e8c1dfdbd6cc3ee9f321c9bd8a30faa370cd035db8e9a0b906871ab"
+      "size": 5884,
+      "sha256": "2e932ad1fc362d762a22cc401ec66dd7eb5550764da7aaa7b189d03c9187a03b"
     },
     {
       "path": "js/ai.js",
-      "size": 16524,
-      "sha256": "ef9f14cac1af2d3614b2ed4bd3acc62e6973e930b1f90e613f9dbccb101dfe79"
+      "size": 16618,
+      "sha256": "3189fb33f687d6163b3ac104549f1a2afe641cfc9f15b05a4dceca3ee9cbaf9b"
     },
     {
       "path": "js/app.js",
-      "size": 63965,
-      "sha256": "4d59276f2467e06bb00a59c463975b2285dd2c681b94f1da2c117e7476081fdc"
+      "size": 67401,
+      "sha256": "e6fd163e00826b0303333077b4e106cb2e2cd05b203b0791a5b06f2bfb95256f"
     },
     {
       "path": "js/charts.js",
@@ -85,13 +85,13 @@
     },
     {
       "path": "js/connectors.js",
-      "size": 48383,
-      "sha256": "072af2e7010c957b1dbd7326a3ddafb63e3e03f1a8775cca61a8cac71459155d"
+      "size": 51443,
+      "sha256": "fd2b1309f4d1dbf40a7ac7c6367613960e88bd5edc12b087c457451b2179d71a"
     },
     {
       "path": "js/finance.js",
-      "size": 38658,
-      "sha256": "8bcafaee125560bc79b3e19f63aec872f334eaa580781f4599d46824fe22c29b"
+      "size": 38975,
+      "sha256": "41f7f0a2595b0f542f59242b6d28c01141f6d2c521b4dd83174334195e884a9e"
     },
     {
       "path": "js/importers.js",
@@ -100,43 +100,48 @@
     },
     {
       "path": "js/live.js",
-      "size": 13096,
-      "sha256": "3621a0207a43a6f5e3a1273195a5deb9f002f1aedc1803cb3c2fe9ba3b1a12c3"
+      "size": 13778,
+      "sha256": "670419cf7290242abcc3bc3bb346f7560e2cece53b558a37170203541f1b6782"
     },
     {
       "path": "js/state.js",
-      "size": 28541,
-      "sha256": "bd1460ab013430703368ce5f90095356b0677da1264fb3ba37e403c3920ffcd0"
+      "size": 28590,
+      "sha256": "0065bddddf260d4fb1501b5244aa4da4b4bb85ab17f67e5602dd157803b8d7da"
+    },
+    {
+      "path": "js/strategy.js",
+      "size": 37381,
+      "sha256": "95655291b70809a502f38824f57c4eb62f4f1019455dd52789fcdedd190c2aaa"
     },
     {
       "path": "js/views-desktop.js",
-      "size": 75144,
-      "sha256": "8d3ac679c4630c840df1403d0ceec11bf19522f1dd5cfdd097de81dd0ef41745"
+      "size": 75845,
+      "sha256": "cf5c289f74392b1b61185502cfe985b083186558de933c49aad50186c0aed5f3"
     },
     {
       "path": "js/views-mobile.js",
-      "size": 23388,
-      "sha256": "8d44a9a6b27f31e39be81580702ffc02c63fe3b97409b30a8ef51f7a5637e2fd"
+      "size": 23478,
+      "sha256": "72a44e5775f7152039dcb4ddfd45f63db4cfebee546f248503b23df58d36a9c9"
     },
     {
       "path": "manifest.json",
-      "size": 1790,
-      "sha256": "80bd694d4b57ba56dd836a6439f7c06bf24a01ec3b09b0fc2eecd4f3dd3e04e1"
+      "size": 1708,
+      "sha256": "bf9fd1047637f22e40a432012cf06a7b83f6b48ab6573f408df080f899447673"
     },
     {
       "path": "sw.js",
-      "size": 1449,
-      "sha256": "600b475d0ddf124257dd0dd1192578ab94d6156c7f09234e87892e59ec2e8e03"
+      "size": 1439,
+      "sha256": "f85290889c7adc28b6a4ad6662ebcd52c56691c72c3041d0e14063789a1be552"
     },
     {
       "path": "tests/smoke.py",
-      "size": 23406,
-      "sha256": "52b0eb677a473841bc886eeb042675cf6edc262bec54e072043e43c8ccfa3305"
+      "size": 24845,
+      "sha256": "de91706637dc7cef626c1c869bf9d83165665fd270fac5fceb6823566a4aac20"
     },
     {
       "path": "tests/worker_smoke.mjs",
-      "size": 25842,
-      "sha256": "1edd078e39cfd97ed363fab32196c3f6f799cbaef258e4661ac6be7d43d575a5"
+      "size": 25669,
+      "sha256": "8222434517d3b1a35673489360f26c55c80bfd9aa2844e71c490191a5be537c8"
     },
     {
       "path": "tools/generar_capturas.py",
@@ -150,8 +155,8 @@
     },
     {
       "path": "tools/mapa.py",
-      "size": 1159,
-      "sha256": "cb63ebc32bb15d5c189e881928ed2e00e84db0205a7583182ba9c315174f3335"
+      "size": 1177,
+      "sha256": "a9bab383db70ebb573ac1ff4cd30f5cd27c646843c74feba61ee3324c3cf33af"
     },
     {
       "path": "tools/sincronizar_version.py",
@@ -160,8 +165,8 @@
     },
     {
       "path": "worker.js",
-      "size": 64566,
-      "sha256": "77e9fabe48ad7470bf777a95fc0b62c91a0f3df2780479a540926dacb2709d31"
+      "size": 70990,
+      "sha256": "58862567db846c28393284285532e1a5aee06e0e393edc5cfbd281f7a22da215"
     }
   ],
   "omitted": [

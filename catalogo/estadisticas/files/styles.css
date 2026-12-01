@@ -124,10 +124,10 @@ button.visual-card:hover{transform:translateY(-2px);border-color:var(--line-stro
 .reimport-banner .btn,.reimport-inline .btn{margin-left:auto}
 .warning-mark{display:grid!important;place-items:center;width:28px;height:28px;flex:0 0 28px;border-radius:50%;background:var(--orange);color:#111;font-weight:900}
 .reimport-inline{margin-top:12px}
-.player-table-head{display:grid;grid-template-columns:minmax(260px,1fr) repeat(3,76px);gap:9px;padding:0 46px 7px 14px;color:var(--muted);font-size:8px;text-transform:uppercase;letter-spacing:.07em;text-align:right}
+.player-table-head{display:grid;grid-template-columns:minmax(260px,1fr) repeat(4,72px);gap:9px;padding:0 46px 7px 14px;color:var(--muted);font-size:8px;text-transform:uppercase;letter-spacing:.07em;text-align:right}
 .player-table-head span:first-child{text-align:left}
 .player-ranking{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
-.player-rank{width:100%;display:grid;grid-template-columns:40px minmax(170px,1.2fr) 105px repeat(3,76px) 20px;align-items:center;gap:9px;padding:11px 14px;border:0;border-top:1px solid var(--line);background:transparent;text-align:left;color:inherit}
+.player-rank{width:100%;display:grid;grid-template-columns:40px minmax(170px,1.2fr) 105px repeat(4,72px) 20px;align-items:center;gap:9px;padding:11px 14px;border:0;border-top:1px solid var(--line);background:transparent;text-align:left;color:inherit}
 .player-rank:first-child{border-top:0}
 .player-rank:hover{background:var(--purple-soft)}
 .player-number{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--purple-soft);color:var(--purple);font-weight:900}
@@ -309,7 +309,7 @@ body[data-role=viewer] [data-action="import-games"],body[data-role=viewer] [data
 
 @media(max-width:1050px){.metric-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .player-spark{display:none}
-.player-rank{grid-template-columns:40px minmax(160px,1fr) repeat(3,70px) 20px}
+.player-rank{grid-template-columns:40px minmax(160px,1fr) repeat(4,64px) 20px}
 .player-overview{grid-template-columns:1fr}
 .detail-stats{grid-template-columns:repeat(5,minmax(0,1fr))}
 }
@@ -345,7 +345,7 @@ body[data-view=live].live-running main{padding-bottom:calc(var(--bottom) + env(s
 .metric-card{min-height:126px}
 .player-table-head{display:none}
 .player-rank{grid-template-columns:36px minmax(0,1fr) 62px 20px;padding:10px}
-.player-rank .rank-metric:nth-of-type(2),.player-rank .rank-metric:nth-of-type(3){display:none}
+.player-rank .rank-metric:nth-of-type(2),.player-rank .rank-metric:nth-of-type(3),.player-rank .rank-metric:nth-of-type(4){display:none}
 .player-spark{display:none}
 .game-row{grid-template-columns:30px minmax(0,1fr) 80px 20px;padding:12px 10px;gap:9px}
 .game-data{display:none}
@@ -500,10 +500,10 @@ body[data-view=live].live-running{overflow:hidden}.live-board{max-height:none;mi
 .live-footer{grid-template-columns:1fr 1fr 1.35fr}.team-choice{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;padding:13px 15px;border:1px solid color-mix(in srgb,var(--green) 55%,var(--line));border-radius:12px;background:var(--green-soft);color:inherit;text-align:left}.team-choice strong{font-size:13px}.team-choice span{color:var(--muted);font-size:10px}.confirm-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 
 /* Filas de jugadoras: una línea y cabeceras siempre legibles. */
-.player-table-head{grid-template-columns:40px minmax(170px,1.2fr) 105px repeat(3,76px) 20px;padding:0 14px 7px;align-items:end;text-align:left}.player-table-head button{border:0;background:transparent;color:var(--muted);font:inherit;text-align:right;padding:4px 0;white-space:nowrap}.rank-metric small{display:none;color:var(--muted);font-size:7px;font-weight:650}
+.player-table-head{grid-template-columns:40px minmax(170px,1.2fr) 105px repeat(4,72px) 20px;padding:0 14px 7px;align-items:end;text-align:left}.player-table-head button{border:0;background:transparent;color:var(--muted);font:inherit;text-align:right;padding:4px 0;white-space:nowrap}.rank-metric small{display:none;color:var(--muted);font-size:7px;font-weight:650}
 body[data-role=viewer] [data-action="discard-live"],body[data-role=viewer] [data-action="confirm-discard-live"]{display:none!important}
 
-@media(max-width:1120px){.stats-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.player-table-head{grid-template-columns:40px minmax(160px,1fr) 0 repeat(3,70px) 20px}.player-table-head>span:nth-child(3){display:none}}
+@media(max-width:1120px){.stats-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.player-table-head{grid-template-columns:40px minmax(160px,1fr) 0 repeat(4,64px) 20px}.player-table-head>span:nth-child(3){display:none}}
 @media(max-width:920px){
  .safe-area-guard{display:block;position:fixed;z-index:49;left:0;right:0;bottom:0;height:max(env(safe-area-inset-bottom),1px)}
  .bottom-nav{background:var(--paper);backdrop-filter:none}
@@ -514,8 +514,8 @@ body[data-role=viewer] [data-action="discard-live"],body[data-role=viewer] [data
  .mix-games .mix-compare{grid-template-columns:1fr}
  .metric-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.metric-summary.three{grid-template-columns:repeat(3,minmax(0,1fr))}
  .minutes-heatmap{overflow-x:auto;max-width:100%}.minutes-evolution button{grid-template-columns:95px minmax(90px,1fr) 68px 40px}
- .player-table-head{display:grid;grid-template-columns:28px minmax(80px,1fr) repeat(3,42px) 10px;gap:4px;padding:0 8px 5px;font-size:7px}.player-table-head>span:nth-child(3){display:none}.player-table-head>span:nth-child(1){visibility:hidden}
- .player-rank{grid-template-columns:28px minmax(80px,1fr) repeat(3,42px) 10px;gap:4px;padding:9px 8px;min-height:54px}.player-rank .player-spark{display:none}.player-id{min-width:0}.player-id b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px}.player-id small{font-size:8px}.rank-metric{display:block!important;text-align:right;font-size:10px;min-width:0}.rank-metric b{white-space:nowrap}.rank-metric small{display:block}.rank-arrow{font-size:15px}
+ .player-table-head{display:grid;grid-template-columns:28px minmax(80px,1fr) repeat(4,40px) 10px;gap:4px;padding:0 8px 5px;font-size:7px}.player-table-head>span:nth-child(3){display:none}.player-table-head>span:nth-child(1){visibility:hidden}
+ .player-rank{grid-template-columns:28px minmax(80px,1fr) repeat(4,40px) 10px;gap:4px;padding:9px 8px;min-height:54px}.player-rank .player-spark{display:none}.player-id{min-width:0}.player-id b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px}.player-id small{font-size:8px}.rank-metric{display:block!important;text-align:right;font-size:10px;min-width:0}.rank-metric b{white-space:nowrap}.rank-metric small{display:block}.rank-arrow{font-size:15px}
 }
 @media(max-width:560px){
  .brand-mark{width:31px;height:31px;flex-basis:31px}.score-chart{height:178px}.score-chart .score-label{font-size:12px}
@@ -577,8 +577,8 @@ body[data-role=viewer] [data-action="discard-live"],body[data-role=viewer] [data
 }
 @media(max-width:430px){
  .section-title.stats-title{display:grid;align-items:start}.stats-title .segmented{justify-self:start}
- .player-rank{grid-template-columns:28px minmax(0,1fr) repeat(3,39px) 8px}.rank-metric{font-size:9px}.rank-metric small{font-size:6.5px}
- .player-table-head{grid-template-columns:28px minmax(0,1fr) repeat(3,39px) 8px}
+ .player-rank{grid-template-columns:28px minmax(0,1fr) repeat(4,37px) 8px}.rank-metric{font-size:9px}.rank-metric small{font-size:6.5px}
+ .player-table-head{grid-template-columns:28px minmax(0,1fr) repeat(4,37px) 8px}
 }
 
 /* Normaliza botones-tarjeta: algunos navegadores conservan ButtonFace claro en tema oscuro. */
@@ -682,7 +682,7 @@ button.card{appearance:none;-webkit-appearance:none;background:var(--paper);colo
 .possession-list{display:grid;gap:7px}.possession-list button{display:grid;grid-template-columns:minmax(120px,1fr) 64px 105px;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;background:var(--paper-2);padding:10px;text-align:left}.possession-list strong{font-size:19px;text-align:right}.possession-list strong.positive{color:var(--green)}.possession-list strong.negative{color:var(--red)}.possession-list small{color:var(--muted);text-align:right}
 .diverging-detail .balance-mini{height:150px;max-width:760px;margin:auto;background:linear-gradient(to top,transparent 49%,var(--line-strong) 49%,var(--line-strong) 51%,transparent 51%);border:0}.diverging-detail .balance-mini i{align-self:center}
 @media(max-width:700px){.player-rank .player-number{width:26px;height:26px;border-radius:8px;font-size:10px}.player-id small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.player-rank{overflow:hidden}.player-rank>*{min-width:0}.player-overview{padding:10px}.share-actions{grid-template-columns:1fr}.possession-list button{grid-template-columns:minmax(90px,1fr) 48px 83px}.score-chart .score-label{font-size:15px}.score-chart .score-margin{font-size:19px!important}}
-@media(max-width:380px){.player-rank{grid-template-columns:26px minmax(0,1fr) repeat(3,36px) 7px;gap:3px;padding-left:6px;padding-right:6px}.player-table-head{grid-template-columns:26px minmax(0,1fr) repeat(3,36px) 7px;gap:3px;padding-left:6px;padding-right:6px}.rank-metric{font-size:8.5px}.rank-metric small{font-size:6px}}
+@media(max-width:380px){.player-rank{grid-template-columns:26px minmax(0,1fr) repeat(4,34px) 7px;gap:3px;padding-left:6px;padding-right:6px}.player-table-head{grid-template-columns:26px minmax(0,1fr) repeat(4,34px) 7px;gap:3px;padding-left:6px;padding-right:6px}.rank-metric{font-size:8.5px}.rank-metric small{font-size:6px}}
 
 /* v12.1 · gráficos centrados en su tarjeta, leyendas sin solape y fichas uniformes */
 .stat-card{display:flex;flex-direction:column;gap:9px}

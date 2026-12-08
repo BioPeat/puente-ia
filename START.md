@@ -40,6 +40,6 @@ Sin incidencias adicionales.
 
 | Proyecto | Visibilidad | Commit actual (`source_commit`) | Enlaces directos |
 |---|---|---|---|
-| biopeat | Público | `da88ee258753937a173377074e82e278c4708958` | [ESTADO.md](catalogo/biopeat/ESTADO.md) · [resumen.html](catalogo/biopeat/resumen.html) · [estado.json](catalogo/biopeat/estado.json) · [AGENTS.md](catalogo/biopeat/files/AGENTS.md) |
-| Finanzas | Público | `c164e9b9f5793c202b2aac45c5a476a0b0915809` | [ESTADO.md](catalogo/finanzas/ESTADO.md) · [resumen.html](catalogo/finanzas/resumen.html) · [estado.json](catalogo/finanzas/estado.json) · [AGENTS.md](catalogo/finanzas/files/AGENTS.md) |
+| biopeat | Público | `2a36063c984e19e06007df022520734f51210523` | [ESTADO.md](catalogo/biopeat/ESTADO.md) · [resumen.html](catalogo/biopeat/resumen.html) · [estado.json](catalogo/biopeat/estado.json) · [AGENTS.md](catalogo/biopeat/files/AGENTS.md) |
+| Finanzas | Público | `9ec80c24d5f24ac5cd9cfcc2373d1aa8fc6d5b83` | [ESTADO.md](catalogo/finanzas/ESTADO.md) · [resumen.html](catalogo/finanzas/resumen.html) · [estado.json](catalogo/finanzas/estado.json) · [AGENTS.md](catalogo/finanzas/files/AGENTS.md) |
 | estadisticas | Privado | - | No copiado (usar PairDrop) |

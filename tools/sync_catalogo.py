@@ -252,6 +252,30 @@ def refresh_portal(bridge: Path) -> None:
     (bridge / "index.html").write_text(index_html, encoding="utf-8")
 
 
+def check_github_repo_public(repo_url: str) -> bool | None:
+    """Devuelve True si es público, False si es privado (o 404 anónimo), None si no se pudo comprobar."""
+    m = REPO_URL_RE.match(repo_url.rstrip("/"))
+    if not m:
+        return None
+    owner, repo = m.group(1), m.group(2)
+    import urllib.request
+    import urllib.error
+    req = urllib.request.Request(
+        f"https://api.github.com/repos/{owner}/{repo}",
+        headers={"User-Agent": "puente-ia-sync", "Accept": "application/vnd.github+json"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            info = json.loads(resp.read().decode("utf-8"))
+            return not bool(info.get("private", False))
+    except urllib.error.HTTPError as exc:
+        if exc.code == 404:
+            return False
+        return None
+    except Exception:
+        return None
+
+
 def run_sync(bridge: Path, force: bool = False) -> int:
     sources_path = bridge / "catalogo_fuentes.json"
     if not sources_path.is_file():
@@ -283,6 +307,11 @@ def run_sync(bridge: Path, force: bool = False) -> int:
             pages_url = src_info.get("pages_url", "")
             branch = src_info.get("branch", "main")
             is_public = bool(src_info.get("public", False))
+            if is_public:
+                gh_pub = check_github_repo_public(repo_url)
+                if gh_pub is False:
+                    print(f"AVISO: {name} es privado en GitHub; omitido del catálogo público.")
+                    is_public = False
             if not is_public:
                 proj_cat = bridge / "catalogo" / slug
                 if proj_cat.exists():

@@ -4,11 +4,11 @@
   "repo_url": "https://github.com/BioPeat/Finanzas.git",
   "pages_url": "https://biopeat.github.io/Finanzas/",
   "branch": "main",
-  "commit": "c164e9b9f5793c202b2aac45c5a476a0b0915809",
+  "commit": "9ec80c24d5f24ac5cd9cfcc2373d1aa8fc6d5b83",
   "dirty_local": false,
   "public": true,
   "status": "synced",
-  "synced_at": "2026-12-08T18:52:27.091811+00:00",
+  "synced_at": "2026-12-08T19:07:31.969287+00:00",
   "file_count": 31,
   "omitted_count": 7,
   "estado_txt_path": "catalogo/finanzas/ESTADO_finanzas.txt",
@@ -45,8 +45,8 @@
     },
     {
       "path": "MAPA_DEL_CODIGO.md",
-      "size": 15838,
-      "sha256": "a61fe795eb5be0393b4197967e793d7ac11e385a3df5a0864342e8ed1b9c4b7c"
+      "size": 15951,
+      "sha256": "3ac80bd7cde13ae28b08f292d20b3881d083f6ac25544603bd8a4944bd3df880"
     },
     {
       "path": "README.md",
@@ -75,8 +75,8 @@
     },
     {
       "path": "js/app.js",
-      "size": 75860,
-      "sha256": "1a36aeb84c6d06da07fac861df336d0fa19e2507043cbe4c29886e5975c67e80"
+      "size": 76067,
+      "sha256": "b424af8e3420a32cc544077f7048d753cb3ea6753f2d7e7c22f830d199a78956"
     },
     {
       "path": "js/charts.js",
@@ -85,8 +85,8 @@
     },
     {
       "path": "js/connectors.js",
-      "size": 54561,
-      "sha256": "757898761d93aef295bf14cf2fdeba1bbd61c17e7b4b6d15449ff3861b7f1347"
+      "size": 56681,
+      "sha256": "7ea57658de2b069e94acf9099bde0eb027c0f05213031cda0a287b9ac89e6c44"
     },
     {
       "path": "js/finance.js",
@@ -105,8 +105,8 @@
     },
     {
       "path": "js/state.js",
-      "size": 29210,
-      "sha256": "805bd12b3944fc796e708460f2695bf5d26af8bcc1d982fa8b490dfa23c6e16e"
+      "size": 29573,
+      "sha256": "6095070645dc00547a2b75e7082dbdabd9bdabe5db1cfb9e066bd6ebfd167c09"
     },
     {
       "path": "js/strategy.js",
@@ -115,8 +115,8 @@
     },
     {
       "path": "js/views-desktop.js",
-      "size": 83070,
-      "sha256": "ee0f6432cd9d41a539a365cc0f3488525192d5034c36685793fe23e8b750813a"
+      "size": 83388,
+      "sha256": "02d9dc1b742da7a5ff4df826d7a051260b8c8aeaf21afa31f312b0e542ed2346"
     },
     {
       "path": "js/views-mobile.js",
@@ -140,8 +140,8 @@
     },
     {
       "path": "tests/worker_smoke.mjs",
-      "size": 27651,
-      "sha256": "7ba69ef35d29b0bc74b4cd81d7126bb322b3ccdea6e317c1110fa4babf2c9683"
+      "size": 28102,
+      "sha256": "74d80e16d7ff3d276bc14b0c35bc9bdbdfbda9927e48db3700070ceffa01db5e"
     },
     {
       "path": "tools/generar_capturas.py",
@@ -165,8 +165,8 @@
     },
     {
       "path": "worker.js",
-      "size": 78153,
-      "sha256": "b3f71d6e722c6a2505291c378b89b3f0d0839942ae68abc12c3d91f2cfb7add0"
+      "size": 78609,
+      "sha256": "ef48b5f8aa1d068d96ac15ce4c78d4fd5725f3fcc0240de762a80f653a1c22fd"
     }
   ],
   "omitted": [

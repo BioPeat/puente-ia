@@ -31,8 +31,8 @@ PROYECTO: Finanzas (finanzas)
 REPOSITORIO: https://github.com/BioPeat/Finanzas.git
 APP PUBLICADA: https://biopeat.github.io/Finanzas/
 RAMA: main
-COMMIT ACTUAL (source_commit): c164e9b9f5793c202b2aac45c5a476a0b0915809
-SINCRONIZADO UTC: 2026-12-08T18:52:27.091811+00:00
+COMMIT ACTUAL (source_commit): 9ec80c24d5f24ac5cd9cfcc2373d1aa8fc6d5b83
+SINCRONIZADO UTC: 2026-12-08T19:07:31.969287+00:00
 PROTOCOLO DE VUELTA: 1.1
 
 INDICE COMPLETO DE ARCHIVOS PUBLICOS:
@@ -42,31 +42,31 @@ INDICE COMPLETO DE ARCHIVOS PUBLICOS:
 - .gitignore | 287 bytes | sha256: 6e91f9e3258f7b22878016406e5ec6e2c38803ee4e8ce5c520c8f3ca14a780ce
 - AGENTS.md | 6371 bytes | sha256: 765a9d8de8c91a37b22468c4a82388862540fb607def7ed62ecba99af6f18bcc
 - CONTEXTO_FINANZAS.md | 2587 bytes | sha256: 910e917c7ee2ed0fd753628fc24546fe0e2a4a49dd863aa593c1522a2a3a7915
-- MAPA_DEL_CODIGO.md | 15838 bytes | sha256: a61fe795eb5be0393b4197967e793d7ac11e385a3df5a0864342e8ed1b9c4b7c
+- MAPA_DEL_CODIGO.md | 15951 bytes | sha256: 3ac80bd7cde13ae28b08f292d20b3881d083f6ac25544603bd8a4944bd3df880
 - README.md | 2369 bytes | sha256: a02b5735fe02601ec9ae833d761a2511c19852192945462ab4b4660cb643b533
 - actualizar.html | 2488 bytes | sha256: 7b6024997066ba203a0be99299d428b2474f71c06e9d33897820652d390f534d
 - css/app.css | 65113 bytes | sha256: 9eb36cd04a2c679b8852fcb5b3a23650b9caaa668dea7a9c9717820cad2ef078
 - index.html | 5974 bytes | sha256: 0dbc1d01fa227cda5f0dd3b6b642f658f1a764c5548574e1cc58130f0215d7aa
 - js/ai.js | 16870 bytes | sha256: 55cb10c827f58b4624fabd66dfc0b6011cc2520df765f4f0cc37b79ab6a26221
-- js/app.js | 75860 bytes | sha256: 1a36aeb84c6d06da07fac861df336d0fa19e2507043cbe4c29886e5975c67e80
+- js/app.js | 76067 bytes | sha256: b424af8e3420a32cc544077f7048d753cb3ea6753f2d7e7c22f830d199a78956
 - js/charts.js | 24382 bytes | sha256: ae528ba2f86d0d950055ffb1781c5abde436248a2496407758535b6f3f64e710
-- js/connectors.js | 54561 bytes | sha256: 757898761d93aef295bf14cf2fdeba1bbd61c17e7b4b6d15449ff3861b7f1347
+- js/connectors.js | 56681 bytes | sha256: 7ea57658de2b069e94acf9099bde0eb027c0f05213031cda0a287b9ac89e6c44
 - js/finance.js | 40255 bytes | sha256: 3dbcbbf9b05ca8e00aed560ab9e3fb1be8b5168054ed8abb0c1df5d31740b87e
 - js/importers.js | 33702 bytes | sha256: 94b6c9c494db2bb569d3a6d14b5b4360afa8094509562e0c6ec3ac6b99e2e457
 - js/live.js | 18499 bytes | sha256: fc36b7f7510ddce8aab8c8c4da65a934be875acd003a2f46d5875ebccbf6f082
-- js/state.js | 29210 bytes | sha256: 805bd12b3944fc796e708460f2695bf5d26af8bcc1d982fa8b490dfa23c6e16e
+- js/state.js | 29573 bytes | sha256: 6095070645dc00547a2b75e7082dbdabd9bdabe5db1cfb9e066bd6ebfd167c09
 - js/strategy.js | 40175 bytes | sha256: c0aca37c843b9185a691fd9fc69ae5b92f656eb0f4bea6c9fdf09e7eb0a18295
-- js/views-desktop.js | 83070 bytes | sha256: ee0f6432cd9d41a539a365cc0f3488525192d5034c36685793fe23e8b750813a
+- js/views-desktop.js | 83388 bytes | sha256: 02d9dc1b742da7a5ff4df826d7a051260b8c8aeaf21afa31f312b0e542ed2346
 - js/views-mobile.js | 22117 bytes | sha256: 05e4700eeba76357c920a1d80e01cd685725fd08b01258e1919d795288e84923
 - manifest.json | 1790 bytes | sha256: 80bd694d4b57ba56dd836a6439f7c06bf24a01ec3b09b0fc2eecd4f3dd3e04e1
 - sw.js | 1482 bytes | sha256: 6a46baf0240701817eaa06b40084f0976e5754d0eb3854997b8975bfd391a88f
 - tests/smoke.py | 28278 bytes | sha256: 7656f779aadae542d24dcd876432e39336fff2ceaf1ee92cb7c5f6bb617b07af
-- tests/worker_smoke.mjs | 27651 bytes | sha256: 7ba69ef35d29b0bc74b4cd81d7126bb322b3ccdea6e317c1110fa4babf2c9683
+- tests/worker_smoke.mjs | 28102 bytes | sha256: 74d80e16d7ff3d276bc14b0c35bc9bdbdfbda9927e48db3700070ceffa01db5e
 - tools/generar_capturas.py | 6081 bytes | sha256: 8a27408e5f6c323480678daa83457734977e44f267636409a0c8abb439ab9fa1
 - tools/generar_guia_pdf.py | 23358 bytes | sha256: 2eaff29f2ce0aa86650b2ba60cd9d5006b4ca6997300051d32bfb198227345d9
 - tools/mapa.py | 1205 bytes | sha256: 6fc22fc29c48d0c5565b074bbca936d9275d792c7ece442f1a5b69a40dca9b44
 - tools/sincronizar_version.py | 853 bytes | sha256: ef332cdbecd7f3a099a37b091b841b758294881e938102fb718d2dc5ff90e572
-- worker.js | 78153 bytes | sha256: b3f71d6e722c6a2505291c378b89b3f0d0839942ae68abc12c3d91f2cfb7add0
+- worker.js | 78609 bytes | sha256: ef48b5f8aa1d068d96ac15ce4c78d4fd5725f3fcc0240de762a80f653a1c22fd
 
 ARCHIVOS OMITIDOS (binarios, minificados o >2 MB):
 - .agents/REGISTRO_CONFIG_ANTIGRAVITY.md (metadato o carpeta interna excluida)
@@ -181,7 +181,7 @@ PWA privada y local-first para unificar bancos, exchanges (KuCoin, Kraken, Binan
 - `tests/worker_smoke.mjs`: pruebas de rutas, CORS, TOKEN y KV del Worker `w6`.
 - `tools/`: generación de mapa y sincronización de versión.
 ===== END FILE: CONTEXTO_FINANZAS.md =====
-===== FILE: MAPA_DEL_CODIGO.md | sha256: a61fe795eb5be0393b4197967e793d7ac11e385a3df5a0864342e8ed1b9c4b7c | sha256_lf: fddd315ef8c691d41b9a8ac7ef89b76a2090c5de4ea35d60a3c9bd33e8b98ea3 | eol: crlf =====
+===== FILE: MAPA_DEL_CODIGO.md | sha256: 3ac80bd7cde13ae28b08f292d20b3881d083f6ac25544603bd8a4944bd3df880 | sha256_lf: 7dc6135f2a84da377d257e4128a848c5160d9473b95229cd60e5ededa9504ab0 | eol: crlf =====
 # MAPA DEL CÓDIGO · Finanzas v12
 
 Generado automáticamente a partir de los módulos `js/*.js`.
@@ -203,32 +203,32 @@ Generado automáticamente a partir de los módulos `js/*.js`.
 - `defaults()` · js/state.js:117
 - `load()` · js/state.js:140
 - `migrate(o)` · js/state.js:145
-- `autoBackup()` · js/state.js:161
-- `backupInfo()` · js/state.js:169
-- `restoreAutomaticBackup()` · js/state.js:170
-- `save(sync = true)` · js/state.js:180
-- `stampChanges(before)` · js/state.js:185
-- `change(fn, msg)` · js/state.js:201
-- `undo()` · js/state.js:208
-- `toast(text, canUndo = false)` · js/state.js:217
-### Sincronización cifrada entre dispositivos · línea 222
-- `b64u(b)` · js/state.js:223
-- `syncKey()` · js/state.js:225
-- `syncId()` · js/state.js:226
-- `syncPayload()` · js/state.js:227
-- `encrypt(obj)` · js/state.js:228
-- `decrypt(s)` · js/state.js:234
-- `mergeStates(local, remote)` · js/state.js:239
-- `scheduleSync(ms = 1500)` · js/state.js:270
-- `syncNow(manual = false)` · js/state.js:271
-- `ago(t)` · js/state.js:326
-- `paintSync()` · js/state.js:327
-- `pairLink()` · js/state.js:340
-- `readPair()` · js/state.js:346
-- `instKey(a)` · js/state.js:377
-- `assetColor(sym)` · js/state.js:386
-- `catInitials(c)` · js/state.js:392
-- `initials(s)` · js/state.js:396
+- `autoBackup(force = false)` · js/state.js:161
+- `backupInfo()` · js/state.js:176
+- `restoreAutomaticBackup()` · js/state.js:177
+- `save(sync = true)` · js/state.js:187
+- `stampChanges(before)` · js/state.js:192
+- `change(fn, msg)` · js/state.js:208
+- `undo()` · js/state.js:215
+- `toast(text, canUndo = false)` · js/state.js:224
+### Sincronización cifrada entre dispositivos · línea 229
+- `b64u(b)` · js/state.js:230
+- `syncKey()` · js/state.js:232
+- `syncId()` · js/state.js:233
+- `syncPayload()` · js/state.js:234
+- `encrypt(obj)` · js/state.js:235
+- `decrypt(s)` · js/state.js:241
+- `mergeStates(local, remote)` · js/state.js:246
+- `scheduleSync(ms = 1500)` · js/state.js:277
+- `syncNow(manual = false)` · js/state.js:278
+- `ago(t)` · js/state.js:333
+- `paintSync()` · js/state.js:334
+- `pairLink()` · js/state.js:347
+- `readPair()` · js/state.js:353
+- `instKey(a)` · js/state.js:384
+- `assetColor(sym)` · js/state.js:393
+- `catInitials(c)` · js/state.js:399
+- `initials(s)` · js/state.js:403
 
 ## js/finance.js
 ### Categorías, finanzas, cartera, derivados, análisis y fiscalidad España · línea 1
@@ -365,13 +365,15 @@ Generado automáticamente a partir de los módulos `js/*.js`.
 - `purgeBankExcelForAccount(acc, opts = { removeSiblingExcelAccounts: tru)` · js/connectors.js:148
 - `purgeBankExcelByAccId(accId)` · js/connectors.js:176
 - `reconcileEnableBankingAccounts()` · js/connectors.js:187
-- `openBankConnectModal(initialFilter = '')` · js/connectors.js:220
-- `startBankAuth(aspspName, country, maxValidSec = 0)` · js/connectors.js:260
-- `quickAuthorizeSantander()` · js/connectors.js:274
-- `handleBankCallback()` · js/connectors.js:290
-- `syncConnectedBanks(manual = false, opts = {})` · js/connectors.js:347
-- `saveVaultCredentials(group, opts = {})` · js/connectors.js:550
-- `openConnectHub(initialTab = 'bancos')` · js/connectors.js:613
+- `openBankConnectModal(initialFilter = '')` · js/connectors.js:221
+- `startBankAuth(aspspName, country, maxValidSec = 0)` · js/connectors.js:261
+- `quickAuthorizeSantander()` · js/connectors.js:275
+- `handleBankCallback()` · js/connectors.js:291
+- `syncConnectedBanks(manual = false, opts = {})` · js/connectors.js:348
+- `saveVaultCredentials(group, opts = {})` · js/connectors.js:559
+- `openConnectHub(initialTab = 'bancos')` · js/connectors.js:622
+- `openCloudBackups()` · js/connectors.js:846
+- `restoreCloudBackup(ts)` · js/connectors.js:861
 
 ## js/strategy.js
 ### Plan Interactivo Multi-Exchange (OKX + Kraken Spot/Margen/Futuros) · línea 1
@@ -519,9 +521,9 @@ Generado automáticamente a partir de los módulos `js/*.js`.
 ### Acciones centralizadas · línea 533
 - `confirmTwice(el)` · js/app.js:534
 - `act(a, el)` · js/app.js:536
-- `afterRender()` · js/app.js:882
-- `refreshAll(force)` · js/app.js:914
-- `init()` · js/app.js:925
+- `afterRender()` · js/app.js:885
+- `refreshAll(force)` · js/app.js:917
+- `init()` · js/app.js:928
 ===== END FILE: MAPA_DEL_CODIGO.md =====
 ===== FILE: README.md | sha256: a02b5735fe02601ec9ae833d761a2511c19852192945462ab4b4660cb643b533 | sha256_lf: 62a67b11436feddca7b6720f673a72a021fb7829f8735e0876c9e0994d4c2f16 | eol: crlf =====
 # Finanzas v12 · Centro de Control Financiero
@@ -575,7 +577,7 @@ INSTRUCCIONES DEL ZIP DE VUELTA (DESDE CERO):
 - Entrega un ZIP llamado: COPILOT_A_ANTIGRAVITY_YYYYMMDD-HHMMSS-finanzas-<6hex>.zip
 - Incluye HANDOFF.json con:
   - protocol_version: "1.1", direction: "copilot_to_antigravity", origin_mode: "copilot_from_scratch"
-  - project: "Finanzas", repo_url: "https://github.com/BioPeat/Finanzas.git", branch: "main", source_commit: "c164e9b9f5793c202b2aac45c5a476a0b0915809"
+  - project: "Finanzas", repo_url: "https://github.com/BioPeat/Finanzas.git", branch: "main", source_commit: "9ec80c24d5f24ac5cd9cfcc2373d1aa8fc6d5b83"
   - task_id único (>=8 chars), created_at, objective, files (con sha256 en minúsculas)
 - Incluye RESPUESTA.md, PRUEBAS.md y, si hay cambios, PATCH.diff y/o files/ (deleted_files opcional).
 - PROHIBIDO: ejecutables binarios, scripts no declarados, rutas .. o absolutas, secretos o rutas locales.

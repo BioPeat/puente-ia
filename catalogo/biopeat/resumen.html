@@ -4,8 +4,8 @@
 - **Repositorio:** https://github.com/BioPeat/biopeat.git
 - **App publicada:** https://biopeat.github.io/biopeat/
 - **Rama:** `main`
-- **Commit actual (`source_commit`):** `da88ee258753937a173377074e82e278c4708958`
-- **Sincronizado (UTC):** 2026-12-08T18:52:27.091811+00:00
+- **Commit actual (`source_commit`):** `2a36063c984e19e06007df022520734f51210523`
+- **Sincronizado (UTC):** 2026-12-08T19:07:31.969287+00:00
 - **Archivos de texto legibles incluidos:** 28
 
 ## Lectura rápida recomendada (para empezar desde cero en Copilot)
@@ -21,13 +21,13 @@
 |---|---:|---|
 | [.agents/skills/revisar-sugerencias/SKILL.md](files/.agents/skills/revisar-sugerencias/SKILL.md) | 1933 | `d986215ce777` |
 | [.github/dependabot.yml](files/.github/dependabot.yml) | 124 | `6d3e5533cf54` |
-| [.github/workflows/check.yml](files/.github/workflows/check.yml) | 1266 | `2add985fa9b1` |
+| [.github/workflows/check.yml](files/.github/workflows/check.yml) | 1418 | `db0e76999b8f` |
 | [.gitignore](files/.gitignore) | 81 | `87a336be4a82` |
-| [AGENTS.md](files/AGENTS.md) | 13790 | `349b0cd995cd` |
+| [AGENTS.md](files/AGENTS.md) | 13178 | `111a5f06f95b` |
 | [CONTEXTO_BIOPEAT.md](files/CONTEXTO_BIOPEAT.md) | 22219 | `51d1e0cbf662` |
-| [MAPA_DEL_CODIGO.md](files/MAPA_DEL_CODIGO.md) | 26821 | `ebbb0bde2101` |
-| [README.md](files/README.md) | 2127 | `e3ea3c69da4d` |
-| [assets/app.js](files/assets/app.js) | 535699 | `ff3d7543fdff` |
+| [MAPA_DEL_CODIGO.md](files/MAPA_DEL_CODIGO.md) | 26866 | `84187d35f52b` |
+| [README.md](files/README.md) | 2089 | `f62543be3948` |
+| [assets/app.js](files/assets/app.js) | 537873 | `8a9e4a10e7f9` |
 | [assets/data.js](files/assets/data.js) | 54511 | `066be91fc8be` |
 | [assets/i18n-en.js](files/assets/i18n-en.js) | 166789 | `a6fc590fa58d` |
 | [assets/styles.css](files/assets/styles.css) | 244609 | `d5a7bd5b335b` |
@@ -37,7 +37,7 @@
 | [index.html](files/index.html) | 67514 | `fd893742e50b` |
 | [inicio.html](files/inicio.html) | 77288 | `863b7effd288` |
 | [manifest.json](files/manifest.json) | 1402 | `eb83895441a2` |
-| [privacy.html](files/privacy.html) | 7858 | `8eb08a48938f` |
+| [privacy.html](files/privacy.html) | 7770 | `a9cfdf117af2` |
 | [sw.js](files/sw.js) | 2625 | `3dcd00bd5546` |
 | [terms.html](files/terms.html) | 8400 | `c617755ee928` |
 | [tests/datos_prueba.json](files/tests/datos_prueba.json) | 52526 | `db66997bbe34` |

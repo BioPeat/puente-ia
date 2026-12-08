@@ -4,11 +4,11 @@
   "repo_url": "https://github.com/BioPeat/biopeat.git",
   "pages_url": "https://biopeat.github.io/biopeat/",
   "branch": "main",
-  "commit": "da88ee258753937a173377074e82e278c4708958",
+  "commit": "2a36063c984e19e06007df022520734f51210523",
   "dirty_local": false,
   "public": true,
   "status": "synced",
-  "synced_at": "2026-12-08T18:52:27.091811+00:00",
+  "synced_at": "2026-12-08T19:07:31.969287+00:00",
   "file_count": 28,
   "omitted_count": 3,
   "estado_txt_path": "catalogo/biopeat/ESTADO_biopeat.txt",
@@ -25,8 +25,8 @@
     },
     {
       "path": ".github/workflows/check.yml",
-      "size": 1266,
-      "sha256": "2add985fa9b1e358403b6185881a451a9bb090fb7f4d5e0797da4f49bcf52e60"
+      "size": 1418,
+      "sha256": "db0e76999b8f0b825662dad8fd56679bb118b89b4ecca70eb271ee198db4a2dd"
     },
     {
       "path": ".gitignore",
@@ -35,8 +35,8 @@
     },
     {
       "path": "AGENTS.md",
-      "size": 13790,
-      "sha256": "349b0cd995cd929f34596e45c88aabd370a29f67953dd67dbe30e49f6c777531"
+      "size": 13178,
+      "sha256": "111a5f06f95b31abba3b5432c875ade769b77fd203ca51df9562f5efcfd43e14"
     },
     {
       "path": "CONTEXTO_BIOPEAT.md",
@@ -45,18 +45,18 @@
     },
     {
       "path": "MAPA_DEL_CODIGO.md",
-      "size": 26821,
-      "sha256": "ebbb0bde2101b3fa2ff8a66c357a8e8e9621bbfd17391096af660b87d6916e2b"
+      "size": 26866,
+      "sha256": "84187d35f52bd0cc1a00212cb558207beb72fdb223790712b69aac6c93da91ab"
     },
     {
       "path": "README.md",
-      "size": 2127,
-      "sha256": "e3ea3c69da4decbe0f02cec2b59e59d993e3feb644da79c3b3d55ebfa9016cd1"
+      "size": 2089,
+      "sha256": "f62543be3948c157ff158b9664fedd97dc4f42151b17737e2ac1519f2ed64775"
     },
     {
       "path": "assets/app.js",
-      "size": 535699,
-      "sha256": "ff3d7543fdff373cad143cbb904fbfec587fe31ca12995d497959ae719047efb"
+      "size": 537873,
+      "sha256": "8a9e4a10e7f9464f531494d61f982cb9257ca6ef21eae8f1209f339834c08c00"
     },
     {
       "path": "assets/data.js",
@@ -105,8 +105,8 @@
     },
     {
       "path": "privacy.html",
-      "size": 7858,
-      "sha256": "8eb08a48938fdc0f20892db7674c60ce2626459bf68e2b26fecd3bafb4abe2b2"
+      "size": 7770,
+      "sha256": "a9cfdf117af2b1fe5cd18bd173d0db3df20df87c01bcf5e439533e724a42d169"
     },
     {
       "path": "sw.js",

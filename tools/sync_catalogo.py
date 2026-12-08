@@ -284,6 +284,12 @@ def run_sync(bridge: Path, force: bool = False) -> int:
             branch = src_info.get("branch", "main")
             is_public = bool(src_info.get("public", False))
             if not is_public:
+                proj_cat = bridge / "catalogo" / slug
+                if proj_cat.exists():
+                    shutil.rmtree(proj_cat)
+                    changed_any = True
+                if existing_cat.get(slug) is not None:
+                    changed_any = True
                 entries.append({
                     "name": name, "slug": slug, "repo_url": repo_url, "pages_url": pages_url,
                     "public": False, "status": "private_not_mirrored", "synced_at": now.isoformat(),

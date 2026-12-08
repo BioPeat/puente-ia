@@ -4,169 +4,169 @@
   "repo_url": "https://github.com/BioPeat/Finanzas.git",
   "pages_url": "https://biopeat.github.io/Finanzas/",
   "branch": "main",
-  "commit": "3a0b9d3e5d13547ce21ba8cd3defd24a7891046d",
+  "commit": "c164e9b9f5793c202b2aac45c5a476a0b0915809",
   "dirty_local": false,
   "public": true,
   "status": "synced",
-  "synced_at": "2026-12-01T22:34:12.180020+00:00",
+  "synced_at": "2026-12-08T18:52:27.091811+00:00",
   "file_count": 31,
   "omitted_count": 7,
   "estado_txt_path": "catalogo/finanzas/ESTADO_finanzas.txt",
   "files": [
     {
       "path": ".agents/skills/verificar-cambios/SKILL.md",
-      "size": 3458,
-      "sha256": "135620ec4f86abccc7124641dfcb5b19cb2ec8c5e87254c8837c3de3538ed11d"
+      "size": 3507,
+      "sha256": "cb08613e6b000541c811913789a8cb2947736b250962b7519bebf45e8a398ead"
     },
     {
       "path": ".agents/skills/verificar-cambios/scripts/check-static.mjs",
-      "size": 4693,
-      "sha256": "ae23a2b3fb817fe3a26adeb82347b7fb20b435489b6388c270bfc84cb88de313"
+      "size": 4826,
+      "sha256": "ce8140463e8c855c5d86c68ea1c499e2aa3ee416a7bbac933fd76718b44b1dcd"
     },
     {
       "path": ".github/workflows/check.yml",
-      "size": 1144,
-      "sha256": "ed171fd9a9ac911cca35b84a0f5d79b5b3bc143dd83e18ccff53aea7c58cac18"
+      "size": 1332,
+      "sha256": "080b2d63d545feca4251018fe87fd26c05b1d90e8c446b32cb90c95f858ca9f6"
     },
     {
       "path": ".gitignore",
-      "size": 269,
-      "sha256": "aa309fc1076e6ccdc97f9261274437f6322caca06b74ebc1105f6cc4e8bad0c5"
+      "size": 287,
+      "sha256": "6e91f9e3258f7b22878016406e5ec6e2c38803ee4e8ce5c520c8f3ca14a780ce"
     },
     {
       "path": "AGENTS.md",
-      "size": 6307,
-      "sha256": "b32b2aaadc95bdfbea9f1f0128b2f0297fd1a3077e2489c8181eb020142d688f"
+      "size": 6371,
+      "sha256": "765a9d8de8c91a37b22468c4a82388862540fb607def7ed62ecba99af6f18bcc"
     },
     {
       "path": "CONTEXTO_FINANZAS.md",
-      "size": 2556,
-      "sha256": "1ddfca0ae9922ddfb7d17e261f8dafc9a0acb6d33cb6d69e29088f37ad787a2b"
+      "size": 2587,
+      "sha256": "910e917c7ee2ed0fd753628fc24546fe0e2a4a49dd863aa593c1522a2a3a7915"
     },
     {
       "path": "MAPA_DEL_CODIGO.md",
-      "size": 14487,
-      "sha256": "87e3b5244178da378e71aee719df4d1f1cfea4f3b0f9909301ea03f3b5a3fb00"
+      "size": 15838,
+      "sha256": "a61fe795eb5be0393b4197967e793d7ac11e385a3df5a0864342e8ed1b9c4b7c"
     },
     {
       "path": "README.md",
-      "size": 2329,
-      "sha256": "62a67b11436feddca7b6720f673a72a021fb7829f8735e0876c9e0994d4c2f16"
+      "size": 2369,
+      "sha256": "a02b5735fe02601ec9ae833d761a2511c19852192945462ab4b4660cb643b533"
     },
     {
       "path": "actualizar.html",
-      "size": 2455,
-      "sha256": "3dcfe8a490fdec298f11708559d963ac911af6c898f4c3bd9c8ce5937c43b844"
+      "size": 2488,
+      "sha256": "7b6024997066ba203a0be99299d428b2474f71c06e9d33897820652d390f534d"
     },
     {
       "path": "css/app.css",
-      "size": 57565,
-      "sha256": "27665326b4774a86d948f0332e5c15ca50a55305ec70cf956476eaaf2fe2f6bf"
+      "size": 65113,
+      "sha256": "9eb36cd04a2c679b8852fcb5b3a23650b9caaa668dea7a9c9717820cad2ef078"
     },
     {
       "path": "index.html",
-      "size": 5884,
-      "sha256": "2e932ad1fc362d762a22cc401ec66dd7eb5550764da7aaa7b189d03c9187a03b"
+      "size": 5974,
+      "sha256": "0dbc1d01fa227cda5f0dd3b6b642f658f1a764c5548574e1cc58130f0215d7aa"
     },
     {
       "path": "js/ai.js",
-      "size": 16618,
-      "sha256": "3189fb33f687d6163b3ac104549f1a2afe641cfc9f15b05a4dceca3ee9cbaf9b"
+      "size": 16870,
+      "sha256": "55cb10c827f58b4624fabd66dfc0b6011cc2520df765f4f0cc37b79ab6a26221"
     },
     {
       "path": "js/app.js",
-      "size": 67401,
-      "sha256": "e6fd163e00826b0303333077b4e106cb2e2cd05b203b0791a5b06f2bfb95256f"
+      "size": 75860,
+      "sha256": "1a36aeb84c6d06da07fac861df336d0fa19e2507043cbe4c29886e5975c67e80"
     },
     {
       "path": "js/charts.js",
-      "size": 24116,
-      "sha256": "a57327d0eeb70d48632c8d8267b2e4dc4e54de912a78d0d954d1c075ee91d821"
+      "size": 24382,
+      "sha256": "ae528ba2f86d0d950055ffb1781c5abde436248a2496407758535b6f3f64e710"
     },
     {
       "path": "js/connectors.js",
-      "size": 51443,
-      "sha256": "fd2b1309f4d1dbf40a7ac7c6367613960e88bd5edc12b087c457451b2179d71a"
+      "size": 54561,
+      "sha256": "757898761d93aef295bf14cf2fdeba1bbd61c17e7b4b6d15449ff3861b7f1347"
     },
     {
       "path": "js/finance.js",
-      "size": 38975,
-      "sha256": "41f7f0a2595b0f542f59242b6d28c01141f6d2c521b4dd83174334195e884a9e"
+      "size": 40255,
+      "sha256": "3dbcbbf9b05ca8e00aed560ab9e3fb1be8b5168054ed8abb0c1df5d31740b87e"
     },
     {
       "path": "js/importers.js",
-      "size": 29381,
-      "sha256": "3f332949fde739377b9e0d9531c223942d089340f8a1173cbb87b1aac2b1520f"
+      "size": 33702,
+      "sha256": "94b6c9c494db2bb569d3a6d14b5b4360afa8094509562e0c6ec3ac6b99e2e457"
     },
     {
       "path": "js/live.js",
-      "size": 13778,
-      "sha256": "670419cf7290242abcc3bc3bb346f7560e2cece53b558a37170203541f1b6782"
+      "size": 18499,
+      "sha256": "fc36b7f7510ddce8aab8c8c4da65a934be875acd003a2f46d5875ebccbf6f082"
     },
     {
       "path": "js/state.js",
-      "size": 28590,
-      "sha256": "0065bddddf260d4fb1501b5244aa4da4b4bb85ab17f67e5602dd157803b8d7da"
+      "size": 29210,
+      "sha256": "805bd12b3944fc796e708460f2695bf5d26af8bcc1d982fa8b490dfa23c6e16e"
     },
     {
       "path": "js/strategy.js",
-      "size": 37381,
-      "sha256": "95655291b70809a502f38824f57c4eb62f4f1019455dd52789fcdedd190c2aaa"
+      "size": 40175,
+      "sha256": "c0aca37c843b9185a691fd9fc69ae5b92f656eb0f4bea6c9fdf09e7eb0a18295"
     },
     {
       "path": "js/views-desktop.js",
-      "size": 75845,
-      "sha256": "cf5c289f74392b1b61185502cfe985b083186558de933c49aad50186c0aed5f3"
+      "size": 83070,
+      "sha256": "ee0f6432cd9d41a539a365cc0f3488525192d5034c36685793fe23e8b750813a"
     },
     {
       "path": "js/views-mobile.js",
-      "size": 23478,
-      "sha256": "72a44e5775f7152039dcb4ddfd45f63db4cfebee546f248503b23df58d36a9c9"
+      "size": 22117,
+      "sha256": "05e4700eeba76357c920a1d80e01cd685725fd08b01258e1919d795288e84923"
     },
     {
       "path": "manifest.json",
-      "size": 1708,
-      "sha256": "bf9fd1047637f22e40a432012cf06a7b83f6b48ab6573f408df080f899447673"
+      "size": 1790,
+      "sha256": "80bd694d4b57ba56dd836a6439f7c06bf24a01ec3b09b0fc2eecd4f3dd3e04e1"
     },
     {
       "path": "sw.js",
-      "size": 1439,
-      "sha256": "f85290889c7adc28b6a4ad6662ebcd52c56691c72c3041d0e14063789a1be552"
+      "size": 1482,
+      "sha256": "6a46baf0240701817eaa06b40084f0976e5754d0eb3854997b8975bfd391a88f"
     },
     {
       "path": "tests/smoke.py",
-      "size": 24845,
-      "sha256": "de91706637dc7cef626c1c869bf9d83165665fd270fac5fceb6823566a4aac20"
+      "size": 28278,
+      "sha256": "7656f779aadae542d24dcd876432e39336fff2ceaf1ee92cb7c5f6bb617b07af"
     },
     {
       "path": "tests/worker_smoke.mjs",
-      "size": 25669,
-      "sha256": "8222434517d3b1a35673489360f26c55c80bfd9aa2844e71c490191a5be537c8"
+      "size": 27651,
+      "sha256": "7ba69ef35d29b0bc74b4cd81d7126bb322b3ccdea6e317c1110fa4babf2c9683"
     },
     {
       "path": "tools/generar_capturas.py",
-      "size": 6030,
-      "sha256": "df6106b0d14ab771c76507f651937fa56c7b76d6a7b1fec6f140f3d542e8cc7b"
+      "size": 6081,
+      "sha256": "8a27408e5f6c323480678daa83457734977e44f267636409a0c8abb439ab9fa1"
     },
     {
       "path": "tools/generar_guia_pdf.py",
-      "size": 23187,
-      "sha256": "549827a53a3c93d9a86d2723b2f8a55883f70fff54835a787858bba2e1f74f7b"
+      "size": 23358,
+      "sha256": "2eaff29f2ce0aa86650b2ba60cd9d5006b4ca6997300051d32bfb198227345d9"
     },
     {
       "path": "tools/mapa.py",
-      "size": 1177,
-      "sha256": "a9bab383db70ebb573ac1ff4cd30f5cd27c646843c74feba61ee3324c3cf33af"
+      "size": 1205,
+      "sha256": "6fc22fc29c48d0c5565b074bbca936d9275d792c7ece442f1a5b69a40dca9b44"
     },
     {
       "path": "tools/sincronizar_version.py",
-      "size": 837,
-      "sha256": "066a867b2f3003c20bfb6e06b1ec7a44f74257ce3fc4bbf65355357d481b5005"
+      "size": 853,
+      "sha256": "ef332cdbecd7f3a099a37b091b841b758294881e938102fb718d2dc5ff90e572"
     },
     {
       "path": "worker.js",
-      "size": 70990,
-      "sha256": "58862567db846c28393284285532e1a5aee06e0e393edc5cfbd281f7a22da215"
+      "size": 78153,
+      "sha256": "b3f71d6e722c6a2505291c378b89b3f0d0839942ae68abc12c3d91f2cfb7add0"
     }
   ],
   "omitted": [
@@ -192,12 +192,12 @@
     {
       "path": "tests/binance_ejemplo.csv",
       "reason": "binario o minificado",
-      "size": 1006
+      "size": 1020
     },
     {
       "path": "tests/kraken_ejemplo.csv",
       "reason": "binario o minificado",
-      "size": 466
+      "size": 471
     },
     {
       "path": "tests/santander_ejemplo.xlsx",

@@ -25,7 +25,7 @@
       "repo_url": "https://github.com/BioPeat/estadisticas.git",
       "pages_url": "https://biopeat.github.io/estadisticas/",
       "branch": "main",
-      "public": true
+      "public": false
     }
   ]
 }

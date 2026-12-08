@@ -1,14 +1,14 @@
 # Catálogo actual de repositorios públicos
 
-Actualizado (UTC): `2026-12-01T22:34:12.180020+00:00`
+Actualizado (UTC): `2026-12-08T18:52:27.091811+00:00`
 
 Usa este catálogo cuando pidas una tarea a Copilot **desde cero** (sin traspaso previo de Antigravity).
 
 | Proyecto | Visibilidad | Commit actual | Archivos | Enlaces |
 |---|---|---|---:|---|
-| biopeat | Público | `41fb6fe181` | 28 | [ESTADO.md](catalogo/biopeat/ESTADO.md) · [resumen.html](catalogo/biopeat/resumen.html) · [estado.json](catalogo/biopeat/estado.json) |
-| Finanzas | Público | `3a0b9d3e5d` | 31 | [ESTADO.md](catalogo/finanzas/ESTADO.md) · [resumen.html](catalogo/finanzas/resumen.html) · [estado.json](catalogo/finanzas/estado.json) |
-| estadisticas | Público | `b6d0d320d0` | 35 | [ESTADO.md](catalogo/estadisticas/ESTADO.md) · [resumen.html](catalogo/estadisticas/resumen.html) · [estado.json](catalogo/estadisticas/estado.json) |
+| biopeat | Público | `da88ee2587` | 28 | [ESTADO.md](catalogo/biopeat/ESTADO.md) · [resumen.html](catalogo/biopeat/resumen.html) · [estado.json](catalogo/biopeat/estado.json) |
+| Finanzas | Público | `c164e9b9f5` | 31 | [ESTADO.md](catalogo/finanzas/ESTADO.md) · [resumen.html](catalogo/finanzas/resumen.html) · [estado.json](catalogo/finanzas/estado.json) |
+| estadisticas | Privado | - | - | No copiado (usar PairDrop) |
 
 ## Regla para Copilot
 

@@ -1,6 +1,6 @@
 {
   "protocol_version": "1.1",
-  "updated_at": "2026-12-01T22:34:12.180020+00:00",
+  "updated_at": "2026-12-08T18:52:27.091811+00:00",
   "projects": [
     {
       "name": "biopeat",
@@ -8,11 +8,11 @@
       "repo_url": "https://github.com/BioPeat/biopeat.git",
       "pages_url": "https://biopeat.github.io/biopeat/",
       "branch": "main",
-      "commit": "41fb6fe181db97d25707d95365938efba016c7e4",
+      "commit": "da88ee258753937a173377074e82e278c4708958",
       "dirty_local": false,
       "public": true,
       "status": "synced",
-      "synced_at": "2026-11-29T13:19:13.712260+00:00",
+      "synced_at": "2026-12-08T18:52:27.091811+00:00",
       "file_count": 28,
       "omitted_count": 3,
       "estado_txt_path": "catalogo/biopeat/ESTADO_biopeat.txt",
@@ -33,11 +33,11 @@
       "repo_url": "https://github.com/BioPeat/Finanzas.git",
       "pages_url": "https://biopeat.github.io/Finanzas/",
       "branch": "main",
-      "commit": "3a0b9d3e5d13547ce21ba8cd3defd24a7891046d",
+      "commit": "c164e9b9f5793c202b2aac45c5a476a0b0915809",
       "dirty_local": false,
       "public": true,
       "status": "synced",
-      "synced_at": "2026-12-01T22:34:12.180020+00:00",
+      "synced_at": "2026-12-08T18:52:27.091811+00:00",
       "file_count": 31,
       "omitted_count": 7,
       "estado_txt_path": "catalogo/finanzas/ESTADO_finanzas.txt",
@@ -57,25 +57,9 @@
       "slug": "estadisticas",
       "repo_url": "https://github.com/BioPeat/estadisticas.git",
       "pages_url": "https://biopeat.github.io/estadisticas/",
-      "branch": "main",
-      "commit": "b6d0d320d02c5df920cc18fd259560de098f5a09",
-      "dirty_local": false,
-      "public": true,
-      "status": "synced",
-      "synced_at": "2026-12-01T22:34:12.180020+00:00",
-      "file_count": 35,
-      "omitted_count": 14,
-      "estado_txt_path": "catalogo/estadisticas/ESTADO_estadisticas.txt",
-      "urls": {
-        "pages_summary": "https://biopeat.github.io/puente-ia/catalogo/estadisticas/resumen.html",
-        "pages_state_json": "https://biopeat.github.io/puente-ia/catalogo/estadisticas/estado.json",
-        "pages_estado_txt": "https://biopeat.github.io/puente-ia/catalogo/estadisticas/ESTADO_estadisticas.txt",
-        "raw_state_md": "https://raw.githubusercontent.com/BioPeat/puente-ia/main/catalogo/estadisticas/ESTADO.md",
-        "raw_state_json": "https://raw.githubusercontent.com/BioPeat/puente-ia/main/catalogo/estadisticas/estado.json",
-        "raw_estado_txt": "https://raw.githubusercontent.com/BioPeat/puente-ia/main/catalogo/estadisticas/ESTADO_estadisticas.txt",
-        "raw_files_prefix": "https://raw.githubusercontent.com/BioPeat/puente-ia/main/catalogo/estadisticas/files/",
-        "pages_files_prefix": "https://biopeat.github.io/puente-ia/catalogo/estadisticas/files/"
-      }
+      "public": false,
+      "status": "private_not_mirrored",
+      "synced_at": "2026-12-08T18:52:27.091811+00:00"
     }
   ]
 }

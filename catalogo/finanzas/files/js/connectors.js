@@ -28,11 +28,11 @@ async function api(path, opts = {}) {
   let lastNetErr = null;
   for (let i = 0; i < bases.length; i++) {
     const base = bases[i], hasMore = i < bases.length - 1;
-    const ms = hasMore ? Math.min(opts.timeout || 20000, 7500) : (opts.timeout || 20000);
+    const ms = (hasMore && (!opts.timeout || opts.timeout <= 20000)) ? 7500 : (opts.timeout || 20000);
     const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), ms);
     try {
       const r = await fetch(base + path, { method: opts.method || 'GET', body: opts.body, headers: { 'X-Caudal-Token': state.settings.token || '', ...(opts.body ? { 'Content-Type': 'application/json' } : {}) }, signal: ctl.signal });
-      if (r.status >= 520 && r.status <= 530 && hasMore) continue;
+      if (((r.status >= 520 && r.status <= 530) || (r.status === 504 && (!opts.method || opts.method === 'GET'))) && hasMore) continue;
       const j = await r.json().catch(() => null);
       if (r.status === 401) throw httpErr((j && j.error) || 'El código TOKEN no coincide. Revísalo en Ajustes.', r.status, j);
       if (r.status === 403) throw httpErr('Origen bloqueado. En Cloudflare, ALLOWED_ORIGIN debe ser exactamente ' + location.origin + ' (sin barra final). Guarda y vuelve a desplegar el Worker.', r.status, j);
@@ -394,20 +394,66 @@ async function syncConnectedBanks(manual = false, opts = {}) {
         a.ebBalTs = Date.now();
         updated++;
       }
-      const seenExt = new Set(state.tx.filter(t => t.acc === a.id && t.extId).map(t => t.extId));
+      const seenExt = new Map();
+      const seenAccKey = new Map();
+      const ebExisting = [];
+      for (const t of state.tx) {
+        if (t.acc !== a.id) continue;
+        if (t.extId) seenExt.set(t.extId, t);
+        seenAccKey.set(txKey(t), t);
+        if (t.src === 'enablebanking') ebExisting.push(t);
+      }
+      const matchedExisting = new Set();
       (res.tx || []).forEach((p, i) => {
-        if (p.id && seenExt.has(p.id)) return;
         const balVal = p.bal != null && isFinite(p.bal) ? round(p.bal) : null;
+        if (p.id && seenExt.has(p.id)) {
+          const old = seenExt.get(p.id);
+          matchedExisting.add(old.id);
+          if (old.bal == null && balVal != null) { old.bal = balVal; structural = true; }
+          return;
+        }
         const t = { id: 't_' + uid() + i, acc: a.id, date: p.date, desc: p.desc, amount: round(p.amount), bal: balVal, ord: i, src: 'enablebanking', ...(p.id ? { extId: p.id } : {}) };
         t.cat = categorize(t);
         const k = txKey(t);
-        if (seenKey.has(k)) return;
+        if (seenKey.has(k) || seenAccKey.has(k)) {
+          const old = seenAccKey.get(k);
+          if (old) {
+            matchedExisting.add(old.id);
+            if (!old.extId && p.id) { old.extId = p.id; seenExt.set(p.id, old); }
+          }
+          return;
+        }
+        // Reconciliar movimiento provisional que cambió de fecha al liquidarse (p. ej. sáb 28 -> lun 30)
+        const normP = typeof txNormDesc === 'function' ? txNormDesc(p.desc) : '';
+        const settledMatch = typeof txDaysDiff === 'function' ? ebExisting.find(old =>
+          !matchedExisting.has(old.id)
+          && old.date !== t.date
+          && (!old.extId || !p.id || old.extId === p.id)
+          && (old.bal == null || balVal == null || Math.abs(old.bal - balVal) < 0.005)
+          && Math.abs((+old.amount || 0) - t.amount) < 0.005
+          && normP.length >= 4 && txNormDesc(old.desc) === normP
+          && txDaysDiff(old.date, t.date) <= 4
+        ) : null;
+        if (settledMatch) {
+          matchedExisting.add(settledMatch.id);
+          if (settledMatch.date !== t.date) { settledMatch.date = t.date; structural = true; }
+          if (p.id && settledMatch.extId !== p.id) { settledMatch.extId = p.id; seenExt.set(p.id, settledMatch); structural = true; }
+          if (balVal != null && settledMatch.bal !== balVal) { settledMatch.bal = balVal; structural = true; }
+          settledMatch.ord = i;
+          seenKey.add(txKey(settledMatch));
+          return;
+        }
         seenKey.add(k);
-        if (p.id) seenExt.add(p.id);
+        seenAccKey.set(k, t);
+        if (p.id) seenExt.set(p.id, t);
         state.tx.push(t);
         added++;
         structural = true;
       });
+      if (!res.warnings?.length && (res.tx || []).length && typeof dedupeBankTransactions === 'function') {
+        const cleaned = dedupeBankTransactions(state, { markDeleted: true, onlyAccId: a.id, onlyEb: true });
+        if (cleaned > 0) structural = true;
+      }
     }
     const ebPrefix = new RegExp('^(' + ebAccs.map(a => a.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + '):');
     state.apiErrors = [...(state.apiErrors || []).filter(e => !ebPrefix.test(e) && !/^Bancos PSD2:/i.test(e)), ...bankErrs];

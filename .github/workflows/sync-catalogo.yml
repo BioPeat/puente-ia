@@ -13,10 +13,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout puente-ia
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Configurar Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
@@ -28,7 +28,7 @@ jobs:
           if [ -n "$(git status --porcelain)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add CATALOGO.md catalogo.json catalogo.html START.md index.html catalogo/
+            git add -A CATALOGO.md catalogo.json catalogo.html START.md index.html catalogo/
             git commit -m "chore: sincronizar catalogo de repositorios publicos"
             git push
           else

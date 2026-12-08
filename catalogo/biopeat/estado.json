@@ -4,119 +4,119 @@
   "repo_url": "https://github.com/BioPeat/biopeat.git",
   "pages_url": "https://biopeat.github.io/biopeat/",
   "branch": "main",
-  "commit": "41fb6fe181db97d25707d95365938efba016c7e4",
+  "commit": "da88ee258753937a173377074e82e278c4708958",
   "dirty_local": false,
   "public": true,
   "status": "synced",
-  "synced_at": "2026-11-29T13:19:13.712260+00:00",
+  "synced_at": "2026-12-08T18:52:27.091811+00:00",
   "file_count": 28,
   "omitted_count": 3,
   "estado_txt_path": "catalogo/biopeat/ESTADO_biopeat.txt",
   "files": [
     {
       "path": ".agents/skills/revisar-sugerencias/SKILL.md",
-      "size": 1899,
-      "sha256": "74c5ff01d0839be81c35976cf51214ade77a06a6101ee7601ac3bd9785ccfb04"
+      "size": 1933,
+      "sha256": "d986215ce7779eede4eec55f59896ee1afc13f37410463ae43ceede8bbcc6c84"
     },
     {
       "path": ".github/dependabot.yml",
-      "size": 118,
-      "sha256": "883b95e3be554fbadd92b315e4a8c6ea6ca688b64924e22dd61222b07f683507"
+      "size": 124,
+      "sha256": "6d3e5533cf5470324a31108d0675958239a6f79146f5afd6aee7cfdb02be78e3"
     },
     {
       "path": ".github/workflows/check.yml",
-      "size": 1155,
-      "sha256": "5bbdf962382a98d33dc3ba9a04fdfefde2634251e2be9f1dba20d7fced074233"
+      "size": 1266,
+      "sha256": "2add985fa9b1e358403b6185881a451a9bb090fb7f4d5e0797da4f49bcf52e60"
     },
     {
       "path": ".gitignore",
-      "size": 74,
-      "sha256": "d7bf38035f09071bb2f47e901987c34846fa2d530627c1938be4c3e1202d0cf0"
+      "size": 81,
+      "sha256": "87a336be4a82d054739ea466972cd8f8f74f918f5b045b62186a3a02a98729e4"
     },
     {
       "path": "AGENTS.md",
-      "size": 13704,
-      "sha256": "c7aee38215ea878fec5b13291e6479677e97ad573bd9f8a223045812bb5a0070"
+      "size": 13790,
+      "sha256": "349b0cd995cd929f34596e45c88aabd370a29f67953dd67dbe30e49f6c777531"
     },
     {
       "path": "CONTEXTO_BIOPEAT.md",
-      "size": 22083,
-      "sha256": "ac1ea712ac5fadfb5af0e81d0df8bb4ed5b51540bd0b765ef4c08e7e4ceb57ec"
+      "size": 22219,
+      "sha256": "51d1e0cbf6629a1f0216a0b57e7f015af4fbc45820b9b0e616fa06b74bc202e8"
     },
     {
       "path": "MAPA_DEL_CODIGO.md",
-      "size": 26185,
-      "sha256": "89c2ee98bb540a9877494f841a684d2c4cfbb3809f46ee1a0adf0f7b23b136b6"
+      "size": 26821,
+      "sha256": "ebbb0bde2101b3fa2ff8a66c357a8e8e9621bbfd17391096af660b87d6916e2b"
     },
     {
       "path": "README.md",
-      "size": 2113,
-      "sha256": "f5e5a1b342b351dfa236d8a9ffce6439650353c45ea7ffb0a7d056d43ab76074"
+      "size": 2127,
+      "sha256": "e3ea3c69da4decbe0f02cec2b59e59d993e3feb644da79c3b3d55ebfa9016cd1"
     },
     {
       "path": "assets/app.js",
-      "size": 529637,
-      "sha256": "7c64c283c98daf24864248face592e310747383e46ffe477e2199f772c1103a0"
+      "size": 535699,
+      "sha256": "ff3d7543fdff373cad143cbb904fbfec587fe31ca12995d497959ae719047efb"
     },
     {
       "path": "assets/data.js",
-      "size": 54290,
-      "sha256": "4be26c4f274f512bc52b2ba05a982fe7da5728e8cae78e62b370c21fd78c421a"
+      "size": 54511,
+      "sha256": "066be91fc8bed687d1cca174104501ca9945cb124e22a755a6c72bcd91d52fba"
     },
     {
       "path": "assets/i18n-en.js",
-      "size": 164841,
-      "sha256": "3e3b8142e306b975ebc091fd35b13452dcd84637654f321469b8fa154d7fd377"
+      "size": 166789,
+      "sha256": "a6fc590fa58dcca51ba9c201618188fb0fbe1a409c1bd54c867de70c8b55ec1d"
     },
     {
       "path": "assets/styles.css",
-      "size": 238134,
-      "sha256": "e0ed9dc31403e0d09b284caf8cb7ab47cf4026bfa7812c0a0fd24723f255c60a"
+      "size": 244609,
+      "sha256": "d5a7bd5b335bc9ec8c303bb9a4941daf88d184126acbb20e1551d38955fcd793"
     },
     {
       "path": "cloudflare/config.json",
-      "size": 323,
-      "sha256": "585093498f7646a334ff7c60c76e98325b27b9ce6fc9f54c479d59e25e50c40e"
+      "size": 332,
+      "sha256": "5db841735f7f07631c34fa6fc3f6ca7e6d5761e982236ea97cd9da6b400a13ca"
     },
     {
       "path": "cloudflare/schema.sql",
-      "size": 1566,
-      "sha256": "9fa7e8e05ed202bbf4d2c59c84b84b97497b0c41ad0f7fdc7bffe8e754e3640a"
+      "size": 1619,
+      "sha256": "621d5c7d9ac8030eaf06d08ab048916c269f2292d5a2d3b18d484865ae53d0a5"
     },
     {
       "path": "cloudflare/worker.js",
-      "size": 44835,
-      "sha256": "e7ad73ba0d8c933ebdb34896b56c0798938878350e3768538a1683f4a6a604cc"
+      "size": 46497,
+      "sha256": "4f9afe5847b38844e39bf4a0d66fdeba2a5b324e425190ff7570bb3860cf0ebd"
     },
     {
       "path": "index.html",
-      "size": 67464,
-      "sha256": "1029d3263a1986ffb2dcb7bb284367e3c0a5e1919812fb18b7ce12969bdc25a5"
+      "size": 67514,
+      "sha256": "fd893742e50bd9b1b81f3944916539bc1df7720b076edb41e5e9a3a8da78fb8f"
     },
     {
       "path": "inicio.html",
-      "size": 75550,
-      "sha256": "a2ff53a5427a8063f7a161680b4f49c51a0226777c0aefb716e6fa0e2dac692d"
+      "size": 77288,
+      "sha256": "863b7effd28883b17f3901de658f0ab3221f20a660662510d9cf7cdf78c95739"
     },
     {
       "path": "manifest.json",
-      "size": 1340,
-      "sha256": "30feb2e83eca6d7fdf1c69f111ad3fde7b2b71e97f8510650686135b7847ea65"
+      "size": 1402,
+      "sha256": "eb83895441a24d66d6d0cd0c45f2c65a9bdbf8774e72ba84a8becb9e437624f3"
     },
     {
       "path": "privacy.html",
-      "size": 7738,
-      "sha256": "3c9db3eb99707718304e124d34610b161efba9fc6ddbc06d78cb1a4cc2e48211"
+      "size": 7858,
+      "sha256": "8eb08a48938fdc0f20892db7674c60ce2626459bf68e2b26fecd3bafb4abe2b2"
     },
     {
       "path": "sw.js",
-      "size": 2438,
-      "sha256": "8c84c11e919a1bc8ec5f188fed236df62db69904593102158f15fa2afe8740db"
+      "size": 2625,
+      "sha256": "3dcd00bd5546fbb6b159c56d9e86e3a29a310338cc26852b0154a4c4dae43346"
     },
     {
       "path": "terms.html",
-      "size": 8274,
-      "sha256": "48e63c4672f68b84e7bf662d3735e6868dd3cdc0dc151bd8772bb2e1ed7e4509"
+      "size": 8400,
+      "sha256": "c617755ee9283faa9bca145d00cb4360dd9cde1ce2127538381005f86e60b17b"
     },
     {
       "path": "tests/datos_prueba.json",
@@ -125,33 +125,33 @@
     },
     {
       "path": "tests/smoke.py",
-      "size": 64268,
-      "sha256": "27d1f853ed5cae0cf395fa21ccfd0a2c655bd774327646e61b6abc73073cb1f5"
+      "size": 65067,
+      "sha256": "af7016d5421492f4cffcc87c8674eea6be6603044c745f1d817443cdd4fa1b29"
     },
     {
       "path": "tiktok-studio.html",
-      "size": 24097,
-      "sha256": "589b30924652e6f3a1a4df388953f9b31f37a58adb1d6d2025c8d5feeef6c353"
+      "size": 25397,
+      "sha256": "480c4be3ec1b6f5aea35d4166ce82191e18030189a6545494d3ffbbbbad12ffd"
     },
     {
       "path": "tiktokyW0KYnBXq0JNMcgjYiC3ABTl98vuT74G.txt",
-      "size": 69,
-      "sha256": "6134b66b010ab979f69ae0d014fd339198a600d4dba1594d8db612036cb4b8b3"
+      "size": 70,
+      "sha256": "56cae78ef4b62eaaefe0905adb44c727e40fa10f86a879e66e1bcf3ce7024e4b"
     },
     {
       "path": "tools/mapa.py",
-      "size": 2152,
-      "sha256": "bf5c48cd9a35777bd0084f57421fcfb454ab8b3df5d6769c3fd875a4ebcdaed4"
+      "size": 2190,
+      "sha256": "c6a7857d243e30db2b71a2b5f085b5b5436d52b7c76830b70ddd9ae4b7bf1acc"
     },
     {
       "path": "tools/security_check.py",
-      "size": 5273,
-      "sha256": "fd18e4b6b26f8eddc9d793c294dbe49489cc761dd40aac1491a2cda1dbd057a9"
+      "size": 5541,
+      "sha256": "9a718a77c87112bc637d89d93c863057469d9e9f13dbe88491405ab6a7bb4743"
     },
     {
       "path": "tools/sincronizar_version.py",
-      "size": 1974,
-      "sha256": "43d0e20400e47a62718326df5507e7078db2f7ecff1f5ff430223d0544a541b4"
+      "size": 2009,
+      "sha256": "873942af4d991dbdde31bbe2636352fb4a816b76f167e5fd6e99eb39774d3db1"
     }
   ],
   "omitted": [

@@ -1,4 +1,4 @@
-const CACHE = 'finanzas-v12-21';
+const CACHE = 'finanzas-v12-22';
 const CORE = [
   './',
   'index.html',
@@ -20,7 +20,7 @@ const CORE = [
   'icon-512.png',
   'icon-maskable-512.png'
 ];
-self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).catch(() => { })); });
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(CORE.map(u => c.add(u))))); });
 self.addEventListener('activate', e => e.waitUntil((async () => { for (const k of await caches.keys()) if (k.startsWith('finanzas-') && k !== CACHE) await caches.delete(k); await self.clients.claim(); })()));
 self.addEventListener('message', e => { if (e.data === 'SKIP_WAITING') self.skipWaiting(); });
 self.addEventListener('fetch', e => {

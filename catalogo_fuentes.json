@@ -26,6 +26,14 @@
       "pages_url": "https://biopeat.github.io/estadisticas/",
       "branch": "main",
       "public": false
+    },
+    {
+      "name": "video-studio",
+      "slug": "video-studio",
+      "repo_url": "https://github.com/BioPeat/video-studio.git",
+      "pages_url": "",
+      "branch": "main",
+      "public": false
     }
   ]
 }

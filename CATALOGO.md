@@ -1,6 +1,6 @@
 # Catálogo actual de repositorios públicos
 
-Actualizado (UTC): `2026-12-09T18:59:15.028288+00:00`
+Actualizado (UTC): `2026-12-09T21:08:06.881153+00:00`
 
 Usa este catálogo cuando pidas una tarea a Copilot **desde cero** (sin traspaso previo de Antigravity).
 

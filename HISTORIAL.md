@@ -2,6 +2,7 @@
 
 | Fecha UTC | ID | Modo | Proyecto | Estado | Commit |
 |---|---|---|---|---|---|
+| 2026-12-09 14:24 | [claridad-rev23-ddce41](handoffs/claridad-rev23-ddce41/RESULTADO.md) | `copilot_from_scratch` | Finanzas | `applied` | `ae58154` |
 | 2026-11-28 12:53 | [biopeat-v84-fluidez-copilot](handoffs/biopeat-v84-fluidez-copilot/RESULTADO.md) | `copilot_from_scratch` | biopeat | `applied` | `ec2226c` |
 | 2026-11-23 17:17 | [20261123-171428-finanzas-804f4d](handoffs/20261123-171428-finanzas-804f4d/RESULTADO.md) | `copilot_from_scratch` | Finanzas | `completed` | `9cb8b81` |
 | 2026-11-23 17:10 | [20261123-prueba-v2](handoffs/20261123-prueba-v2/RESULTADO.md) | `reply_to_handoff` | biopeat | `completed` | `1c21adb` |

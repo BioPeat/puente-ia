@@ -3,7 +3,7 @@
 
 function renderMarkdown(md) {
   const lines = String(md || '').replace(/\r/g, '').split('\n');
-  const fmt = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\*([^*]+)\*/g, '<em>$1</em>');
+  const fmt = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\*([^*]+)\*/g, '<em>$1</em>').replace(/(^|\s)_([^_]+)_(?=\s|$|[.,;:])/g, '$1<em>$2</em>');
   let html = '', inUl = false, inOl = false, tableRows = [];
   const flushList = () => { if (inUl) { html += '</ul>'; inUl = false; } if (inOl) { html += '</ol>'; inOl = false; } };
   const flushTable = () => {
@@ -24,6 +24,7 @@ function renderMarkdown(md) {
     flushTable();
     if (!l) { flushList(); continue; }
     if (/^#{1,3}\s+/.test(l)) { flushList(); html += '<h4>' + fmt(l.replace(/^#{1,3}\s+/, '')) + '</h4>'; continue; }
+    if (/^>\s?/.test(l)) { flushList(); html += '<p class="ai-note">' + fmt(l.replace(/^>\s?/, '')) + '</p>'; continue; }
     if (/^[-•*]\s+/.test(l)) { if (inOl) { html += '</ol>'; inOl = false; } if (!inUl) { html += '<ul>'; inUl = true; } html += '<li>' + fmt(l.replace(/^[-•*]\s+/, '')) + '</li>'; continue; }
     if (/^\d+\.\s+/.test(l)) { if (inUl) { html += '</ul>'; inUl = false; } if (!inOl) { html += '<ol>'; inOl = true; } html += '<li>' + fmt(l.replace(/^\d+\.\s+/, '')) + '</li>'; continue; }
     flushList();
@@ -94,13 +95,20 @@ function localAdvice(kind) {
 function localChatReply(q) {
   const ctx = aiContext(), s = ctx.summary, txt = q.toLowerCase();
   const out = [];
-  if (/derivad|futur|margen|liquidaci|posicion|abiert|perp|apalanc/.test(txt)) {
-    const ds = ctx.derivatives.summary, pos = ctx.derivatives.positions;
-    out.push('### Posiciones abiertas y márgenes');
+  if (/derivad|futur|margen|liquidaci|posicion|abiert|perp|apalanc|okx|plan|escalera/.test(txt)) {
+    const ds = ctx.derivatives.summary, pos = ctx.derivatives.positions, sp = ctx.strategyPlan;
+    out.push('### Posiciones abiertas, márgenes y Plan');
+    if (sp && sp.realPosition && (sp.realPosition.qty > 0 || sp.realPosition.debtUsd > 0)) {
+      const rp = sp.realPosition;
+      out.push('- **' + sp.activeAsset + ' Spot Margin real:** ' + nf(rp.qty, 5) + ' ' + sp.activeAsset + ' · Capital propio **' + nf(rp.equityEur, 0) + ' €** (' + nf(rp.equityUsd, 0) + ' $) · Deuda **' + nf(rp.debtUsd, 0) + ' USDC** · Apalancamiento **' + nf(rp.effLev, 2) + 'x**');
+      if (rp.liqUsd) out.push('- **Liquidación real estimada:** **' + nf(rp.liqUsd, 0) + ' $** (aguanta una caída del **−' + nf(rp.liqDistPct, 1) + ' %**' + (rp.mmrPct != null ? ' · MMR OKX ' + nf(rp.mmrPct, 0) + ' %' : '') + ')');
+      if (sp.openOrders?.length) out.push('- **Órdenes límite abiertas:** ' + sp.openOrders.map(o => nf(o.price, 0) + ' $ (' + nf(o.amountUsd, 0) + ' $)').join(', '));
+      if (sp.ladder?.rungs?.length) out.push('- **Escalera configurada (' + sp.ladder.rungs.length + ' escalones):** liq. final proyectada **' + nf(sp.ladder.finalLiqUsd, 0) + ' $**');
+    }
     if (!pos.length) {
-      out.push('Actualmente **no tienes derivados abiertos** registrados.');
+      out.push('No hay derivados de futuros abiertos aparte del margen.');
     } else {
-      out.push('- **Posiciones abiertas:** ' + ds.count + ' · **Margen usado:** ' + nf(ds.totalMarginEUR, 2) + ' € · **PyG abierto:** ' + (ds.totalPnlEUR >= 0 ? '+' : '') + nf(ds.totalPnlEUR, 2) + ' €');
+      out.push('- **Posiciones totales:** ' + ds.count + ' · **Margen/Capital:** ' + nf(ds.totalMarginEUR, 2) + ' € · **PyG abierto:** ' + (ds.totalPnlEUR >= 0 ? '+' : '') + nf(ds.totalPnlEUR, 2) + ' €');
       if (ds.minLiqDistPct != null) out.push('- **Menor distancia a liquidación:** ' + nf(ds.minLiqDistPct, 1) + ' %');
       out.push('', '| Instrumento | Lado | Apal. | Margen (€) | PyG (€) | Dist. liq. |', '|---|---|---:|---:|---:|---:|');
       for (const p of pos) out.push('| ' + p.instr + ' | ' + p.side + ' | ' + (p.lev ? p.lev + '×' : '—') + ' | ' + nf(p.marginEUR, 2) + ' | ' + (p.pnlEUR >= 0 ? '+' : '') + nf(p.pnlEUR, 2) + ' | ' + (p.liqDistPct != null ? nf(p.liqDistPct, 1) + ' %' : '—') + ' |');
@@ -141,7 +149,7 @@ function localChatReply(q) {
     }
     if (ctx.derivatives.summary.count) out.push('', '- **Derivados abiertos:** ' + ctx.derivatives.summary.count + ' · PyG ' + nf(ctx.derivatives.summary.totalPnlEUR, 2) + ' €');
   }
-  out.push('', '_Modo local sin API: conecta `GEMINI_API_KEY` en tu Worker para respuestas conversacionales libres._');
+  out.push('', '> Respuesta calculada en tu dispositivo (modo local).');
   return out.join('\n');
 }
 
@@ -155,29 +163,40 @@ function getActiveChat() {
   return th;
 }
 
+const AI_POISON_RE = /(?:modelo local de respaldo|Modo local sin API|Respuesta calculada en tu dispositivo|No se pudo conectar con la IA remota|error temporal con la API remota)/i;
+function isPoisonedFallbackMsg(m) {
+  return !!(m && (m.isFallback || (m.role === 'assistant' && AI_POISON_RE.test(String(m.text || '')))));
+}
+
 let aiChatBusy = false;
-async function sendChatMessage(text) {
+async function sendChatMessage(text, opts = {}) {
   text = String(text || '').trim();
   if (!text || aiChatBusy) return;
   const th = getActiveChat();
-  if (!th.msgs.length) th.title = text.slice(0, 38);
-  change(() => { th.msgs.push({ role: 'user', text, t: Date.now() }); });
+  if (!opts.retry) {
+    if (!th.msgs.length) th.title = text.slice(0, 38);
+    change(() => { th.msgs.push({ role: 'user', text, t: Date.now() }); });
+  }
   aiChatBusy = true; render();
   try {
     let reply = '';
     if (!state.settings.worker || state.settings.aiProvider === 'local') {
       reply = localChatReply(text);
+      change(() => { th.msgs.push({ role: 'assistant', text: reply, t: Date.now() }); });
     } else {
+      const cleanMsgs = th.msgs.filter(m => !isPoisonedFallbackMsg(m)).slice(-12).map(m => ({ role: m.role, text: m.text }));
       const r = await api('/ai', {
         method: 'POST', timeout: 55000,
-        body: JSON.stringify({ mode: 'chat', provider: state.settings.aiProvider || 'auto', model: state.settings.aiModel || '', context: aiContext(), messages: th.msgs })
+        body: JSON.stringify({ mode: 'chat', provider: state.settings.aiProvider || 'auto', model: state.settings.aiModel || '', context: aiContext(), messages: cleanMsgs })
       });
       reply = r.text || '';
+      change(() => { th.msgs.push({ role: 'assistant', text: reply, t: Date.now() }); });
     }
-    change(() => { th.msgs.push({ role: 'assistant', text: reply, t: Date.now() }); });
   } catch (e) {
-    const fallback = localChatReply(text) + '\n\n> Nota: No se pudo conectar con la IA remota (' + e.message + '), te muestro el cálculo local.';
-    change(() => { th.msgs.push({ role: 'assistant', text: fallback, t: Date.now() }); });
+    const why = /no longer available|not found|404|model/i.test(e.message || '') ? 'el modelo configurado ya no existe; cámbialo en Ajustes → Copiloto' : (e.message || 'Error de red');
+    change(() => {
+      th.msgs.push({ role: 'assistant', text: localChatReply(text), isFallback: true, err: why, retryText: text, t: Date.now() });
+    });
   } finally {
     aiChatBusy = false; render();
     const box = document.querySelector('.ai-messages');

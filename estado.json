@@ -1,14 +1,14 @@
 {
   "protocol_version": "1.1",
-  "latest_task_id": "biopeat-v84-fluidez-copilot",
+  "latest_task_id": "claridad-rev23-ddce41",
   "origin_mode": "copilot_from_scratch",
-  "project": "biopeat",
-  "repo_url": "https://github.com/BioPeat/biopeat.git",
+  "project": "Finanzas",
+  "repo_url": "https://github.com/BioPeat/Finanzas.git",
   "branch": "main",
-  "source_commit": "ffc06dffd33b35e2ab67e185582e8735984e641b",
-  "final_commit": "ec2226cf72d2a734c8d932f81309082ca875bce0",
-  "objective": "Adaptadas las 5 propuestas de fluidez de Copilot (v81) a BioPeat modular v84: splash animado claro/oscuro, content-visibility ampliado, guardado diferido queueSave/flushQueuedSave, respuesta tactil/animaciones suaves y sw.js v15 sin cache en ?u=.",
+  "source_commit": "9ec80c24d5f24ac5cd9cfcc2373d1aa8fc6d5b83",
+  "final_commit": "ae58154a260476163a06041c4f8cbdb94e54e8b3",
+  "objective": "Rediseño visual Claridad (C01-C20) revisado y fusionado sobre v12 rev 23 -> rev 24 preservando Flujo dual, Avisos accionables, Plan BTC DCA, Derivados y Copiloto anti-poisoning.",
   "para_copilot_txt": "ultimo/PARA_COPILOT.txt",
-  "updated_at": "2026-11-28T12:53:57.173601+00:00",
+  "updated_at": "2026-12-09T14:24:32.417253+00:00",
   "status": "applied"
 }

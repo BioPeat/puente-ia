@@ -1,14 +1,14 @@
 PUENTE IA · SIN TRASPASO ACTIVO PENDIENTE
 ======================================================================
-ULTIMA TAREA CERRADA: biopeat-v84-fluidez-copilot
-PROYECTO: biopeat
-REPOSITORIO: https://github.com/BioPeat/biopeat.git
-COMMIT FINAL: ec2226cf72d2a734c8d932f81309082ca875bce0
+ULTIMA TAREA CERRADA: claridad-rev23-ddce41
+PROYECTO: Finanzas
+REPOSITORIO: https://github.com/BioPeat/Finanzas.git
+COMMIT FINAL: ae58154a260476163a06041c4f8cbdb94e54e8b3
 ESTADO: applied
-ACTUALIZADO UTC: 2026-11-28T12:53:57.173601+00:00
+ACTUALIZADO UTC: 2026-12-09T14:24:32.417253+00:00
 
 RESUMEN:
-Adaptadas las 5 propuestas de fluidez de Copilot (v81) a BioPeat modular v84: splash animado claro/oscuro, content-visibility ampliado, guardado diferido queueSave/flushQueuedSave, respuesta tactil/animaciones suaves y sw.js v15 sin cache en ?u=.
+Rediseño visual Claridad (C01-C20) revisado y fusionado sobre v12 rev 23 -> rev 24 preservando Flujo dual, Avisos accionables, Plan BTC DCA, Derivados y Copiloto anti-poisoning.
 
 SI QUIERES EMPEZAR UNA TAREA NUEVA DESDE CERO EN COPILOT:
 - Usa el archivo ESTADO_<app>.txt del catálogo de la app correspondiente en el panel.

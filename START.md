@@ -14,23 +14,23 @@
 
 # Resultado de importación y cierre
 
-- **ID:** biopeat-v84-fluidez-copilot
+- **ID:** claridad-rev23-ddce41
 - **Modo de origen:** `copilot_from_scratch`
-- **Proyecto:** biopeat
-- **Repositorio:** https://github.com/BioPeat/biopeat.git
+- **Proyecto:** Finanzas
+- **Repositorio:** https://github.com/BioPeat/Finanzas.git
 - **Rama:** main
-- **Commit de origen:** `ffc06dffd33b35e2ab67e185582e8735984e641b`
-- **Commit final:** `ec2226cf72d2a734c8d932f81309082ca875bce0`
+- **Commit de origen:** `9ec80c24d5f24ac5cd9cfcc2373d1aa8fc6d5b83`
+- **Commit final:** `ae58154a260476163a06041c4f8cbdb94e54e8b3`
 - **Estado:** `applied`
-- **Registrado (UTC):** 2026-11-28T12:53:57.173601+00:00
+- **Registrado (UTC):** 2026-12-09T14:24:32.417253+00:00
 
 ## Resumen
 
-Adaptadas las 5 propuestas de fluidez de Copilot (v81) a BioPeat modular v84: splash animado claro/oscuro, content-visibility ampliado, guardado diferido queueSave/flushQueuedSave, respuesta tactil/animaciones suaves y sw.js v15 sin cache en ?u=.
+Rediseño visual Claridad (C01-C20) revisado y fusionado sobre v12 rev 23 -> rev 24 preservando Flujo dual, Avisos accionables, Plan BTC DCA, Derivados y Copiloto anti-poisoning.
 
 ## Pruebas ejecutadas en Antigravity
 
-node --check, security_check.py, smoke.py y revision visual movil claro/oscuro
+check-static.mjs TODO OK; smoke.py TODO OK; revisión visual 390x844 y 1440x900 claro/oscuro OK
 
 ## Notas
 
@@ -41,5 +41,5 @@ Sin incidencias adicionales.
 | Proyecto | Visibilidad | Commit actual (`source_commit`) | Enlaces directos |
 |---|---|---|---|
 | biopeat | Público | `2a36063c984e19e06007df022520734f51210523` | [ESTADO.md](catalogo/biopeat/ESTADO.md) · [resumen.html](catalogo/biopeat/resumen.html) · [estado.json](catalogo/biopeat/estado.json) · [AGENTS.md](catalogo/biopeat/files/AGENTS.md) |
-| Finanzas | Público | `9ec80c24d5f24ac5cd9cfcc2373d1aa8fc6d5b83` | [ESTADO.md](catalogo/finanzas/ESTADO.md) · [resumen.html](catalogo/finanzas/resumen.html) · [estado.json](catalogo/finanzas/estado.json) · [AGENTS.md](catalogo/finanzas/files/AGENTS.md) |
+| Finanzas | Público | `ae58154a260476163a06041c4f8cbdb94e54e8b3` | [ESTADO.md](catalogo/finanzas/ESTADO.md) · [resumen.html](catalogo/finanzas/resumen.html) · [estado.json](catalogo/finanzas/estado.json) · [AGENTS.md](catalogo/finanzas/files/AGENTS.md) |
 | estadisticas | Privado | - | No copiado (usar PairDrop) |

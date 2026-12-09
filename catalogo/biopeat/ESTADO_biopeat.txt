@@ -32,38 +32,38 @@ REPOSITORIO: https://github.com/BioPeat/biopeat.git
 APP PUBLICADA: https://biopeat.github.io/biopeat/
 RAMA: main
 COMMIT ACTUAL (source_commit): 2a36063c984e19e06007df022520734f51210523
-SINCRONIZADO UTC: 2026-12-08T19:07:31.969287+00:00
+SINCRONIZADO UTC: 2026-12-09T14:24:38.682700+00:00
 PROTOCOLO DE VUELTA: 1.1
 
 INDICE COMPLETO DE ARCHIVOS PUBLICOS:
-- .agents/skills/revisar-sugerencias/SKILL.md | 1933 bytes | sha256: d986215ce7779eede4eec55f59896ee1afc13f37410463ae43ceede8bbcc6c84
-- .github/dependabot.yml | 124 bytes | sha256: 6d3e5533cf5470324a31108d0675958239a6f79146f5afd6aee7cfdb02be78e3
+- .agents/skills/revisar-sugerencias/SKILL.md | 1899 bytes | sha256: 74c5ff01d0839be81c35976cf51214ade77a06a6101ee7601ac3bd9785ccfb04
+- .github/dependabot.yml | 118 bytes | sha256: 883b95e3be554fbadd92b315e4a8c6ea6ca688b64924e22dd61222b07f683507
 - .github/workflows/check.yml | 1418 bytes | sha256: db0e76999b8f0b825662dad8fd56679bb118b89b4ecca70eb271ee198db4a2dd
-- .gitignore | 81 bytes | sha256: 87a336be4a82d054739ea466972cd8f8f74f918f5b045b62186a3a02a98729e4
-- AGENTS.md | 13178 bytes | sha256: 111a5f06f95b31abba3b5432c875ade769b77fd203ca51df9562f5efcfd43e14
+- .gitignore | 74 bytes | sha256: d7bf38035f09071bb2f47e901987c34846fa2d530627c1938be4c3e1202d0cf0
+- AGENTS.md | 13095 bytes | sha256: 38eec6788a816a26d9ee66bf92ca8f168405361b433115959f7b3ff9c1e3eeed
 - CONTEXTO_BIOPEAT.md | 22219 bytes | sha256: 51d1e0cbf6629a1f0216a0b57e7f015af4fbc45820b9b0e616fa06b74bc202e8
 - MAPA_DEL_CODIGO.md | 26866 bytes | sha256: 84187d35f52bd0cc1a00212cb558207beb72fdb223790712b69aac6c93da91ab
-- README.md | 2089 bytes | sha256: f62543be3948c157ff158b9664fedd97dc4f42151b17737e2ac1519f2ed64775
+- README.md | 2075 bytes | sha256: 9b56c9ff7d7306fafc833917815273597f3bb50a735a75ba7eea7e722ed13f7d
 - assets/app.js | 537873 bytes | sha256: 8a9e4a10e7f9464f531494d61f982cb9257ca6ef21eae8f1209f339834c08c00
 - assets/data.js | 54511 bytes | sha256: 066be91fc8bed687d1cca174104501ca9945cb124e22a755a6c72bcd91d52fba
 - assets/i18n-en.js | 166789 bytes | sha256: a6fc590fa58dcca51ba9c201618188fb0fbe1a409c1bd54c867de70c8b55ec1d
 - assets/styles.css | 244609 bytes | sha256: d5a7bd5b335bc9ec8c303bb9a4941daf88d184126acbb20e1551d38955fcd793
-- cloudflare/config.json | 332 bytes | sha256: 5db841735f7f07631c34fa6fc3f6ca7e6d5761e982236ea97cd9da6b400a13ca
-- cloudflare/schema.sql | 1619 bytes | sha256: 621d5c7d9ac8030eaf06d08ab048916c269f2292d5a2d3b18d484865ae53d0a5
-- cloudflare/worker.js | 46497 bytes | sha256: 4f9afe5847b38844e39bf4a0d66fdeba2a5b324e425190ff7570bb3860cf0ebd
+- cloudflare/config.json | 323 bytes | sha256: 585093498f7646a334ff7c60c76e98325b27b9ce6fc9f54c479d59e25e50c40e
+- cloudflare/schema.sql | 1566 bytes | sha256: 9fa7e8e05ed202bbf4d2c59c84b84b97497b0c41ad0f7fdc7bffe8e754e3640a
+- cloudflare/worker.js | 45608 bytes | sha256: be61673bf0805c78a374ef66475e663f2c15e55052f34ca8941e1f4225a698c0
 - index.html | 67514 bytes | sha256: fd893742e50bd9b1b81f3944916539bc1df7720b076edb41e5e9a3a8da78fb8f
 - inicio.html | 77288 bytes | sha256: 863b7effd28883b17f3901de658f0ab3221f20a660662510d9cf7cdf78c95739
-- manifest.json | 1402 bytes | sha256: eb83895441a24d66d6d0cd0c45f2c65a9bdbf8774e72ba84a8becb9e437624f3
-- privacy.html | 7770 bytes | sha256: a9cfdf117af2b1fe5cd18bd173d0db3df20df87c01bcf5e439533e724a42d169
-- sw.js | 2625 bytes | sha256: 3dcd00bd5546fbb6b159c56d9e86e3a29a310338cc26852b0154a4c4dae43346
-- terms.html | 8400 bytes | sha256: c617755ee9283faa9bca145d00cb4360dd9cde1ce2127538381005f86e60b17b
+- manifest.json | 1340 bytes | sha256: f2e0b9403a3fd73a52bce623c4f2dcf3e26e2feaa16d075240605d8908e6f2f6
+- privacy.html | 7650 bytes | sha256: 6b0c58729caf78ee71765e060df639b02a12ddfb209b30ba67484751f7cbf6f3
+- sw.js | 2548 bytes | sha256: 80b313142f881ea27c7aca84858b67e66a4223059df8b745fee1d6fc32d17aa9
+- terms.html | 8274 bytes | sha256: 0f57481f17fc26edd33ba61bc979f7ab09d3ff99b7e06ea25c84398e94f64e64
 - tests/datos_prueba.json | 52526 bytes | sha256: db66997bbe34b71ef063326547139fd179332eecc0e56f1480cd956ff68d3e70
-- tests/smoke.py | 65067 bytes | sha256: af7016d5421492f4cffcc87c8674eea6be6603044c745f1d817443cdd4fa1b29
-- tiktok-studio.html | 25397 bytes | sha256: 480c4be3ec1b6f5aea35d4166ce82191e18030189a6545494d3ffbbbbad12ffd
-- tiktokyW0KYnBXq0JNMcgjYiC3ABTl98vuT74G.txt | 70 bytes | sha256: 56cae78ef4b62eaaefe0905adb44c727e40fa10f86a879e66e1bcf3ce7024e4b
-- tools/mapa.py | 2190 bytes | sha256: c6a7857d243e30db2b71a2b5f085b5b5436d52b7c76830b70ddd9ae4b7bf1acc
-- tools/security_check.py | 5541 bytes | sha256: 9a718a77c87112bc637d89d93c863057469d9e9f13dbe88491405ab6a7bb4743
-- tools/sincronizar_version.py | 2009 bytes | sha256: 873942af4d991dbdde31bbe2636352fb4a816b76f167e5fd6e99eb39774d3db1
+- tests/smoke.py | 64388 bytes | sha256: aac395f60f82d9fc487b2fc21f8a32ab1937a21cbc022adcb3c7efe8a3366c94
+- tiktok-studio.html | 24825 bytes | sha256: 580749c3f64e46738552f725179bf18258f35895638dd1453150ea5cbdd3b9af
+- tiktokyW0KYnBXq0JNMcgjYiC3ABTl98vuT74G.txt | 69 bytes | sha256: 6134b66b010ab979f69ae0d014fd339198a600d4dba1594d8db612036cb4b8b3
+- tools/mapa.py | 2152 bytes | sha256: bf5c48cd9a35777bd0084f57421fcfb454ab8b3df5d6769c3fd875a4ebcdaed4
+- tools/security_check.py | 5415 bytes | sha256: 59c19285a9607c7332dc1fdd3244ba7b46fe2b20ce9dd9992977510a9f45931a
+- tools/sincronizar_version.py | 1974 bytes | sha256: 43d0e20400e47a62718326df5507e7078db2f7ecff1f5ff430223d0544a541b4
 
 ARCHIVOS OMITIDOS (binarios, minificados o >2 MB):
 - icon-192.png (binario o minificado)
@@ -75,7 +75,7 @@ REGLA OBLIGATORIA ANTI-SUPOSICIONES:
 - Si necesitas leer archivos concretos de código de biopeat, PARA antes de programar y pídeselos a Diego (puede empaquetarlos en 1 clic desde el panel como ARCHIVOS_biopeat.txt).
 
 DOCUMENTACION CLAVE COMPLETA:
-===== FILE: AGENTS.md | sha256: 111a5f06f95b31abba3b5432c875ade769b77fd203ca51df9562f5efcfd43e14 | sha256_lf: 38eec6788a816a26d9ee66bf92ca8f168405361b433115959f7b3ff9c1e3eeed | eol: crlf =====
+===== FILE: AGENTS.md | sha256: 38eec6788a816a26d9ee66bf92ca8f168405361b433115959f7b3ff9c1e3eeed | sha256_lf: 38eec6788a816a26d9ee66bf92ca8f168405361b433115959f7b3ff9c1e3eeed | eol: lf =====
 # AGENTS.md · Reglas para la IA que programa BioPeat
 
 Lo usan el Gem de Gemini «BioPeat Dev» y el proyecto de Claude «BioPeat Dev». Escribe siempre en **español de España**, claro y corto. Diego no programa: nunca le pidas que edite código a mano; él solo copia y pega.
@@ -936,7 +936,7 @@ Arquitectura modular: `index.html` (65 KB), `assets/styles.css`, `assets/data.js
 
 ### Arranque
 ===== END FILE: MAPA_DEL_CODIGO.md =====
-===== FILE: README.md | sha256: f62543be3948c157ff158b9664fedd97dc4f42151b17737e2ac1519f2ed64775 | sha256_lf: 9b56c9ff7d7306fafc833917815273597f3bb50a735a75ba7eea7e722ed13f7d | eol: crlf =====
+===== FILE: README.md | sha256: 9b56c9ff7d7306fafc833917815273597f3bb50a735a75ba7eea7e722ed13f7d | sha256_lf: 9b56c9ff7d7306fafc833917815273597f3bb50a735a75ba7eea7e722ed13f7d | eol: lf =====
 # BioPeat
 
 App de nutrición bioenergética gratuita con enfoque Ray Peat / Georgi Dinkov, modularizada (`index.html`, `assets/styles.css`, `assets/data.js`, `assets/app.js`, `assets/i18n-en.js`), publicada con GitHub Pages e instalable como PWA en Android, iPhone y ordenador.

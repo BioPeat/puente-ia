@@ -1,6 +1,6 @@
 {
   "protocol_version": "1.1",
-  "updated_at": "2026-12-09T14:41:46.688333+00:00",
+  "updated_at": "2026-12-09T17:04:09.395668+00:00",
   "projects": [
     {
       "name": "biopeat",
@@ -12,7 +12,7 @@
       "dirty_local": false,
       "public": true,
       "status": "synced",
-      "synced_at": "2026-12-09T14:41:46.688333+00:00",
+      "synced_at": "2026-12-09T17:04:09.395668+00:00",
       "file_count": 28,
       "omitted_count": 3,
       "estado_txt_path": "catalogo/biopeat/ESTADO_biopeat.txt",
@@ -37,7 +37,7 @@
       "dirty_local": false,
       "public": true,
       "status": "synced",
-      "synced_at": "2026-12-09T14:41:46.688333+00:00",
+      "synced_at": "2026-12-09T17:04:09.395668+00:00",
       "file_count": 31,
       "omitted_count": 7,
       "estado_txt_path": "catalogo/finanzas/ESTADO_finanzas.txt",
@@ -51,16 +51,6 @@
         "raw_files_prefix": "https://raw.githubusercontent.com/BioPeat/puente-ia/main/catalogo/finanzas/files/",
         "pages_files_prefix": "https://biopeat.github.io/puente-ia/catalogo/finanzas/files/"
       }
-    },
-    {
-      "name": "estadisticas",
-      "slug": "estadisticas",
-      "repo_url": "https://github.com/BioPeat/estadisticas.git",
-      "pages_url": "https://biopeat.github.io/estadisticas/",
-      "public": false,
-      "status": "private_not_mirrored",
-      "synced_at": "2026-12-09T14:41:46.688333+00:00",
-      "note": "Repositorio privado: nunca se copia al puente público. Usa PairDrop para contexto."
     }
   ]
 }

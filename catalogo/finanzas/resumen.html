@@ -4,8 +4,8 @@
 - **Repositorio:** https://github.com/BioPeat/Finanzas.git
 - **App publicada:** https://biopeat.github.io/Finanzas/
 - **Rama:** `main`
-- **Commit actual (`source_commit`):** `47fa2afb3bcc70f2b3ab7614e35cbf07120b32f9`
-- **Sincronizado (UTC):** 2026-12-09T21:57:12.518214+00:00
+- **Commit actual (`source_commit`):** `e12111dce2f7e58c69c8ac656d036b63f2a77d37`
+- **Sincronizado (UTC):** 2026-12-09T22:18:41.352633+00:00
 - **Archivos de texto legibles incluidos:** 31
 
 ## Lectura rápida recomendada (para empezar desde cero en Copilot)
@@ -24,26 +24,26 @@
 | [.github/workflows/check.yml](files/.github/workflows/check.yml) | 1296 | `6a70ec2e5c57` |
 | [.gitignore](files/.gitignore) | 269 | `aa309fc1076e` |
 | [AGENTS.md](files/AGENTS.md) | 6307 | `b32b2aaadc95` |
-| [CONTEXTO_FINANZAS.md](files/CONTEXTO_FINANZAS.md) | 2587 | `8cda36394873` |
-| [MAPA_DEL_CODIGO.md](files/MAPA_DEL_CODIGO.md) | 17399 | `e90b82db378d` |
+| [CONTEXTO_FINANZAS.md](files/CONTEXTO_FINANZAS.md) | 2587 | `405d5b03183d` |
+| [MAPA_DEL_CODIGO.md](files/MAPA_DEL_CODIGO.md) | 17814 | `000a31413a84` |
 | [README.md](files/README.md) | 2329 | `62a67b11436f` |
 | [actualizar.html](files/actualizar.html) | 2455 | `3dcfe8a490fd` |
-| [css/app.css](files/css/app.css) | 80461 | `1f89608610e1` |
+| [css/app.css](files/css/app.css) | 81774 | `0aac451b8a44` |
 | [index.html](files/index.html) | 5886 | `3f0329f395c2` |
 | [js/ai.js](files/js/ai.js) | 18886 | `b56ea87c9b07` |
-| [js/app.js](files/js/app.js) | 79939 | `04e0196a517c` |
-| [js/charts.js](files/js/charts.js) | 24213 | `d7ddbc239a06` |
+| [js/app.js](files/js/app.js) | 80869 | `6490d8988c69` |
+| [js/charts.js](files/js/charts.js) | 28404 | `02563fdc6b3e` |
 | [js/connectors.js](files/js/connectors.js) | 56348 | `098cdac656dc` |
-| [js/finance.js](files/js/finance.js) | 48465 | `0ef14d22d8f6` |
-| [js/importers.js](files/js/importers.js) | 33258 | `a188db581e12` |
-| [js/live.js](files/js/live.js) | 18173 | `66b8e9438df7` |
-| [js/state.js](files/js/state.js) | 31546 | `0e44221bccf1` |
+| [js/finance.js](files/js/finance.js) | 50701 | `94020ba05376` |
+| [js/importers.js](files/js/importers.js) | 34317 | `953ba6bd549f` |
+| [js/live.js](files/js/live.js) | 19812 | `b5e0f1d283d9` |
+| [js/state.js](files/js/state.js) | 31954 | `22da21abffcc` |
 | [js/strategy.js](files/js/strategy.js) | 60896 | `4338e3b26f9c` |
-| [js/views-desktop.js](files/js/views-desktop.js) | 96078 | `1eca1028f2db` |
-| [js/views-mobile.js](files/js/views-mobile.js) | 15134 | `071a4904ee95` |
+| [js/views-desktop.js](files/js/views-desktop.js) | 96963 | `a5fd361b79b6` |
+| [js/views-mobile.js](files/js/views-mobile.js) | 15273 | `09d99e43c3cc` |
 | [manifest.json](files/manifest.json) | 1790 | `80bd694d4b57` |
-| [sw.js](files/sw.js) | 1482 | `df0733ce84ae` |
-| [tests/smoke.py](files/tests/smoke.py) | 32318 | `69f5795b6bb1` |
+| [sw.js](files/sw.js) | 1482 | `88df99628935` |
+| [tests/smoke.py](files/tests/smoke.py) | 33781 | `5a7fb02a1f5f` |
 | [tests/worker_smoke.mjs](files/tests/worker_smoke.mjs) | 33585 | `52a826de5296` |
 | [tools/generar_capturas.py](files/tools/generar_capturas.py) | 6030 | `df6106b0d14a` |
 | [tools/generar_guia_pdf.py](files/tools/generar_guia_pdf.py) | 23187 | `549827a53a3c` |

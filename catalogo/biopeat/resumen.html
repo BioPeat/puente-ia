@@ -5,7 +5,7 @@
 - **App publicada:** https://biopeat.github.io/biopeat/
 - **Rama:** `main`
 - **Commit actual (`source_commit`):** `2a36063c984e19e06007df022520734f51210523`
-- **Sincronizado (UTC):** 2026-12-09T17:04:09.395668+00:00
+- **Sincronizado (UTC):** 2026-12-09T17:27:10.185320+00:00
 - **Archivos de texto legibles incluidos:** 28
 
 ## Lectura rápida recomendada (para empezar desde cero en Copilot)

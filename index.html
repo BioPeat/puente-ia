@@ -338,6 +338,12 @@
     }
     footer a { color: var(--muted); text-decoration: none; }
     footer a:hover { color: var(--text); text-decoration: underline; }
+    .private-drawer { padding: 16px 20px; margin-bottom: 20px; }
+    .private-drawer .step-head { margin-bottom: 6px; }
+    .input-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+    .input-row .filter-input { flex: 1 1 240px; max-width: none; }
+    .lock-icon { width: 12px; height: 12px; flex-shrink: 0; opacity: 0.85; }
+    .handoff-source-bar { margin: 10px 0 6px; }
     [hidden] { display: none !important; }
 
     @media (max-width: 600px) {
@@ -362,6 +368,10 @@
         <span id="source-dot" class="dot" aria-hidden="true"></span>
         <span id="source-text" class="num">Cargando...</span>
       </span>
+      <button id="private-btn" type="button" aria-expanded="false" aria-controls="private-drawer">
+        <span id="private-dot" class="dot" aria-hidden="true"></span>
+        <span id="private-btn-label">Privados</span>
+      </button>
       <button id="refresh-btn" type="button">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
         Actualizar
@@ -371,6 +381,34 @@
       </button>
     </div>
   </header>
+
+  <section id="private-drawer" class="panel private-drawer" hidden aria-label="Conexión a puente privado">
+    <div class="step-head">
+      <h2 class="step-title">Repositorios privados (1 clic)</h2>
+      <span id="private-status" class="subtle num" aria-live="polite">Sin conectar</span>
+    </div>
+    <p class="muted">Conexión directa desde tu navegador a GitHub API (<code>BioPeat/puente-ia-privado</code>). El token se guarda solo en este navegador y nunca se sube.</p>
+    <div class="input-row">
+      <input id="private-token-input" type="password" class="filter-input" autocomplete="off" spellcheck="false" placeholder="Pega tu token de solo lectura (github_pat_...)">
+      <button id="btn-private-connect" type="button" class="primary">Conectar privados</button>
+      <button id="btn-private-disconnect" type="button" hidden>Desconectar</button>
+      <button id="btn-private-close" type="button">Cerrar</button>
+    </div>
+    <details>
+      <summary>Cómo crear el token de solo lectura en 30 s (solo 1 vez)</summary>
+      <p class="subtle" style="margin-top:8px">
+        1. Abre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub → New fine-grained personal access token</a>.<br>
+        2. En <strong>Repository access</strong> elige <strong>Only select repositories</strong> → <code>BioPeat/puente-ia-privado</code>.<br>
+        3. En <strong>Repository permissions</strong> marca <strong>Contents: Read-only</strong> → pulsa <strong>Generate token</strong> y pégalo arriba.
+      </p>
+    </details>
+    <details>
+      <summary>Avanzado (repositorio privado)</summary>
+      <div class="input-row" style="margin-top:8px">
+        <input id="private-repo-input" type="text" class="filter-input" autocomplete="off" spellcheck="false" value="BioPeat/puente-ia-privado" aria-label="Repositorio puente privado">
+      </div>
+    </details>
+  </section>
 
   <div class="segmented" role="tablist" aria-label="Modo de trabajo">
     <button id="tab-opus" type="button" role="tab" aria-selected="true" aria-controls="view-opus">
@@ -410,6 +448,7 @@
         <p class="muted">Pega aquí la respuesta de Opus (o su bloque <code>ARCHIVOS_NECESARIOS</code>) y se marcarán solos:</p>
         <textarea id="opus-paste" rows="3" placeholder="Pega aquí la respuesta de Opus o su lista ARCHIVOS_NECESARIOS..."></textarea>
         <p id="paste-status" class="paste-status num">Ningún archivo marcado todavía.</p>
+        <p id="paste-missing" class="paste-status warn num" hidden></p>
         <div class="actions">
           <button id="btn-dl-archivos" type="button" class="primary">Descargar ARCHIVOS.txt</button>
           <button id="btn-copy-archivos" type="button">Copiar archivos</button>
@@ -462,6 +501,10 @@
             <span id="h-status-dot" class="dot" aria-hidden="true"></span>
             <span id="h-status-label">-</span>
           </span>
+        </div>
+        <div id="handoff-source-bar" class="segmented handoff-source-bar" hidden role="group" aria-label="Origen del traspaso">
+          <button id="btn-handoff-public" type="button" aria-pressed="true">Público</button>
+          <button id="btn-handoff-private" type="button" aria-pressed="false">Privado</button>
         </div>
         <div class="meta-line num">
           <span>ID: <strong id="h-id">-</strong></span>
@@ -574,15 +617,75 @@
   <script>
     const API_COMMIT = 'https://api.github.com/repos/BioPeat/puente-ia/commits/main';
     const RAW_ROOT = 'https://raw.githubusercontent.com/BioPeat/puente-ia/';
+    const DEFAULT_PRIVATE_REPO = 'BioPeat/puente-ia-privado';
+    const LS_PRIV_TOKEN = 'puente_private_token';
+    const LS_PRIV_REPO = 'puente_private_repo';
 
     let activeBase = './';
     let useBust = true;
+    let privateSha = '';
+    let publicHandoff = null;
+    let privateHandoff = null;
+    let activeHandoffSource = 'public';
     let handoffText = '';
     let catalogProjects = [];
     let selectedProj = null;
     let selectedState = null;
     let pickerRows = [];
     const stateCache = new Map();
+
+    function getPrivateToken() {
+      return (localStorage.getItem(LS_PRIV_TOKEN) || '').trim();
+    }
+
+    function setPrivateToken(tok) {
+      const clean = (tok || '').trim();
+      if (clean) localStorage.setItem(LS_PRIV_TOKEN, clean);
+      else localStorage.removeItem(LS_PRIV_TOKEN);
+    }
+
+    function getPrivateRepo() {
+      return (localStorage.getItem(LS_PRIV_REPO) || DEFAULT_PRIVATE_REPO).trim() || DEFAULT_PRIVATE_REPO;
+    }
+
+    function setPrivateRepo(repo) {
+      const clean = (repo || '').trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\.git$/i, '').replace(/^\/+|\/+$/g, '');
+      if (clean && clean !== DEFAULT_PRIVATE_REPO) localStorage.setItem(LS_PRIV_REPO, clean);
+      else localStorage.removeItem(LS_PRIV_REPO);
+    }
+
+    function encodeGitHubPath(rel) {
+      return String(rel || '').replace(/^\/+/, '').split('/').filter(Boolean).map(encodeURIComponent).join('/');
+    }
+
+    function decodeBase64Utf8(b64) {
+      const bin = atob(String(b64 || '').replace(/\s+/g, ''));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder('utf-8').decode(bytes);
+    }
+
+    function updatePrivateUiState(state, message) {
+      const dot = document.getElementById('private-dot');
+      const label = document.getElementById('private-btn-label');
+      const status = document.getElementById('private-status');
+      const btnDisc = document.getElementById('btn-private-disconnect');
+      const hasToken = Boolean(getPrivateToken());
+      btnDisc.hidden = !hasToken;
+      if (state === 'ok') {
+        dot.className = 'dot ok';
+        label.textContent = 'Privados · OK';
+        status.textContent = message || 'Conectado';
+      } else if (state === 'warn') {
+        dot.className = 'dot warn';
+        label.textContent = 'Privados · Error';
+        status.textContent = message || 'Error de conexión';
+      } else {
+        dot.className = 'dot';
+        label.textContent = 'Privados';
+        status.textContent = message || 'Sin conectar';
+      }
+    }
 
     function applyTheme(mode) {
       if (mode === 'light' || mode === 'dark') {
@@ -632,6 +735,48 @@
 
     async function fetchJson(rel) {
       return JSON.parse(await fetchText(rel));
+    }
+
+    async function fetchPrivateText(rel) {
+      const token = getPrivateToken();
+      if (!token) throw new Error('Token privado no configurado');
+      const repo = getPrivateRepo();
+      const refQuery = privateSha ? `?ref=${encodeURIComponent(privateSha)}` : `?t=${Date.now()}`;
+      const url = `https://api.github.com/repos/${repo}/contents/${encodeGitHubPath(rel)}${refQuery}`;
+      const r = await fetch(url, {
+        cache: 'no-store',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: 'application/vnd.github.raw+json',
+          'X-GitHub-Api-Version': '2022-11-28',
+        },
+      });
+      if (!r.ok) throw new Error(`HTTP ${r.status} en ${rel}`);
+      const ctype = (r.headers.get('content-type') || '').toLowerCase();
+      const rawText = await r.text();
+      if (ctype.includes('application/json')) {
+        try {
+          const parsed = JSON.parse(rawText);
+          if (parsed && parsed.type === 'file' && parsed.encoding === 'base64' && typeof parsed.content === 'string') {
+            return decodeBase64Utf8(parsed.content);
+          }
+        } catch {
+          // devolver texto original si no es wrapper de GitHub
+        }
+      }
+      return rawText;
+    }
+
+    async function fetchPrivateJson(rel) {
+      return JSON.parse(await fetchPrivateText(rel));
+    }
+
+    async function fetchProjectText(proj, rel) {
+      return proj && proj._source === 'private' ? await fetchPrivateText(rel) : await fetchText(rel);
+    }
+
+    async function fetchProjectJson(proj, rel) {
+      return JSON.parse(await fetchProjectText(proj, rel));
     }
 
     async function copyString(text, btn) {
@@ -711,6 +856,44 @@
       }
     }
 
+    async function resolvePrivateSource() {
+      const token = getPrivateToken();
+      if (!token) {
+        privateSha = '';
+        updatePrivateUiState('idle', 'Sin conectar');
+        return false;
+      }
+      const repo = getPrivateRepo();
+      const ac = new AbortController();
+      const timer = setTimeout(() => ac.abort(), 6000);
+      try {
+        const res = await fetch(`https://api.github.com/repos/${repo}/commits/main?t=${Date.now()}`, {
+          cache: 'no-store',
+          signal: ac.signal,
+          headers: {
+            Authorization: `Bearer ${token}`,
+            'X-GitHub-Api-Version': '2022-11-28',
+          },
+        });
+        if (!res.ok) {
+          privateSha = '';
+          const hint = res.status === 401 ? 'Token inválido o caducado (401)' : res.status === 403 || res.status === 404 ? `Sin acceso a ${repo} (${res.status})` : `Error GitHub (${res.status})`;
+          updatePrivateUiState('warn', hint);
+          return false;
+        }
+        const info = await res.json();
+        privateSha = info.sha || '';
+        updatePrivateUiState('ok', `Conectado · ${privateSha.slice(0, 7)}`);
+        return true;
+      } catch (err) {
+        privateSha = '';
+        updatePrivateUiState('warn', `Sin conexión (${err.message})`);
+        return false;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
     function updateDynamicPhrases() {
       const name = selectedProj ? selectedProj.name : 'app';
       const slug = selectedProj ? selectedProj.slug : 'app';
@@ -728,7 +911,7 @@
       document.getElementById('btn-phrase-opus-zip').dataset.copy = pZip;
     }
 
-    function updateSelectionSummary(sourceNote) {
+    function updateSelectionSummary(sourceNote, missingList) {
       const slug = selectedProj ? selectedProj.slug : 'app';
       const chosen = pickerRows.filter((r) => r.cb.checked);
       const totalBytes = chosen.reduce((acc, r) => acc + (r.size || 0), 0);
@@ -737,6 +920,7 @@
       const btnDl = document.getElementById('btn-dl-archivos');
       const btnCp = document.getElementById('btn-copy-archivos');
       const status = document.getElementById('paste-status');
+      const missingEl = document.getElementById('paste-missing');
 
       if (chosen.length) {
         btnDl.textContent = `Descargar ARCHIVOS_${slug}.txt (${chosen.length} · ${kb} KB)`;
@@ -750,41 +934,169 @@
         status.textContent = sourceNote || 'Ningún archivo marcado todavía.';
         status.className = sourceNote && sourceNote.startsWith('No se detectaron') ? 'paste-status warn num' : 'paste-status num';
       }
+
+      if (missingList && missingList.length) {
+        missingEl.hidden = false;
+        missingEl.textContent = `No encontrados o omitidos en el catálogo: ${missingList.join(', ')}`;
+      } else {
+        missingEl.hidden = true;
+        missingEl.textContent = '';
+      }
     }
 
     function extractTargetText(rawText) {
-      const normalized = rawText.replace(/\r\n?/g, '\n').replace(/\\/g, '/');
-      const marker = /ARCHIVOS_NECESARIOS\s*:/i.exec(normalized);
-      if (!marker) return { text: normalized, fromBlock: false };
+      const normalized = rawText.replace(/\r\n?/g, '\n');
+      const marker = /(?:^|\n)[ \t#*>`_-]*ARCHIVOS_NECESARIOS\b[ \t*`]*:?/i.exec(normalized);
+      if (!marker) {
+        return { text: normalized.replace(/\\/g, '/'), lines: normalized.split('\n'), fromBlock: false };
+      }
 
       const after = normalized.slice(marker.index + marker[0].length);
       const lines = after.split('\n');
       const blockLines = [];
       let started = false;
-      for (const line of lines) {
-        const t = line.trim();
+      let inFence = false;
+      let nonListBeforeStart = 0;
+
+      for (const rawLine of lines) {
+        const t = rawLine.trim();
+        if (/^```/.test(t)) {
+          if (!started) {
+            inFence = !inFence;
+            continue;
+          }
+          break;
+        }
         if (!t) {
-          if (started) break;
+          if (started && !inFence) break;
           continue;
         }
-        if (/^(?:[-*•]|\d+[.)])\s+/.test(t) || /[./]/.test(t) || /^[A-Za-z0-9_.-]+$/.test(t)) {
+        const isBullet = /^(?:[-*•+]|\d+[.)])\s+/.test(t);
+        const looksLikeStandalonePath =
+          !isBullet &&
+          !/\s{2,}/.test(t) &&
+          t.split(/\s+/).length <= 3 &&
+          (/[./\\]/.test(t) || /^(?:LICENSE|Makefile|Dockerfile)$/i.test(t)) &&
+          !/^(?:Pega|Copia|Cuando|Si|Por|Antes|Aquí|A continuación|Necesito|Claro|Listo)\b/i.test(t);
+
+        if (isBullet || looksLikeStandalonePath) {
           started = true;
           blockLines.push(t);
         } else if (started) {
-          break;
+          if (!inFence) break;
+        } else {
+          nonListBeforeStart += 1;
+          if (nonListBeforeStart > 4) break;
         }
       }
+
       if (blockLines.length) {
-        return { text: blockLines.join('\n'), fromBlock: true };
+        const joined = blockLines.join('\n').replace(/\\/g, '/');
+        return { text: joined, lines: blockLines, fromBlock: true };
       }
-      return { text: normalized, fromBlock: false };
+      return { text: normalized.replace(/\\/g, '/'), lines: normalized.split('\n'), fromBlock: false };
     }
 
-    function matchPathsInText(text, allPaths) {
+    function cleanCandidateToken(rawTok, proj) {
+      let tok = String(rawTok || '').trim();
+      tok = tok.replace(/^[`"'(*\[]+/, '').replace(/[`"')*\],.;:]+$/, '');
+      tok = tok.replace(/#L\d+(?:-L?\d+)?$/i, '').replace(/:\d+(?:-\d+)?$/, '');
+      tok = tok.replace(/[`"']+$/, '').replace(/\\/g, '/');
+      tok = tok.replace(/^\.\//, '').replace(/^\/+/, '');
+      if (proj) {
+        const slugEsc = escapeRegex(proj.slug || '');
+        const nameEsc = escapeRegex(proj.name || '');
+        if (slugEsc) {
+          tok = tok.replace(new RegExp(`^catalogo/${slugEsc}/files/`, 'i'), '');
+          tok = tok.replace(new RegExp(`^${slugEsc}/`, 'i'), '');
+        }
+        if (nameEsc && nameEsc !== slugEsc) {
+          tok = tok.replace(new RegExp(`^${nameEsc}/`, 'i'), '');
+        }
+      }
+      return tok;
+    }
+
+    function matchPathsInText(extracted, allPaths, proj) {
       const matched = new Set();
+      const missing = [];
+      const pathByLower = new Map();
+      const baseMap = new Map();
+      for (const p of allPaths) {
+        pathByLower.set(p.toLowerCase(), p);
+        const base = p.split('/').pop().toLowerCase();
+        if (!baseMap.has(base)) baseMap.set(base, []);
+        baseMap.get(base).push(p);
+      }
+
+      const candidateLines = extracted.fromBlock
+        ? extracted.lines
+        : extracted.lines.filter((l) => /^(?:[-*•+]|\d+[.)])\s+/.test(l.trim()));
+
+      for (const line of candidateLines) {
+        let body = line.trim().replace(/^(?:[-*•+]|\d+[.)])\s+/, '');
+        body = body.split(/\s+[—–-]{1,2}\s+|\s+\(/)[0].trim();
+        const rawTokens = body.split(/\s+/).filter(Boolean);
+        if (!rawTokens.length) continue;
+
+        let lineMatched = false;
+        let firstPathLike = '';
+        for (const rt of rawTokens) {
+          const tok = cleanCandidateToken(rt, proj);
+          if (!tok) continue;
+
+          // Comodín / directorio explícito (ej. tools/*, tests/fixtures/, tools/**)
+          if (tok.endsWith('/*') || tok.endsWith('/**') || tok.endsWith('/')) {
+            const prefix = tok.replace(/\/\*+$/, '').replace(/\/+$/, '').toLowerCase() + '/';
+            let anyDir = false;
+            for (const p of allPaths) {
+              if (p.toLowerCase().startsWith(prefix)) {
+                matched.add(p);
+                anyDir = true;
+              }
+            }
+            if (anyDir) {
+              lineMatched = true;
+              break;
+            }
+          }
+
+          const exact = pathByLower.get(tok.toLowerCase());
+          if (exact) {
+            matched.add(exact);
+            lineMatched = true;
+            break;
+          }
+
+          if (!tok.includes('/')) {
+            const byBase = baseMap.get(tok.toLowerCase());
+            if (byBase && byBase.length === 1) {
+              matched.add(byBase[0]);
+              lineMatched = true;
+              break;
+            }
+          }
+
+          if (!firstPathLike && (tok.includes('/') || /\.[a-z0-9]{1,8}$/i.test(tok))) {
+            firstPathLike = tok;
+          }
+        }
+
+        if (!lineMatched && firstPathLike && !missing.includes(firstPathLike)) {
+          missing.push(firstPathLike);
+        }
+      }
+
+      // Escaneo global en texto (limpiando prefijos habituales como ./, \ o catalogo/<slug>/files/)
+      let cleanText = extracted.text.replace(/\\/g, '/');
+      if (proj && proj.slug) {
+        cleanText = cleanText.replace(new RegExp(`catalogo/${escapeRegex(proj.slug)}/files/`, 'gi'), '');
+      }
+      cleanText = cleanText.replace(/(^|[\s`"'(])\.\/([A-Za-z0-9_.-])/g, '$1$2');
+      cleanText = cleanText.replace(/([A-Za-z0-9_.-])(?::\d+(?:-\d+)?|#L\d+(?:-L?\d+)?)/gi, '$1');
+
       const occupied = [];
       const sorted = [...allPaths].sort((a, b) => b.length - a.length);
-
       function overlaps(start, end) {
         return occupied.some(([s, e]) => start < e && end > s);
       }
@@ -792,7 +1104,7 @@
       for (const path of sorted) {
         const rx = new RegExp(`(?:^|[\\s\`"'(\\[*:,;\\-])(${escapeRegex(path)})(?=$|[\\s\`"'.,;:)\\]*!?\\r\\n])`, 'gi');
         let m;
-        while ((m = rx.exec(text)) !== null) {
+        while ((m = rx.exec(cleanText)) !== null) {
           const start = m.index + m[0].length - m[1].length;
           const end = start + m[1].length;
           if (!overlaps(start, end)) {
@@ -802,18 +1114,12 @@
         }
       }
 
-      // Respaldo: nombres base únicos (ej. worker.js -> cloudflare/worker.js)
-      const baseMap = new Map();
-      for (const p of allPaths) {
-        const base = p.split('/').pop();
-        if (!baseMap.has(base)) baseMap.set(base, []);
-        baseMap.get(base).push(p);
-      }
-      for (const [base, paths] of baseMap.entries()) {
+      for (const [baseLower, paths] of baseMap.entries()) {
         if (paths.length !== 1 || matched.has(paths[0])) continue;
+        const base = paths[0].split('/').pop();
         const rx = new RegExp(`(?:^|[\\s\`"'(\\[*:,;\\-])(${escapeRegex(base)})(?=$|[\\s\`"'.,;:)\\]*!?\\r\\n])`, 'gi');
         let m;
-        while ((m = rx.exec(text)) !== null) {
+        while ((m = rx.exec(cleanText)) !== null) {
           const start = m.index + m[0].length - m[1].length;
           const end = start + m[1].length;
           if (!overlaps(start, end)) {
@@ -822,7 +1128,8 @@
           }
         }
       }
-      return matched;
+
+      return { matched, missing };
     }
 
     function applyOpusPaste() {
@@ -830,26 +1137,26 @@
       const raw = document.getElementById('opus-paste').value;
       if (!raw.trim()) {
         for (const r of pickerRows) r.cb.checked = false;
-        updateSelectionSummary('');
+        updateSelectionSummary('', []);
         return;
       }
       const allPaths = pickerRows.map((r) => r.path);
       const extracted = extractTargetText(raw);
-      let matched = matchPathsInText(extracted.text, allPaths);
-      if (extracted.fromBlock && matched.size === 0) {
-        matched = matchPathsInText(raw.replace(/\r\n?/g, '\n').replace(/\\/g, '/'), allPaths);
+      let res = matchPathsInText(extracted, allPaths, selectedProj);
+      if (extracted.fromBlock && res.matched.size === 0 && res.missing.length === 0) {
+        res = matchPathsInText({ text: raw.replace(/\r\n?/g, '\n').replace(/\\/g, '/'), lines: raw.split('\n'), fromBlock: false }, allPaths, selectedProj);
       }
       for (const r of pickerRows) {
-        r.cb.checked = matched.has(r.path);
+        r.cb.checked = res.matched.has(r.path);
       }
-      if (matched.size > 0) {
-        updateSelectionSummary('Detectado de Opus');
+      if (res.matched.size > 0) {
+        updateSelectionSummary('Detectado de Opus', res.missing);
       } else {
-        updateSelectionSummary('No se detectaron rutas del proyecto en el texto pegado');
+        updateSelectionSummary('No se detectaron rutas del proyecto en el texto pegado', res.missing);
       }
     }
 
-    async function buildPackText() {
+    async function buildPackText(onProgress) {
       const chosen = pickerRows.filter((r) => r.cb.checked);
       if (!chosen.length) {
         alert('Pega la lista de Opus o marca al menos un archivo.');
@@ -860,9 +1167,9 @@
       const commit = st.commit || proj.commit || '';
       const branch = st.branch || proj.branch || 'main';
       const chunks = [
-        `PUENTE IA · ARCHIVOS SOLICITADOS DE ${proj.name.toUpperCase()}`,
+        `PUENTE IA${proj._source === 'private' ? ' PRIVADO' : ''} · ARCHIVOS SOLICITADOS DE ${proj.name.toUpperCase()}`,
         '='.repeat(70),
-        `PROYECTO: ${proj.name} (${proj.slug})`,
+        `PROYECTO: ${proj.name} (${proj.slug})${proj._source === 'private' ? ' [PRIVADO]' : ''}`,
         `REPOSITORIO: ${proj.repo_url}`,
         `RAMA: ${branch}`,
         `COMMIT EXACTO (source_commit): ${commit}`,
@@ -875,14 +1182,28 @@
         '- Incluye RESPUESTA.md, PRUEBAS.md y, si hay cambios, PATCH.diff y/o files/ (deleted_files opcional).',
         '- Ignora menciones antiguas dentro de AGENTS.md o PROYECTO_CLAUDE.md a actualizar.html, bloques @@@ o JSON.',
       ];
-      for (const item of chosen) {
-        const content = await fetchText(`catalogo/${proj.slug}/files/${item.path}`);
-        chunks.push(
-          `===== FILE: ${item.path} | sha256: ${item.sha} =====\n` +
-          `${content.trimEnd()}\n` +
-          `===== END FILE: ${item.path} =====`
-        );
+
+      const results = new Array(chosen.length);
+      let nextIdx = 0;
+      let done = 0;
+      const concurrency = Math.min(6, chosen.length);
+
+      async function worker() {
+        while (nextIdx < chosen.length) {
+          const idx = nextIdx++;
+          const item = chosen[idx];
+          const content = await fetchProjectText(proj, `catalogo/${proj.slug}/files/${item.path}`);
+          results[idx] =
+            `===== FILE: ${item.path} | sha256: ${item.sha} =====\n` +
+            `${content.trimEnd()}\n` +
+            `===== END FILE: ${item.path} =====`;
+          done += 1;
+          if (onProgress) onProgress(done, chosen.length);
+        }
       }
+
+      await Promise.all(Array.from({ length: concurrency }, () => worker()));
+      chunks.push(...results);
       return chunks.join('\n\n') + '\n';
     }
 
@@ -898,8 +1219,9 @@
       const actions = document.getElementById('app-step1-actions');
       const privNote = document.getElementById('app-private-note');
       const step2 = document.getElementById('opus-step2');
+      const canAccess = Boolean(proj.public || proj._source === 'private');
 
-      if (!proj.public) {
+      if (!canAccess) {
         meta.textContent = 'Repositorio privado';
         actions.hidden = true;
         privNote.hidden = false;
@@ -912,7 +1234,9 @@
       actions.hidden = false;
       privNote.hidden = true;
       step2.hidden = false;
-      meta.innerHTML = `Commit <strong>${(proj.commit || '').slice(0, 10)}</strong> · ${proj.file_count || 0} archivos públicos`;
+      const visText = proj._source === 'private' ? 'Privado · ' : '';
+      const countText = `${proj.file_count || 0} archivos${proj._source === 'private' ? ' privados' : ' públicos'}`;
+      meta.innerHTML = `${visText}Commit <strong>${(proj.commit || '').slice(0, 10)}</strong> · ${countText}`;
 
       document.getElementById('btn-dl-estado').textContent = `Descargar ESTADO_${proj.slug}.txt`;
       document.getElementById('opus-paste').value = '';
@@ -921,13 +1245,14 @@
       const list = document.getElementById('picker-list');
       list.textContent = 'Cargando lista de archivos...';
       pickerRows = [];
-      updateSelectionSummary('');
+      updateSelectionSummary('', []);
 
       try {
-        let st = stateCache.get(proj.slug);
+        const cacheKey = `${proj._source || 'public'}:${proj.slug}`;
+        let st = stateCache.get(cacheKey);
         if (!st) {
-          st = await fetchJson(`catalogo/${proj.slug}/estado.json`);
-          stateCache.set(proj.slug, st);
+          st = await fetchProjectJson(proj, `catalogo/${proj.slug}/estado.json`);
+          stateCache.set(cacheKey, st);
         }
         selectedState = st;
         const files = st.files || [];
@@ -940,7 +1265,7 @@
           const cb = document.createElement('input');
           cb.type = 'checkbox';
           cb.value = f.path;
-          cb.addEventListener('change', () => updateSelectionSummary('Selección manual'));
+          cb.addEventListener('change', () => updateSelectionSummary('Selección manual', []));
 
           const spanPath = document.createElement('span');
           spanPath.className = 'picker-path';
@@ -956,74 +1281,145 @@
           list.appendChild(lbl);
           pickerRows.push({ cb, lbl, path: f.path, sha: f.sha256 || '', size: f.size || 0 });
         }
-        updateSelectionSummary('');
+        updateSelectionSummary('', []);
       } catch (err) {
         list.textContent = `No se pudo cargar la lista de archivos: ${err.message}`;
       }
+    }
+
+    function renderHandoffView(source) {
+      activeHandoffSource = source;
+      const data = source === 'private' ? privateHandoff : publicHandoff;
+      const st = (data && data.st) || {};
+      const txt = (data && data.txt) || '';
+
+      document.getElementById('btn-handoff-public').setAttribute('aria-pressed', String(source === 'public'));
+      document.getElementById('btn-handoff-private').setAttribute('aria-pressed', String(source === 'private'));
+
+      handoffText = txt;
+      const isPending = st.status === 'ready_for_copilot';
+      document.getElementById('h-id').textContent = st.latest_task_id || 'Ninguno';
+      document.getElementById('h-app').textContent = st.project || '-';
+      document.getElementById('h-commit').textContent = (st.final_commit || st.source_commit || '-').slice(0, 12);
+      const bytesLen = txt ? new Blob([txt]).size : 0;
+      const kb = txt ? `${(bytesLen / 1024).toFixed(1)} KB` : '0 KB';
+      document.getElementById('h-size').textContent = kb;
+      document.getElementById('h-obj').textContent = st.objective ? `Objetivo: ${st.objective}` : '';
+
+      const hDot = document.getElementById('h-status-dot');
+      const hLabel = document.getElementById('h-status-label');
+      hDot.className = isPending ? 'dot ok' : 'dot';
+      hLabel.textContent = isPending ? 'Listo para Opus' : 'Sin traspaso pendiente · última cerrada';
+
+      const btnCopyH = document.getElementById('btn-copy-handoff');
+      const btnDlH = document.getElementById('btn-dl-handoff');
+      const advice = document.getElementById('h-advice');
+      if (bytesLen > 20480) {
+        btnDlH.className = 'primary';
+        btnCopyH.className = '';
+        advice.textContent = `Recomendado (${kb}): descarga PARA_COPILOT.txt y arrástralo al chat de Opus para que no se corte.`;
+      } else {
+        btnCopyH.className = 'primary';
+        btnDlH.className = '';
+        advice.textContent = `Recomendado (${kb}): pulsa "Copiar texto" y pégalo directo en Opus (o descárgalo como .txt).`;
+      }
+      document.getElementById('h-preview').textContent = txt || 'Todavía no hay PARA_COPILOT.txt.';
+    }
+
+    async function loadPrivateBundle(hasPriv) {
+      if (!hasPriv) return { projects: [], handoff: null };
+      const [catRes, stRes, txtRes] = await Promise.allSettled([
+        fetchPrivateJson('catalogo.json'),
+        fetchPrivateJson('estado.json'),
+        fetchPrivateText('ultimo/PARA_COPILOT.txt'),
+      ]);
+      const projects = catRes.status === 'fulfilled' && Array.isArray(catRes.value.projects)
+        ? catRes.value.projects.map((p) => ({ ...p, _source: 'private' }))
+        : [];
+      const handoff = (stRes.status === 'fulfilled' || (txtRes.status === 'fulfilled' && txtRes.value))
+        ? {
+            st: stRes.status === 'fulfilled' ? stRes.value : {},
+            txt: txtRes.status === 'fulfilled' ? txtRes.value : '',
+          }
+        : null;
+      if (catRes.status === 'rejected') {
+        updatePrivateUiState('warn', `No se pudo leer catalogo.json (${catRes.reason.message})`);
+      }
+      return { projects, handoff };
     }
 
     async function loadAll() {
       const btnRefresh = document.getElementById('refresh-btn');
       btnRefresh.disabled = true;
       stateCache.clear();
-      await resolveSource();
+      const [, hasPriv] = await Promise.all([resolveSource(), resolvePrivateSource()]);
 
       try {
-        const [st, cat, txt] = await Promise.all([
+        const [st, cat, txt, privBundle] = await Promise.all([
           fetchJson('estado.json'),
           fetchJson('catalogo.json'),
           fetchText('ultimo/PARA_COPILOT.txt').catch(() => ''),
+          loadPrivateBundle(hasPriv),
         ]);
 
-        handoffText = txt;
-        const isPending = st.status === 'ready_for_copilot';
-        document.getElementById('ag-pending-dot').hidden = !isPending;
-        document.getElementById('ag-pending-dot').className = isPending ? 'dot ok' : 'dot';
+        publicHandoff = { st, txt };
+        privateHandoff = privBundle.handoff;
 
-        document.getElementById('h-id').textContent = st.latest_task_id || 'Ninguno';
-        document.getElementById('h-app').textContent = st.project || '-';
-        document.getElementById('h-commit').textContent = (st.final_commit || st.source_commit || '-').slice(0, 12);
-        const bytesLen = txt ? new Blob([txt]).size : 0;
-        const kb = txt ? `${(bytesLen / 1024).toFixed(1)} KB` : '0 KB';
-        document.getElementById('h-size').textContent = kb;
-        document.getElementById('h-obj').textContent = st.objective ? `Objetivo: ${st.objective}` : '';
+        const pubPending = st.status === 'ready_for_copilot';
+        const privPending = Boolean(privateHandoff && privateHandoff.st && privateHandoff.st.status === 'ready_for_copilot');
+        const anyPending = pubPending || privPending;
+        document.getElementById('ag-pending-dot').hidden = !anyPending;
+        document.getElementById('ag-pending-dot').className = anyPending ? 'dot ok' : 'dot';
 
-        const hDot = document.getElementById('h-status-dot');
-        const hLabel = document.getElementById('h-status-label');
-        hDot.className = isPending ? 'dot ok' : 'dot';
-        hLabel.textContent = isPending ? 'Listo para Opus' : 'Sin traspaso pendiente · última cerrada';
+        document.getElementById('handoff-source-bar').hidden = !privateHandoff;
+        const initialSource = privPending && !pubPending ? 'private' : 'public';
+        renderHandoffView(initialSource);
 
-        const btnCopyH = document.getElementById('btn-copy-handoff');
-        const btnDlH = document.getElementById('btn-dl-handoff');
-        const advice = document.getElementById('h-advice');
-        if (bytesLen > 20480) {
-          btnDlH.className = 'primary';
-          btnCopyH.className = '';
-          advice.textContent = `Recomendado (${kb}): descarga PARA_COPILOT.txt y arrástralo al chat de Opus para que no se corte.`;
-        } else {
-          btnCopyH.className = 'primary';
-          btnDlH.className = '';
-          advice.textContent = `Recomendado (${kb}): pulsa "Copiar texto" y pégalo directo en Opus (o descárgalo como .txt).`;
-        }
-        document.getElementById('h-preview').textContent = txt || 'Todavía no hay PARA_COPILOT.txt.';
+        const pubProjects = (cat.projects || []).map((p) => ({ ...p, _source: 'public' }));
+        const privProjects = privBundle.projects || [];
+        const privSlugs = new Set(privProjects.map((p) => p.slug));
+        catalogProjects = [
+          ...pubProjects.filter((p) => p.public || !privSlugs.has(p.slug)),
+          ...privProjects,
+        ];
 
-        catalogProjects = cat.projects || [];
         const selector = document.getElementById('app-selector');
         selector.textContent = '';
         for (const proj of catalogProjects) {
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.textContent = proj.name;
           btn.dataset.slug = proj.slug;
           btn.setAttribute('aria-pressed', 'false');
+          if (proj._source === 'private') {
+            btn.title = 'Repositorio privado';
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('viewBox', '0 0 24 24');
+            svg.setAttribute('fill', 'none');
+            svg.setAttribute('stroke', 'currentColor');
+            svg.setAttribute('stroke-width', '1.8');
+            svg.setAttribute('class', 'lock-icon');
+            svg.setAttribute('aria-hidden', 'true');
+            const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+            rect.setAttribute('x', '4');
+            rect.setAttribute('y', '11');
+            rect.setAttribute('width', '16');
+            rect.setAttribute('height', '10');
+            rect.setAttribute('rx', '2');
+            const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            path.setAttribute('d', 'M8 11V7a4 4 0 0 1 8 0v4');
+            svg.appendChild(rect);
+            svg.appendChild(path);
+            btn.appendChild(svg);
+          }
+          btn.appendChild(document.createTextNode(proj.name));
           btn.addEventListener('click', () => selectApp(proj));
           selector.appendChild(btn);
         }
 
         const savedSlug = localStorage.getItem('puente_last_app');
         const initialProj =
-          catalogProjects.find((p) => p.slug === savedSlug && p.public) ||
-          catalogProjects.find((p) => p.public) ||
+          catalogProjects.find((p) => p.slug === savedSlug && (p.public || p._source === 'private')) ||
+          catalogProjects.find((p) => p.public || p._source === 'private') ||
           catalogProjects[0];
 
         if (initialProj) {
@@ -1032,7 +1428,7 @@
           document.getElementById('app-meta').textContent = 'No hay aplicaciones registradas.';
         }
 
-        setTab(isPending ? 'antigravity' : 'opus');
+        setTab(anyPending ? 'antigravity' : 'opus');
       } catch (err) {
         document.getElementById('app-meta').textContent = `Error cargando catálogo: ${err.message}`;
         document.getElementById('h-preview').textContent = `Error cargando estado: ${err.message}`;
@@ -1041,15 +1437,59 @@
       }
     }
 
+    document.getElementById('private-btn').addEventListener('click', () => {
+      const drawer = document.getElementById('private-drawer');
+      const isHidden = drawer.hidden;
+      drawer.hidden = !isHidden;
+      document.getElementById('private-btn').setAttribute('aria-expanded', String(isHidden));
+      if (isHidden) {
+        document.getElementById('private-repo-input').value = getPrivateRepo();
+        const tokInput = document.getElementById('private-token-input');
+        tokInput.value = '';
+        tokInput.placeholder = getPrivateToken() ? 'Token guardado (pega otro para reemplazar)' : 'Pega tu token de solo lectura (github_pat_...)';
+      }
+    });
+
+    document.getElementById('btn-private-close').addEventListener('click', () => {
+      document.getElementById('private-drawer').hidden = true;
+      document.getElementById('private-btn').setAttribute('aria-expanded', 'false');
+    });
+
+    document.getElementById('btn-private-connect').addEventListener('click', async () => {
+      const tok = document.getElementById('private-token-input').value.trim();
+      const repo = document.getElementById('private-repo-input').value.trim();
+      if (repo) setPrivateRepo(repo);
+      if (tok) setPrivateToken(tok);
+      if (!getPrivateToken()) {
+        updatePrivateUiState('warn', 'Pega primero un token de solo lectura.');
+        return;
+      }
+      document.getElementById('private-token-input').value = '';
+      await loadAll();
+      if (privateSha) {
+        document.getElementById('private-drawer').hidden = true;
+        document.getElementById('private-btn').setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.getElementById('btn-private-disconnect').addEventListener('click', async () => {
+      setPrivateToken('');
+      privateSha = '';
+      await loadAll();
+    });
+
+    document.getElementById('btn-handoff-public').addEventListener('click', () => renderHandoffView('public'));
+    document.getElementById('btn-handoff-private').addEventListener('click', () => renderHandoffView('private'));
+
     document.getElementById('refresh-btn').addEventListener('click', loadAll);
 
     document.getElementById('btn-dl-estado').addEventListener('click', async (e) => {
-      if (!selectedProj || !selectedProj.public) return;
+      if (!selectedProj || (!selectedProj.public && selectedProj._source !== 'private')) return;
       const btn = e.currentTarget;
       btn.disabled = true;
       try {
         const path = selectedProj.estado_txt_path || `catalogo/${selectedProj.slug}/ESTADO_${selectedProj.slug}.txt`;
-        const txt = await fetchText(path);
+        const txt = await fetchProjectText(selectedProj, path);
         downloadText(`ESTADO_${selectedProj.slug}.txt`, txt);
       } catch (err) {
         alert(`No se pudo descargar ESTADO_${selectedProj.slug}.txt: ${err.message}`);
@@ -1059,12 +1499,12 @@
     });
 
     document.getElementById('btn-copy-estado').addEventListener('click', async (e) => {
-      if (!selectedProj || !selectedProj.public) return;
+      if (!selectedProj || (!selectedProj.public && selectedProj._source !== 'private')) return;
       const btn = e.currentTarget;
       btn.disabled = true;
       try {
         const path = selectedProj.estado_txt_path || `catalogo/${selectedProj.slug}/ESTADO_${selectedProj.slug}.txt`;
-        const txt = await fetchText(path);
+        const txt = await fetchProjectText(selectedProj, path);
         await copyString(txt, btn);
       } catch (err) {
         alert(`No se pudo copiar el estado: ${err.message}`);
@@ -1084,13 +1524,13 @@
 
     document.getElementById('btn-mark-main').addEventListener('click', () => {
       for (const r of pickerRows) r.cb.checked = isMainCodeFile(r.path);
-      updateSelectionSummary('Código principal');
+      updateSelectionSummary('Código principal', []);
     });
 
     document.getElementById('btn-clear-files').addEventListener('click', () => {
       document.getElementById('opus-paste').value = '';
       for (const r of pickerRows) r.cb.checked = false;
-      updateSelectionSummary('');
+      updateSelectionSummary('', []);
     });
 
     document.getElementById('btn-dl-archivos').addEventListener('click', async (e) => {
@@ -1099,7 +1539,9 @@
       const prev = btn.textContent;
       btn.textContent = 'Empaquetando...';
       try {
-        const txt = await buildPackText();
+        const txt = await buildPackText((done, total) => {
+          btn.textContent = `Descargando ${done}/${total}...`;
+        });
         if (txt) downloadText(`ARCHIVOS_${selectedProj.slug}.txt`, txt);
       } catch (err) {
         alert(`Error al empaquetar archivos: ${err.message}`);
@@ -1112,13 +1554,17 @@
     document.getElementById('btn-copy-archivos').addEventListener('click', async (e) => {
       const btn = e.currentTarget;
       btn.disabled = true;
+      const prev = btn.textContent;
       try {
-        const txt = await buildPackText();
+        const txt = await buildPackText((done, total) => {
+          btn.textContent = `Descargando ${done}/${total}...`;
+        });
         if (txt) await copyString(txt, btn);
       } catch (err) {
         alert(`Error al copiar archivos: ${err.message}`);
       } finally {
         btn.disabled = false;
+        if (!btn.classList.contains('done')) btn.textContent = prev;
       }
     });
 

@@ -42,5 +42,3 @@ Sin incidencias adicionales.
 |---|---|---|---|
 | biopeat | Público | `2a36063c984e19e06007df022520734f51210523` | [ESTADO.md](catalogo/biopeat/ESTADO.md) · [resumen.html](catalogo/biopeat/resumen.html) · [estado.json](catalogo/biopeat/estado.json) · [AGENTS.md](catalogo/biopeat/files/AGENTS.md) |
 | Finanzas | Público | `4c7a11e3c3f40e40661f2c791080f220e2ec9090` | [ESTADO.md](catalogo/finanzas/ESTADO.md) · [resumen.html](catalogo/finanzas/resumen.html) · [estado.json](catalogo/finanzas/estado.json) · [AGENTS.md](catalogo/finanzas/files/AGENTS.md) |
-| estadisticas | Privado | - | No copiado (usar PairDrop) |
-| video-studio | Privado | - | No copiado (usar PairDrop) |

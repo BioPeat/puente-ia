@@ -1,14 +1,14 @@
 {
   "protocol_version": "1.1",
-  "latest_task_id": "claridad-rev23-ddce41",
-  "origin_mode": "copilot_from_scratch",
+  "latest_task_id": "20261210-125900-finanzas-a3630d",
+  "origin_mode": "reply_to_handoff",
   "project": "Finanzas",
   "repo_url": "https://github.com/BioPeat/Finanzas.git",
   "branch": "main",
-  "source_commit": "9ec80c24d5f24ac5cd9cfcc2373d1aa8fc6d5b83",
-  "final_commit": "ae58154a260476163a06041c4f8cbdb94e54e8b3",
-  "objective": "Rediseño visual Claridad (C01-C20) revisado y fusionado sobre v12 rev 23 -> rev 24 preservando Flujo dual, Avisos accionables, Plan BTC DCA, Derivados y Copiloto anti-poisoning.",
+  "source_commit": "e12111dce2f7e58c69c8ac656d036b63f2a77d37",
+  "objective": "Continuar desarrollo en Finanzas desde el estado actual de main (commit e12111d).",
   "para_copilot_txt": "ultimo/PARA_COPILOT.txt",
-  "updated_at": "2026-12-09T14:24:32.417253+00:00",
-  "status": "applied"
+  "task_para_copilot_txt": "handoffs/20261210-125900-finanzas-a3630d/PARA_COPILOT.txt",
+  "updated_at": "2026-12-10T12:59:00.392257+00:00",
+  "status": "ready_for_copilot"
 }

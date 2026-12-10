@@ -1,0 +1,62 @@
+PUENTE IA · TRASPASO AUTOCONTENIDO PARA COPILOT (v2.0 / Protocolo 1.1)
+======================================================================
+ID: 20261210-125900-finanzas-a3630d
+MODO: reply_to_handoff
+PROYECTO: Finanzas
+REPOSITORIO: https://github.com/BioPeat/Finanzas.git
+RAMA: main
+COMMIT EXACTO (source_commit): e12111dce2f7e58c69c8ac656d036b63f2a77d37
+FECHA UTC: 2026-12-10T12:59:00.392257+00:00
+PROTOCOLO: 1.1
+
+CATALOGO DE APPS REGISTRADAS:
+- biopeat | público | repo: https://github.com/BioPeat/biopeat.git | pages: https://biopeat.github.io/biopeat/ | commit: 2a36063c984e19e06007df022520734f51210523
+- Finanzas | público | repo: https://github.com/BioPeat/Finanzas.git | pages: https://biopeat.github.io/Finanzas/ | commit: e12111dce2f7e58c69c8ac656d036b63f2a77d37
+
+OBJETIVO:
+Continuar desarrollo en Finanzas desde el estado actual de main (commit e12111d).
+
+QUE SE HA HECHO:
+Repositorio Finanzas limpio en main (e12111d) y catálogo sincronizado.
+
+QUE FALTA:
+Revisar contexto del proyecto y aplicar la siguiente mejora o corrección solicitada por el usuario.
+
+PRUEBAS EJECUTADAS:
+node .agents/skills/verificar-cambios/scripts/check-static.mjs; node tests/worker_smoke.mjs; python tests/smoke.py
+
+DECISIONES Y RESTRICCIONES:
+Respetar invariantes de AGENTS.md (caudal_v1, caudal:, X-Caudal-Token, KV CAUDAL, id finanzas-app, privacidad, coste 0 EUR).
+
+PREGUNTA CONCRETA PARA COPILOT:
+Ejecutar la tarea y entregar ZIP compatible con Puente IA 1.1.
+
+REGLAS OBLIGATORIAS:
+- No inventes archivos ni código que no hayas leído aquí.
+- Si te falta algún archivo o dato imprescindible, PARA antes de programar, pídelo todo de una vez terminando con el bloque ARCHIVOS_NECESARIOS: (una ruta exacta por línea) para que Diego lo empaquete en 1 clic.
+- El canal Puente IA (ZIP COPILOT_A_ANTIGRAVITY_*.zip) prevalece sobre menciones antiguas a actualizar.html, bloques @@@ o JSON estadisticas-update.
+- Respeta las reglas técnicas y de negocio del repositorio (AGENTS.md).
+
+ARCHIVOS COMPLETOS DE CONTEXTO:
+
+- Ningún archivo incluido.
+
+INSTRUCCIONES DEL ZIP DE VUELTA:
+- Entrega un ZIP llamado: COPILOT_A_ANTIGRAVITY_20261210-125900-finanzas-a3630d.zip
+- Incluye dentro:
+  1) HANDOFF.json con:
+     - protocol_version: "1.1" (o "1.0")
+     - task_id: "20261210-125900-finanzas-a3630d"
+     - direction: "copilot_to_antigravity"
+     - origin_mode: "reply_to_handoff"
+     - project: "Finanzas"
+     - repo_url: "https://github.com/BioPeat/Finanzas.git"
+     - branch: "main"
+     - source_commit: "e12111dce2f7e58c69c8ac656d036b63f2a77d37"
+     - created_at: "<ISO-8601 UTC>"
+     - objective: "<resumen del objetivo>"
+     - files: lista [{"path": "...", "sha256": "<64 hex minúsculas>"}] de todos los archivos en files/, PATCH.diff y PRUEBAS.md
+  2) RESPUESTA.md (resumen sencillo en español + archivos leídos)
+  3) PRUEBAS.md (qué comprobaste y qué debe ejecutar Antigravity)
+  4) Si hay cambios: PATCH.diff y/o files/<ruta_relativa> (coincidiendo byte a byte si van ambos) y deleted_files opcional.
+- PROHIBIDO: ejecutables binarios (.exe, .dll, etc.), scripts no declarados en files, rutas .. o absolutas, secretos o rutas locales Windows.

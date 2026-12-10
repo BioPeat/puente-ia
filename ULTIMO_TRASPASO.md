@@ -1,13 +1,14 @@
-# Último estado del puente
+# Último traspaso
 
-- **Última tarea registrada:** [claridad-rev23-ddce41](handoffs/claridad-rev23-ddce41/RESULTADO.md) (detalle: [ORIGEN_COPILOT.md](handoffs/claridad-rev23-ddce41/ORIGEN_COPILOT.md))
-- **Modo:** `copilot_from_scratch`
-- **Estado:** `applied`
+- **Tarea activa:** [20261210-125900-finanzas-a3630d](handoffs/20261210-125900-finanzas-a3630d/HANDOFF.md)
+- **Manifiesto JSON:** [HANDOFF.json](handoffs/20261210-125900-finanzas-a3630d/HANDOFF.json)
+- **Estado:** `ready_for_copilot`
 - **Proyecto:** Finanzas
 - **Repositorio:** https://github.com/BioPeat/Finanzas.git
-- **Commit final:** `ae58154a260476163a06041c4f8cbdb94e54e8b3`
-- **Catálogo actual para tareas desde cero:** [CATALOGO.md](CATALOGO.md)
+- **Rama:** main
+- **Commit:** `e12111dce2f7e58c69c8ac656d036b63f2a77d37`
+- **Catálogo general:** [CATALOGO.md](CATALOGO.md)
 
-## Resumen
+## Objetivo
 
-Rediseño visual Claridad (C01-C20) revisado y fusionado sobre v12 rev 23 -> rev 24 preservando Flujo dual, Avisos accionables, Plan BTC DCA, Derivados y Copiloto anti-poisoning.
+Continuar desarrollo en Finanzas desde el estado actual de main (commit e12111d).

@@ -12,29 +12,48 @@
 
 ## Último traspaso / estado actual
 
-# Resultado de importación y cierre
+# Traspaso a Copilot
 
-- **ID:** claridad-rev23-ddce41
-- **Modo de origen:** `copilot_from_scratch`
+- **ID:** 20261210-125900-finanzas-a3630d
+- **Modo:** `reply_to_handoff`
 - **Proyecto:** Finanzas
 - **Repositorio:** https://github.com/BioPeat/Finanzas.git
 - **Rama:** main
-- **Commit de origen:** `9ec80c24d5f24ac5cd9cfcc2373d1aa8fc6d5b83`
-- **Commit final:** `ae58154a260476163a06041c4f8cbdb94e54e8b3`
-- **Estado:** `applied`
-- **Registrado (UTC):** 2026-12-09T14:24:32.417253+00:00
+- **Commit de origen:** `e12111dce2f7e58c69c8ac656d036b63f2a77d37`
+- **Creado:** 2026-12-10T12:59:00.392257+00:00
+- **Estado:** listo_para_copilot
 
-## Resumen
+## Objetivo
 
-Rediseño visual Claridad (C01-C20) revisado y fusionado sobre v12 rev 23 -> rev 24 preservando Flujo dual, Avisos accionables, Plan BTC DCA, Derivados y Copiloto anti-poisoning.
+Continuar desarrollo en Finanzas desde el estado actual de main (commit e12111d).
 
-## Pruebas ejecutadas en Antigravity
+## Qué se ha hecho
 
-check-static.mjs TODO OK; smoke.py TODO OK; revisión visual 390x844 y 1440x900 claro/oscuro OK
+Repositorio Finanzas limpio en main (e12111d) y catálogo sincronizado.
 
-## Notas
+## Qué falta
 
-Sin incidencias adicionales.
+Revisar contexto del proyecto y aplicar la siguiente mejora o corrección solicitada por el usuario.
+
+## Archivos de contexto
+
+- Ninguno
+
+## Pruebas ejecutadas y resultado
+
+node .agents/skills/verificar-cambios/scripts/check-static.mjs; node tests/worker_smoke.mjs; python tests/smoke.py
+
+## Decisiones y restricciones
+
+Respetar invariantes de AGENTS.md (caudal_v1, caudal:, X-Caudal-Token, KV CAUDAL, id finanzas-app, privacidad, coste 0 EUR).
+
+## Pregunta concreta para Copilot
+
+Ejecutar la tarea y entregar ZIP compatible con Puente IA 1.1.
+
+## Regla de entrega
+
+Responder con `COPILOT_A_ANTIGRAVITY_20261210-125900-finanzas-a3630d.zip` incluyendo `HANDOFF.json` (`protocol_version`: `1.1`, `direction`: `copilot_to_antigravity`, `origin_mode`: `reply_to_handoff`, `source_commit`: `e12111dce2f7e58c69c8ac656d036b63f2a77d37`), `RESPUESTA.md`, `PRUEBAS.md` y, si hay cambios, `PATCH.diff` y `files/`.
 
 ## Catálogo actual de repositorios públicos
 

@@ -1,0 +1,13 @@
+{
+  "protocol_version": "1.1",
+  "task_id": "fin-20261210-103526-1bfd55",
+  "direction": "copilot_to_antigravity",
+  "origin_mode": "copilot_from_scratch",
+  "project": "Finanzas",
+  "repo_url": "https://github.com/BioPeat/Finanzas.git",
+  "branch": "main",
+  "source_commit": "e12111dce2f7e58c69c8ac656d036b63f2a77d37",
+  "created_at": "2026-12-10T13:02:15.131635+00:00",
+  "objective": "Traspasos propios no cuentan como gasto; detalle legible por día en barras y calendario; botones Gráfico/Exchange de derivados; simulador de escenario claro (v12 rev 27).",
+  "files": []
+}

@@ -12,52 +12,35 @@
 
 ## Último traspaso / estado actual
 
-# Traspaso a Copilot
+# Resultado de importación y cierre
 
-- **ID:** 20261210-125900-finanzas-a3630d
-- **Modo:** `reply_to_handoff`
+- **ID:** fin-20261210-103526-1bfd55
+- **Modo de origen:** `copilot_from_scratch`
 - **Proyecto:** Finanzas
 - **Repositorio:** https://github.com/BioPeat/Finanzas.git
 - **Rama:** main
 - **Commit de origen:** `e12111dce2f7e58c69c8ac656d036b63f2a77d37`
-- **Creado:** 2026-12-10T12:59:00.392257+00:00
-- **Estado:** listo_para_copilot
+- **Commit final:** `4c7a11e3c3f40e40661f2c791080f220e2ec9090`
+- **Estado:** `applied`
+- **Registrado (UTC):** 2026-12-10T13:02:15.131635+00:00
 
-## Objetivo
+## Resumen
 
-Continuar desarrollo en Finanzas desde el estado actual de main (commit e12111d).
+v12 rev 27: traspasos internos, barras/calendario legibles, botones Derivados y simulador
 
-## Qué se ha hecho
+## Pruebas ejecutadas en Antigravity
 
-Repositorio Finanzas limpio en main (e12111d) y catálogo sincronizado.
+check-static.mjs, worker_smoke.mjs, smoke.py (TODO OK)
 
-## Qué falta
+## Notas
 
-Revisar contexto del proyecto y aplicar la siguiente mejora o corrección solicitada por el usuario.
-
-## Archivos de contexto
-
-- Ninguno
-
-## Pruebas ejecutadas y resultado
-
-node .agents/skills/verificar-cambios/scripts/check-static.mjs; node tests/worker_smoke.mjs; python tests/smoke.py
-
-## Decisiones y restricciones
-
-Respetar invariantes de AGENTS.md (caudal_v1, caudal:, X-Caudal-Token, KV CAUDAL, id finanzas-app, privacidad, coste 0 EUR).
-
-## Pregunta concreta para Copilot
-
-Ejecutar la tarea y entregar ZIP compatible con Puente IA 1.1.
-
-## Regla de entrega
-
-Responder con `COPILOT_A_ANTIGRAVITY_20261210-125900-finanzas-a3630d.zip` incluyendo `HANDOFF.json` (`protocol_version`: `1.1`, `direction`: `copilot_to_antigravity`, `origin_mode`: `reply_to_handoff`, `source_commit`: `e12111dce2f7e58c69c8ac656d036b63f2a77d37`), `RESPUESTA.md`, `PRUEBAS.md` y, si hay cambios, `PATCH.diff` y `files/`.
+Sin incidencias adicionales.
 
 ## Catálogo actual de repositorios públicos
 
 | Proyecto | Visibilidad | Commit actual (`source_commit`) | Enlaces directos |
 |---|---|---|---|
 | biopeat | Público | `2a36063c984e19e06007df022520734f51210523` | [ESTADO.md](catalogo/biopeat/ESTADO.md) · [resumen.html](catalogo/biopeat/resumen.html) · [estado.json](catalogo/biopeat/estado.json) · [AGENTS.md](catalogo/biopeat/files/AGENTS.md) |
-| Finanzas | Público | `e12111dce2f7e58c69c8ac656d036b63f2a77d37` | [ESTADO.md](catalogo/finanzas/ESTADO.md) · [resumen.html](catalogo/finanzas/resumen.html) · [estado.json](catalogo/finanzas/estado.json) · [AGENTS.md](catalogo/finanzas/files/AGENTS.md) |
+| Finanzas | Público | `4c7a11e3c3f40e40661f2c791080f220e2ec9090` | [ESTADO.md](catalogo/finanzas/ESTADO.md) · [resumen.html](catalogo/finanzas/resumen.html) · [estado.json](catalogo/finanzas/estado.json) · [AGENTS.md](catalogo/finanzas/files/AGENTS.md) |
+| estadisticas | Privado | - | No copiado (usar PairDrop) |
+| video-studio | Privado | - | No copiado (usar PairDrop) |

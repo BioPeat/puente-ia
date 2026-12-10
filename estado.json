@@ -1,14 +1,14 @@
 {
   "protocol_version": "1.1",
-  "latest_task_id": "20261210-125900-finanzas-a3630d",
-  "origin_mode": "reply_to_handoff",
+  "latest_task_id": "fin-20261210-103526-1bfd55",
+  "origin_mode": "copilot_from_scratch",
   "project": "Finanzas",
   "repo_url": "https://github.com/BioPeat/Finanzas.git",
   "branch": "main",
   "source_commit": "e12111dce2f7e58c69c8ac656d036b63f2a77d37",
-  "objective": "Continuar desarrollo en Finanzas desde el estado actual de main (commit e12111d).",
+  "final_commit": "4c7a11e3c3f40e40661f2c791080f220e2ec9090",
+  "objective": "Traspasos propios no cuentan como gasto; detalle legible por día en barras y calendario; botones Gráfico/Exchange de derivados; simulador de escenario claro (v12 rev 27).",
   "para_copilot_txt": "ultimo/PARA_COPILOT.txt",
-  "task_para_copilot_txt": "handoffs/20261210-125900-finanzas-a3630d/PARA_COPILOT.txt",
-  "updated_at": "2026-12-10T12:59:00.392257+00:00",
-  "status": "ready_for_copilot"
+  "updated_at": "2026-12-10T13:02:15.131635+00:00",
+  "status": "applied"
 }

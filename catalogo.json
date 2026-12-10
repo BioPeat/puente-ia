@@ -1,6 +1,6 @@
 {
   "protocol_version": "1.1",
-  "updated_at": "2026-12-10T12:58:51.461743+00:00",
+  "updated_at": "2026-12-10T13:02:18.989500+00:00",
   "projects": [
     {
       "name": "biopeat",
@@ -12,7 +12,7 @@
       "dirty_local": false,
       "public": true,
       "status": "synced",
-      "synced_at": "2026-12-09T21:57:12.518214+00:00",
+      "synced_at": "2026-12-10T13:02:18.989500+00:00",
       "file_count": 28,
       "omitted_count": 3,
       "estado_txt_path": "catalogo/biopeat/ESTADO_biopeat.txt",
@@ -33,11 +33,11 @@
       "repo_url": "https://github.com/BioPeat/Finanzas.git",
       "pages_url": "https://biopeat.github.io/Finanzas/",
       "branch": "main",
-      "commit": "e12111dce2f7e58c69c8ac656d036b63f2a77d37",
+      "commit": "4c7a11e3c3f40e40661f2c791080f220e2ec9090",
       "dirty_local": false,
       "public": true,
       "status": "synced",
-      "synced_at": "2026-12-10T12:58:51.461743+00:00",
+      "synced_at": "2026-12-10T13:02:18.989500+00:00",
       "file_count": 31,
       "omitted_count": 7,
       "estado_txt_path": "catalogo/finanzas/ESTADO_finanzas.txt",
@@ -51,6 +51,26 @@
         "raw_files_prefix": "https://raw.githubusercontent.com/BioPeat/puente-ia/main/catalogo/finanzas/files/",
         "pages_files_prefix": "https://biopeat.github.io/puente-ia/catalogo/finanzas/files/"
       }
+    },
+    {
+      "name": "estadisticas",
+      "slug": "estadisticas",
+      "repo_url": "https://github.com/BioPeat/estadisticas.git",
+      "pages_url": "https://biopeat.github.io/estadisticas/",
+      "public": false,
+      "status": "private_not_mirrored",
+      "synced_at": "2026-12-10T13:02:18.989500+00:00",
+      "note": "Repositorio privado: nunca se copia al puente público. Usa PairDrop para contexto."
+    },
+    {
+      "name": "video-studio",
+      "slug": "video-studio",
+      "repo_url": "https://github.com/BioPeat/video-studio.git",
+      "pages_url": "",
+      "public": false,
+      "status": "private_not_mirrored",
+      "synced_at": "2026-12-10T13:02:18.989500+00:00",
+      "note": "Repositorio privado: nunca se copia al puente público. Usa PairDrop para contexto."
     }
   ]
 }

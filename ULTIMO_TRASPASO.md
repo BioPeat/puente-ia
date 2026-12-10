@@ -1,14 +1,13 @@
-# Último traspaso
+# Último estado del puente
 
-- **Tarea activa:** [20261210-125900-finanzas-a3630d](handoffs/20261210-125900-finanzas-a3630d/HANDOFF.md)
-- **Manifiesto JSON:** [HANDOFF.json](handoffs/20261210-125900-finanzas-a3630d/HANDOFF.json)
-- **Estado:** `ready_for_copilot`
+- **Última tarea registrada:** [fin-20261210-103526-1bfd55](handoffs/fin-20261210-103526-1bfd55/RESULTADO.md) (detalle: [ORIGEN_COPILOT.md](handoffs/fin-20261210-103526-1bfd55/ORIGEN_COPILOT.md))
+- **Modo:** `copilot_from_scratch`
+- **Estado:** `applied`
 - **Proyecto:** Finanzas
 - **Repositorio:** https://github.com/BioPeat/Finanzas.git
-- **Rama:** main
-- **Commit:** `e12111dce2f7e58c69c8ac656d036b63f2a77d37`
-- **Catálogo general:** [CATALOGO.md](CATALOGO.md)
+- **Commit final:** `4c7a11e3c3f40e40661f2c791080f220e2ec9090`
+- **Catálogo actual para tareas desde cero:** [CATALOGO.md](CATALOGO.md)
 
-## Objetivo
+## Resumen
 
-Continuar desarrollo en Finanzas desde el estado actual de main (commit e12111d).
+v12 rev 27: traspasos internos, barras/calendario legibles, botones Derivados y simulador

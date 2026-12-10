@@ -344,6 +344,59 @@
     .input-row .filter-input { flex: 1 1 240px; max-width: none; }
     .lock-icon { width: 12px; height: 12px; flex-shrink: 0; opacity: 0.85; }
     .handoff-source-bar { margin: 10px 0 6px; }
+    .wa-card-list { display: grid; gap: 12px; margin-top: 12px; }
+    .wa-card {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 16px;
+      background: var(--surface-2);
+    }
+    .wa-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .wa-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .wa-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface);
+    }
+    .wa-badge.deep { border-color: var(--text); color: var(--text); }
+    .wa-badge.ok { border-color: var(--ok); color: var(--ok); }
+    .wa-prompt {
+      font-size: 0.88rem;
+      color: var(--text);
+      margin: 6px 0 10px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .wa-drop {
+      border: 1px dashed var(--line);
+      border-radius: 10px;
+      padding: 14px 16px;
+      background: var(--surface-2);
+      margin-top: 10px;
+    }
+    .wa-drop.drag { border-color: var(--text); }
+    .wa-select {
+      font: inherit;
+      font-size: 0.86rem;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+    }
     [hidden] { display: none !important; }
 
     @media (max-width: 600px) {
@@ -368,6 +421,10 @@
         <span id="source-dot" class="dot" aria-hidden="true"></span>
         <span id="source-text" class="num">Cargando...</span>
       </span>
+      <button id="whatsapp-btn" type="button" aria-expanded="false" aria-controls="whatsapp-drawer">
+        <span id="wa-dot" class="dot" aria-hidden="true"></span>
+        <span id="wa-btn-label">Buzón WhatsApp</span>
+      </button>
       <button id="private-btn" type="button" aria-expanded="false" aria-controls="private-drawer">
         <span id="private-dot" class="dot" aria-hidden="true"></span>
         <span id="private-btn-label">Privados</span>
@@ -381,6 +438,26 @@
       </button>
     </div>
   </header>
+
+  <section id="whatsapp-drawer" class="panel private-drawer" hidden aria-label="Conexión al buzón WhatsApp y Google Drive">
+    <div class="step-head">
+      <h2 class="step-title">Sincronización WhatsApp / Muse ↔ Google Drive (1 clic)</h2>
+      <span id="wa-status" class="subtle num" aria-live="polite">Sin conectar</span>
+    </div>
+    <p class="muted">Conecta este navegador con tu pasarela personal de Google Apps Script (<code>Orquestador IA</code> en tu Drive). Se guarda solo en <code>localStorage</code> de este ordenador y nunca se sube a GitHub.</p>
+    <div class="input-row">
+      <input id="wa-url-input" type="url" class="filter-input" autocomplete="off" spellcheck="false" placeholder="URL del Web App de Google Apps Script (https://script.google.com/macros/s/.../exec)">
+    </div>
+    <div class="input-row">
+      <input id="wa-token-input" type="password" class="filter-input" autocomplete="off" spellcheck="false" placeholder="API_TOKEN del buzón (o pega arriba/aquí el JSON con url y token)">
+      <button id="btn-wa-connect" type="button" class="primary">Conectar buzón</button>
+      <button id="btn-wa-disconnect" type="button" hidden>Desconectar</button>
+      <button id="btn-wa-close" type="button">Cerrar</button>
+    </div>
+    <p class="subtle" style="margin-top:8px">
+      Una vez conectado, todo lo que pidas a Muse en WhatsApp para Opus aparecerá listo para descargar en 1 clic (prompt + ESTADO + archivos del repo + capturas + regla post-Opus) y podrás devolver el ZIP al Lenovo vía Drive sin PairDrop.
+    </p>
+  </section>
 
   <section id="private-drawer" class="panel private-drawer" hidden aria-label="Conexión a puente privado">
     <div class="step-head">
@@ -411,6 +488,10 @@
   </section>
 
   <div class="segmented" role="tablist" aria-label="Modo de trabajo">
+    <button id="tab-whatsapp" type="button" role="tab" aria-selected="false" aria-controls="view-whatsapp">
+      <span id="wa-pending-dot" class="dot" hidden aria-hidden="true"></span>
+      Desde WhatsApp (1 clic)
+    </button>
     <button id="tab-opus" type="button" role="tab" aria-selected="true" aria-controls="view-opus">
       Empezar en Opus
     </button>
@@ -421,6 +502,58 @@
   </div>
 
   <main>
+    <!-- VISTA 0: DESDE WHATSAPP / MUSE (1 CLIC CON GOOGLE DRIVE) -->
+    <section id="view-whatsapp" class="panel" role="tabpanel" aria-labelledby="tab-whatsapp" hidden>
+      <div class="step">
+        <div class="step-head">
+          <h2 class="step-title">Paso 1 · Encargos listos desde WhatsApp / Muse (1 clic)</h2>
+          <span class="status-dot">
+            <span id="wa-pc-dot" class="dot" aria-hidden="true"></span>
+            <span id="wa-pc-label" class="num">Sin conectar</span>
+          </span>
+        </div>
+        <p id="wa-intro" class="muted">
+          Conecta tu <strong>Buzón WhatsApp</strong> arriba (1 sola vez) para ver aquí todos los encargos Opus preparados por tu Lenovo y descargar en 1 clic el paquete completo (<code>ESTADO</code> + archivos necesarios + prompt + capturas + regla post-Opus).
+        </p>
+        <div id="wa-drive-links" class="actions" hidden>
+          <a id="link-drive-para-opus" class="wa-badge" href="#" target="_blank" rel="noopener noreferrer">Abrir Drive · Para_Opus</a>
+          <a id="link-drive-de-opus" class="wa-badge" href="#" target="_blank" rel="noopener noreferrer">Abrir Drive · De_Opus</a>
+          <a id="link-drive-sheet" class="wa-badge" href="#" target="_blank" rel="noopener noreferrer">Abrir Hoja Tareas</a>
+          <button id="btn-wa-refresh" type="button">Sincronizar ahora</button>
+        </div>
+        <div id="wa-not-connected-cta" class="actions">
+          <button id="btn-open-wa-drawer" type="button" class="primary">Conectar Buzón WhatsApp / Drive</button>
+        </div>
+        <div id="wa-tasks-list" class="wa-card-list"></div>
+      </div>
+
+      <div class="step">
+        <div class="step-head">
+          <h2 class="step-title">Paso 2 · Devolver el ZIP de Opus al Lenovo (vía Google Drive)</h2>
+        </div>
+        <p class="muted">
+          Cuando Opus termine y te dé el ZIP, súbelo aquí en 1 clic (va directo a <code>Orquestador IA/De_Opus/</code>). Tu Lenovo lo descarga solo, aplica tu regla elegida (<strong>Revisión simple</strong> o <strong>Análisis a fondo</strong>), sube los cambios y limpia los temporales de Drive manteniendo el historial en <code>Tareas</code>.
+        </p>
+        <div class="input-row">
+          <select id="wa-reply-task" class="wa-select" aria-label="Encargo Opus vinculado">
+            <option value="">Auto-detectar encargo desde el ZIP</option>
+          </select>
+          <select id="wa-reply-mode" class="wa-select" aria-label="Regla post-Opus">
+            <option value="">Mantener regla guardada en WhatsApp</option>
+            <option value="REVISION_SIMPLE">A) Revisión simple</option>
+            <option value="ANALISIS_A_FONDO">B) Análisis a fondo</option>
+          </select>
+        </div>
+        <div id="wa-dropzone" class="wa-drop">
+          <div class="input-row" style="margin-top:0">
+            <input id="wa-zip-file" type="file" accept=".zip,application/zip" class="filter-input">
+            <button id="btn-wa-upload-zip" type="button" class="primary">Enviar ZIP al Lenovo</button>
+          </div>
+          <p id="wa-upload-status" class="paste-status num" style="margin-top:8px">Arrastra aquí el .zip de Opus o selecciónalo arriba.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- VISTA A: EMPEZAR EN OPUS -->
     <section id="view-opus" class="panel" role="tabpanel" aria-labelledby="tab-opus">
       <div class="step">
@@ -468,7 +601,7 @@
         <div class="step-head">
           <h2 class="step-title">Paso 3 · Aplica el ZIP de Opus en Antigravity</h2>
         </div>
-        <p class="muted">Descarga el ZIP que te entregue Opus, pásalo por PairDrop a tu carpeta Descargas y pega esta frase en Antigravity:</p>
+        <p class="muted">Descarga el ZIP que te entregue Opus y súbelo en 1 clic desde la pestaña <strong>Desde WhatsApp (1 clic)</strong> o guárdalo en Google Drive <code>Orquestador IA/De_Opus/</code> (tu Lenovo lo procesa solo). Si prefieres PairDrop a Descargas, sigue funcionando igual:</p>
         <div class="cmd-row" style="border-top:0;padding-bottom:0">
           <div class="cmd-body">
             <span class="cmd-text">PUENTE: aplica lo de Copilot</span>
@@ -528,7 +661,7 @@
         <div class="step-head">
           <h2 class="step-title">Paso 3 · Aplica el ZIP de vuelta en Antigravity</h2>
         </div>
-        <p class="muted">Descarga el ZIP de Opus, pásalo por PairDrop a tu carpeta Descargas y pega esta frase en Antigravity:</p>
+        <p class="muted">Descarga el ZIP de Opus y súbelo en 1 clic desde <strong>Desde WhatsApp (1 clic)</strong> o a Google Drive <code>Orquestador IA/De_Opus/</code> (o pásalo por PairDrop a Descargas):</p>
         <div class="cmd-row" style="border-top:0;padding-bottom:0">
           <div class="cmd-body">
             <span class="cmd-text">PUENTE: aplica lo de Copilot</span>
@@ -620,10 +753,13 @@
     const DEFAULT_PRIVATE_REPO = 'BioPeat/puente-ia-privado';
     const LS_PRIV_TOKEN = 'puente_private_token';
     const LS_PRIV_REPO = 'puente_private_repo';
+    const LS_WA_URL = 'puente_wa_url';
+    const LS_WA_TOKEN = 'puente_wa_token';
 
     let activeBase = './';
     let useBust = true;
     let privateSha = '';
+    let waSyncData = null;
     let publicHandoff = null;
     let privateHandoff = null;
     let activeHandoffSource = 'public';
@@ -633,6 +769,281 @@
     let selectedState = null;
     let pickerRows = [];
     const stateCache = new Map();
+
+    function getWaUrl() {
+      return (localStorage.getItem(LS_WA_URL) || '').trim();
+    }
+    function setWaUrl(u) {
+      const clean = (u || '').trim();
+      if (clean) localStorage.setItem(LS_WA_URL, clean);
+      else localStorage.removeItem(LS_WA_URL);
+    }
+    function getWaToken() {
+      return (localStorage.getItem(LS_WA_TOKEN) || '').trim();
+    }
+    function setWaToken(t) {
+      const clean = (t || '').trim();
+      if (clean) localStorage.setItem(LS_WA_TOKEN, clean);
+      else localStorage.removeItem(LS_WA_TOKEN);
+    }
+
+    function updateWaUiState(state, message) {
+      const dot = document.getElementById('wa-dot');
+      const label = document.getElementById('wa-btn-label');
+      const status = document.getElementById('wa-status');
+      const btnDisc = document.getElementById('btn-wa-disconnect');
+      const hasCfg = Boolean(getWaUrl() && getWaToken());
+      btnDisc.hidden = !hasCfg;
+      if (state === 'ok') {
+        dot.className = 'dot ok';
+        label.textContent = 'WhatsApp · OK';
+        status.textContent = message || 'Sincronizado';
+      } else if (state === 'warn') {
+        dot.className = 'dot warn';
+        label.textContent = 'WhatsApp · Aviso';
+        status.textContent = message || 'Error de conexión';
+      } else {
+        dot.className = 'dot';
+        label.textContent = 'Buzón WhatsApp';
+        status.textContent = message || 'Sin conectar';
+      }
+    }
+
+    async function callWaBridge(payload) {
+      const url = getWaUrl();
+      const token = getWaToken();
+      if (!url || !token) throw new Error('Buzón WhatsApp no configurado');
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ ...payload, token }),
+        cache: 'no-store',
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (!data || !data.ok) throw new Error((data && data.error) || 'Error del buzón');
+      return data;
+    }
+
+    function downloadBase64File(filename, b64, mime) {
+      const bin = atob(String(b64 || '').replace(/\s+/g, ''));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const blob = new Blob([bytes], { type: mime || 'application/octet-stream' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    function formatBytes(n) {
+      const v = Number(n) || 0;
+      if (v <= 0) return '';
+      if (v < 1024) return `${v} B`;
+      if (v < 1024 * 1024) return `${(v / 1024).toFixed(1)} KB`;
+      return `${(v / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function safeHttpsUrl(u) {
+      const s = String(u || '').trim();
+      return /^https:\/\//i.test(s) ? s : '';
+    }
+
+    function modeBadgeLabel(mode) {
+      return String(mode || '').toUpperCase() === 'ANALISIS_A_FONDO' ? 'B · Análisis a fondo' : 'A · Revisión simple';
+    }
+
+    function renderWhatsappQueue(data) {
+      const list = document.getElementById('wa-tasks-list');
+      const links = document.getElementById('wa-drive-links');
+      const cta = document.getElementById('wa-not-connected-cta');
+      const pcDot = document.getElementById('wa-pc-dot');
+      const pcLbl = document.getElementById('wa-pc-label');
+      const selTask = document.getElementById('wa-reply-task');
+      const pendingDot = document.getElementById('wa-pending-dot');
+
+      list.textContent = '';
+      if (!data) {
+        links.hidden = true;
+        cta.hidden = false;
+        pcDot.className = 'dot';
+        pcLbl.textContent = 'Sin conectar';
+        pendingDot.hidden = true;
+        return;
+      }
+
+      links.hidden = false;
+      cta.hidden = true;
+      const online = String(data.pc_status || '').toUpperCase() === 'ONLINE';
+      pcDot.className = online ? 'dot ok' : 'dot warn';
+      pcLbl.textContent = `Lenovo ${data.pc_status || '?'}${data.last_poll ? ' · ' + String(data.last_poll).slice(11, 16) + 'Z' : ''}`;
+
+      const df = data.drive_folders || {};
+      const setHref = (id, u) => {
+        const el = document.getElementById(id);
+        const safe = safeHttpsUrl(u);
+        if (el) { el.href = safe || '#'; el.hidden = !safe; }
+      };
+      setHref('link-drive-para-opus', df.para_opus_url);
+      setHref('link-drive-de-opus', df.de_opus_url);
+      setHref('link-drive-sheet', df.sheet_url);
+
+      const tasks = Array.isArray(data.opus_tasks) ? data.opus_tasks : [];
+      const activeCount = tasks.filter((t) => t.status === 'RELEVO_COPILOT' || t.status === 'PENDIENTE' || Boolean(t.package_file_id)).length;
+      pendingDot.hidden = activeCount === 0;
+      pendingDot.className = activeCount > 0 ? 'dot ok' : 'dot';
+
+      selTask.textContent = '';
+      const defOpt = document.createElement('option');
+      defOpt.value = '';
+      defOpt.textContent = 'Auto-detectar encargo desde el ZIP';
+      selTask.appendChild(defOpt);
+      for (const t of tasks) {
+        if (t.status === 'TERMINADA' && t.cleaned_at) continue;
+        const opt = document.createElement('option');
+        opt.value = t.id || '';
+        opt.textContent = `${t.id} · ${t.repo || 'general'} (${modeBadgeLabel(t.post_opus_mode)})`;
+        opt.dataset.mode = t.post_opus_mode || '';
+        selTask.appendChild(opt);
+      }
+      if (selTask.options.length > 1) selTask.selectedIndex = 1;
+
+      if (!tasks.length) {
+        const empty = document.createElement('p');
+        empty.className = 'subtle';
+        empty.textContent = 'No hay encargos Opus recientes en el buzón. Pide uno a Muse por WhatsApp y pulsa Sincronizar ahora.';
+        list.appendChild(empty);
+        return;
+      }
+
+      for (const t of tasks) {
+        const card = document.createElement('article');
+        card.className = 'wa-card';
+
+        const head = document.createElement('div');
+        head.className = 'wa-card-head';
+        const title = document.createElement('strong');
+        title.textContent = `${t.repo || 'Proyecto'} · ${t.id}`;
+        const badges = document.createElement('div');
+        badges.className = 'wa-badges';
+
+        const bStatus = document.createElement('span');
+        bStatus.className = 'wa-badge' + (t.status === 'RELEVO_COPILOT' || t.status === 'TERMINADA' ? ' ok' : '');
+        bStatus.textContent = t.status || 'PENDIENTE';
+        badges.appendChild(bStatus);
+
+        const bMode = document.createElement('span');
+        bMode.className = 'wa-badge' + (t.post_opus_mode === 'ANALISIS_A_FONDO' ? ' deep' : '');
+        bMode.textContent = modeBadgeLabel(t.post_opus_mode);
+        badges.appendChild(bMode);
+
+        if (t.cleaned_at) {
+          const bClean = document.createElement('span');
+          bClean.className = 'wa-badge ok';
+          bClean.textContent = 'Limpio en Drive · Historial OK';
+          badges.appendChild(bClean);
+        } else if (t.package_size) {
+          const bSize = document.createElement('span');
+          bSize.className = 'wa-badge';
+          bSize.textContent = formatBytes(t.package_size);
+          badges.appendChild(bSize);
+        }
+
+        head.appendChild(title);
+        head.appendChild(badges);
+        card.appendChild(head);
+
+        const pr = document.createElement('p');
+        pr.className = 'wa-prompt';
+        pr.textContent = String(t.prompt || '').slice(0, 320) + (String(t.prompt || '').length > 320 ? '…' : '');
+        card.appendChild(pr);
+
+        const acts = document.createElement('div');
+        acts.className = 'actions';
+
+        const safePkgUrl = !t.cleaned_at ? safeHttpsUrl(t.package_download_url) : '';
+        if (!t.cleaned_at && (t.package_file_id || safePkgUrl)) {
+          const btnDl = document.createElement('button');
+          btnDl.type = 'button';
+          btnDl.className = 'primary';
+          btnDl.textContent = 'Descargar paquete completo (.zip)';
+          btnDl.addEventListener('click', async () => {
+            btnDl.disabled = true;
+            const prev = btnDl.textContent;
+            btnDl.textContent = 'Descargando ZIP...';
+            try {
+              const resp = await callWaBridge({
+                action: 'download_opus_package',
+                file_id: t.package_file_id || '',
+                task_id: t.id || '',
+                filename: t.package_name || '',
+              });
+              const respSafeUrl = safeHttpsUrl(resp.download_url);
+              if (resp.base64) {
+                downloadBase64File(resp.name || t.package_name || `${t.id}-PARA_OPUS.zip`, resp.base64, resp.mime || 'application/zip');
+              } else if (respSafeUrl) {
+                window.open(respSafeUrl, '_blank', 'noopener,noreferrer');
+              }
+            } catch (err) {
+              if (safePkgUrl) window.open(safePkgUrl, '_blank', 'noopener,noreferrer');
+              else alert(`No se pudo descargar el paquete: ${err.message}`);
+            } finally {
+              btnDl.disabled = false;
+              btnDl.textContent = prev;
+            }
+          });
+          acts.appendChild(btnDl);
+        }
+
+        if (safePkgUrl) {
+          const aDrive = document.createElement('a');
+          aDrive.className = 'wa-badge';
+          aDrive.href = safePkgUrl;
+          aDrive.target = '_blank';
+          aDrive.rel = 'noopener noreferrer';
+          aDrive.textContent = 'Descarga directa Drive';
+          acts.appendChild(aDrive);
+        }
+
+        const btnCopy = document.createElement('button');
+        btnCopy.type = 'button';
+        btnCopy.textContent = 'Copiar prompt + regla';
+        btnCopy.addEventListener('click', () => {
+          const txt = `TASK_ID: ${t.id}\nPROYECTO: ${t.repo || ''}\nPOST_OPUS: ${t.post_opus_mode || 'REVISION_SIMPLE'}\n\n${t.prompt || ''}`;
+          copyString(txt, btnCopy);
+        });
+        acts.appendChild(btnCopy);
+
+        card.appendChild(acts);
+        list.appendChild(card);
+      }
+    }
+
+    async function syncWhatsappBridge() {
+      if (!getWaUrl() || !getWaToken()) {
+        waSyncData = null;
+        updateWaUiState('idle', 'Sin conectar');
+        renderWhatsappQueue(null);
+        return null;
+      }
+      try {
+        const data = await callWaBridge({ action: 'bridge_sync' });
+        waSyncData = data;
+        const count = Array.isArray(data.opus_tasks) ? data.opus_tasks.length : 0;
+        updateWaUiState('ok', `${count} encargo(s) · v${data.server_version || '?'}`);
+        renderWhatsappQueue(data);
+        return data;
+      } catch (err) {
+        waSyncData = null;
+        updateWaUiState('warn', err.message);
+        renderWhatsappQueue(null);
+        return null;
+      }
+    }
 
     function getPrivateToken() {
       return (localStorage.getItem(LS_PRIV_TOKEN) || '').trim();
@@ -709,17 +1120,24 @@
     });
 
     function setTab(which) {
-      const isOpus = which === 'opus';
+      const tabWa = document.getElementById('tab-whatsapp');
       const tabOpus = document.getElementById('tab-opus');
       const tabAg = document.getElementById('tab-antigravity');
+      const viewWa = document.getElementById('view-whatsapp');
       const viewOpus = document.getElementById('view-opus');
       const viewAg = document.getElementById('view-antigravity');
+      const isWa = which === 'whatsapp';
+      const isOpus = which === 'opus';
+      const isAg = which === 'antigravity';
+      tabWa.setAttribute('aria-selected', String(isWa));
       tabOpus.setAttribute('aria-selected', String(isOpus));
-      tabAg.setAttribute('aria-selected', String(!isOpus));
+      tabAg.setAttribute('aria-selected', String(isAg));
+      viewWa.hidden = !isWa;
       viewOpus.hidden = !isOpus;
-      viewAg.hidden = isOpus;
+      viewAg.hidden = !isAg;
     }
 
+    document.getElementById('tab-whatsapp').addEventListener('click', () => setTab('whatsapp'));
     document.getElementById('tab-opus').addEventListener('click', () => setTab('opus'));
     document.getElementById('tab-antigravity').addEventListener('click', () => setTab('antigravity'));
 
@@ -1352,7 +1770,7 @@
       const btnRefresh = document.getElementById('refresh-btn');
       btnRefresh.disabled = true;
       stateCache.clear();
-      const [, hasPriv] = await Promise.all([resolveSource(), resolvePrivateSource()]);
+      const [, hasPriv, waData] = await Promise.all([resolveSource(), resolvePrivateSource(), syncWhatsappBridge()]);
 
       try {
         const [st, cat, txt, privBundle] = await Promise.all([
@@ -1428,7 +1846,8 @@
           document.getElementById('app-meta').textContent = 'No hay aplicaciones registradas.';
         }
 
-        setTab(anyPending ? 'antigravity' : 'opus');
+        const hasWaPending = Boolean(waData && Array.isArray(waData.opus_tasks) && waData.opus_tasks.some((t) => t.status === 'RELEVO_COPILOT' || t.status === 'PENDIENTE' || Boolean(t.package_file_id)));
+        setTab(hasWaPending ? 'whatsapp' : (anyPending ? 'antigravity' : 'opus'));
       } catch (err) {
         document.getElementById('app-meta').textContent = `Error cargando catálogo: ${err.message}`;
         document.getElementById('h-preview').textContent = `Error cargando estado: ${err.message}`;
@@ -1436,6 +1855,121 @@
         btnRefresh.disabled = false;
       }
     }
+
+    function toggleWaDrawer(forceOpen) {
+      const drawer = document.getElementById('whatsapp-drawer');
+      const show = typeof forceOpen === 'boolean' ? forceOpen : drawer.hidden;
+      drawer.hidden = !show;
+      document.getElementById('whatsapp-btn').setAttribute('aria-expanded', String(show));
+      if (show) {
+        document.getElementById('wa-url-input').value = getWaUrl();
+        const tk = document.getElementById('wa-token-input');
+        tk.value = '';
+        tk.placeholder = getWaToken() ? 'Token guardado (pega otro para reemplazar)' : 'API_TOKEN del buzón';
+      }
+    }
+
+    document.getElementById('whatsapp-btn').addEventListener('click', () => toggleWaDrawer());
+    document.getElementById('btn-open-wa-drawer').addEventListener('click', () => toggleWaDrawer(true));
+    document.getElementById('btn-wa-close').addEventListener('click', () => toggleWaDrawer(false));
+    document.getElementById('btn-wa-refresh').addEventListener('click', () => syncWhatsappBridge());
+
+    document.getElementById('btn-wa-connect').addEventListener('click', async () => {
+      let rawUrl = document.getElementById('wa-url-input').value.trim();
+      let rawTok = document.getElementById('wa-token-input').value.trim();
+      for (const candidate of [rawUrl, rawTok]) {
+        if (candidate.startsWith('{') && candidate.endsWith('}')) {
+          try {
+            const parsed = JSON.parse(candidate);
+            if (parsed.apps_script_url || parsed.url) rawUrl = String(parsed.apps_script_url || parsed.url).trim();
+            if (parsed.api_token || parsed.token) rawTok = String(parsed.api_token || parsed.token).trim();
+          } catch {}
+        }
+      }
+      if (rawUrl) setWaUrl(rawUrl);
+      if (rawTok) setWaToken(rawTok);
+      if (!getWaUrl() || !getWaToken()) {
+        updateWaUiState('warn', 'Indica URL y API_TOKEN del buzón.');
+        return;
+      }
+      document.getElementById('wa-token-input').value = '';
+      const data = await syncWhatsappBridge();
+      if (data && data.ok) {
+        toggleWaDrawer(false);
+        setTab('whatsapp');
+      }
+    });
+
+    document.getElementById('btn-wa-disconnect').addEventListener('click', async () => {
+      setWaUrl('');
+      setWaToken('');
+      await syncWhatsappBridge();
+    });
+
+    function arrayBufferToBase64(buf) {
+      const bytes = new Uint8Array(buf);
+      let bin = '';
+      const step = 0x8000;
+      for (let i = 0; i < bytes.length; i += step) {
+        bin += String.fromCharCode.apply(null, bytes.subarray(i, i + step));
+      }
+      return btoa(bin);
+    }
+
+    async function uploadReplyZipFile(file) {
+      const statusEl = document.getElementById('wa-upload-status');
+      const btn = document.getElementById('btn-wa-upload-zip');
+      if (!file) {
+        statusEl.className = 'paste-status warn num';
+        statusEl.textContent = 'Selecciona primero el archivo .zip devuelto por Opus.';
+        return;
+      }
+      if (!/\.zip$/i.test(file.name)) {
+        statusEl.className = 'paste-status warn num';
+        statusEl.textContent = 'Solo se admiten archivos .zip de respuesta de Opus.';
+        return;
+      }
+      btn.disabled = true;
+      statusEl.className = 'paste-status num';
+      statusEl.textContent = `Subiendo ${file.name} (${formatBytes(file.size)}) a Google Drive...`;
+      try {
+        const buf = await file.arrayBuffer();
+        const b64 = arrayBufferToBase64(buf);
+        const taskId = document.getElementById('wa-reply-task').value;
+        const mode = document.getElementById('wa-reply-mode').value;
+        const resp = await callWaBridge({
+          action: 'upload_opus_reply',
+          filename: file.name,
+          base64: b64,
+          task_id: taskId,
+          post_opus_mode: mode,
+        });
+        statusEl.className = 'paste-status ok num';
+        statusEl.textContent = `Subido a Drive (${resp.name}). Tu Lenovo lo recogerá automáticamente y aplicará tu regla post-Opus.`;
+        document.getElementById('wa-zip-file').value = '';
+        await syncWhatsappBridge();
+      } catch (err) {
+        statusEl.className = 'paste-status warn num';
+        statusEl.textContent = `Error al subir ZIP: ${err.message}`;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    document.getElementById('btn-wa-upload-zip').addEventListener('click', () => {
+      const input = document.getElementById('wa-zip-file');
+      uploadReplyZipFile(input.files && input.files[0]);
+    });
+
+    const waDrop = document.getElementById('wa-dropzone');
+    waDrop.addEventListener('dragover', (e) => { e.preventDefault(); waDrop.classList.add('drag'); });
+    waDrop.addEventListener('dragleave', () => waDrop.classList.remove('drag'));
+    waDrop.addEventListener('drop', (e) => {
+      e.preventDefault();
+      waDrop.classList.remove('drag');
+      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (file) uploadReplyZipFile(file);
+    });
 
     document.getElementById('private-btn').addEventListener('click', () => {
       const drawer = document.getElementById('private-drawer');

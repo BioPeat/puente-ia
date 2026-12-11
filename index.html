@@ -878,9 +878,18 @@
 
       links.hidden = false;
       cta.hidden = true;
-      const online = String(data.pc_status || '').toUpperCase() === 'ONLINE';
+      const pollMs = data.last_poll ? Date.parse(data.last_poll) : NaN;
+      const staleSec = (typeof data.stale_seconds === 'number' && data.stale_seconds >= 0)
+        ? data.stale_seconds
+        : (Number.isFinite(pollMs) ? Math.max(0, Math.floor((Date.now() - pollMs) / 1000)) : -1);
+      const realSt = data.pc_status_real || (staleSec >= 0 ? (staleSec <= 180 ? 'ONLINE' : (staleSec <= 900 ? 'RETRASO' : 'DORMIDO_O_APAGADO')) : String(data.pc_status || 'DESCONOCIDO').toUpperCase());
+      const online = realSt === 'ONLINE';
       pcDot.className = online ? 'dot ok' : 'dot warn';
-      pcLbl.textContent = `Lenovo ${data.pc_status || '?'}${data.last_poll ? ' · ' + String(data.last_poll).slice(11, 16) + 'Z' : ''}`;
+      const ageTxt = staleSec < 0 ? '' : (staleSec < 90 ? 'hace <1m' : (staleSec < 3600 ? `hace ${Math.floor(staleSec / 60)}m` : `hace ${Math.floor(staleSec / 3600)}h${String(Math.floor((staleSec % 3600) / 60)).padStart(2, '0')}m`));
+      const localHm = Number.isFinite(pollMs) ? new Date(pollMs).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
+      const stLabel = online ? 'Lenovo ONLINE' : (realSt === 'RETRASO' ? 'Lenovo sin señal reciente' : (realSt === 'DESCONOCIDO' ? 'Lenovo estado desconocido' : 'Lenovo dormido/apagado'));
+      const actNote = (online && data.active_tasks && data.active_tasks !== 'ninguna') ? ` · ${String(data.active_tasks).slice(0, 70)}` : '';
+      pcLbl.textContent = `${stLabel}${localHm ? ` · ${localHm}` : ''}${ageTxt ? ` (${ageTxt})` : ''}${actNote}`;
 
       const df = data.drive_folders || {};
       const setHref = (id, u) => {

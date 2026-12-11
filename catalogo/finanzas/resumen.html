@@ -5,7 +5,7 @@
 - **App publicada:** https://biopeat.github.io/Finanzas/
 - **Rama:** `main`
 - **Commit actual (`source_commit`):** `dd8e5ba9c33258f44d8dc9d7d55f8d23e9b5d436`
-- **Sincronizado (UTC):** 2026-12-11T12:55:20.531283+00:00
+- **Sincronizado (UTC):** 2026-12-11T14:17:15.865630+00:00
 - **Archivos de texto legibles incluidos:** 31
 
 ## Lectura rápida recomendada (para empezar desde cero en Copilot)

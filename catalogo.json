@@ -1,6 +1,6 @@
 {
   "protocol_version": "1.1",
-  "updated_at": "2026-12-10T13:02:32.394255+00:00",
+  "updated_at": "2026-12-11T10:37:39.400232+00:00",
   "projects": [
     {
       "name": "biopeat",
@@ -12,7 +12,7 @@
       "dirty_local": false,
       "public": true,
       "status": "synced",
-      "synced_at": "2026-12-10T13:02:18.989500+00:00",
+      "synced_at": "2026-12-11T10:37:39.400232+00:00",
       "file_count": 28,
       "omitted_count": 3,
       "estado_txt_path": "catalogo/biopeat/ESTADO_biopeat.txt",
@@ -37,7 +37,7 @@
       "dirty_local": false,
       "public": true,
       "status": "synced",
-      "synced_at": "2026-12-10T13:02:32.394255+00:00",
+      "synced_at": "2026-12-11T10:37:39.400232+00:00",
       "file_count": 31,
       "omitted_count": 7,
       "estado_txt_path": "catalogo/finanzas/ESTADO_finanzas.txt",
